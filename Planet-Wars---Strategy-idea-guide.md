@@ -1,5 +1,3 @@
-# Strategy Idea Guide
-
 ## Starter Package Strategy
 
 The basic strategy given in the starter package waits until you have no ships in flight and then picks your strongest planet and sends half of that fleet to attack the weakest planet. Here are a list of possible improvements that we have though of that may make an AI stronger.
