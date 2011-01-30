@@ -1,12 +1,7 @@
-#summary Discusses several methods for sandboxing untrusted code.
-
-=Sandboxing=
-
-<wiki:toc max_depth="2" />
-
-==What is Sandboxing?==
+#What is Sandboxing?
 
 In our programming contests, contestants submit their code using a web interface. The code is then compiled and run by our servers. This presents several security issues. A malicious or careless person may submit code that attempts to:
+
   * delete files
   * make network connections to outside servers
   * spawn an extraordinary number of threads (forkbomb)
@@ -16,13 +11,14 @@ In our programming contests, contestants submit their code using a web interface
 
 It is for this reason that we need to run untrusted code inside a "sandbox", or "padded cell". The sandbox prevents untrusted programs from doing bad things. There are several different ways to sandbox untrusted code.
 
-==Ptrace==
+#Ptrace
 
 Ptrace can be used to sandbox untrusted code by intercepting potentially harmful system calls. However, this approach has been judged to be unsuitable because:
+
   * it is difficult to follow the execution of a program if it forks a new thread
   * systrace basically does the same thing anyways, except it's easier to use
 
-==Systrace==
+#Systrace
 
 Systrace is a program that invokes an untrusted program, and uses ptrace to intercept syscalls made by the untrusted program. Whenever a syscall is intercepted, Systrace uses policies that are defined in a text file to decide whether or not to allow the syscall. This allows us to have fairly fine-grained control over what programs are and are not allowed to do.
 
@@ -34,13 +30,14 @@ The performance for languages besides Java seems to be satisfactory. If we can f
 
 Systrace was used with great success to secure the Google AI Challenge in Winter 2010. The only hickup was that it was close to impossible to create a competitive entry in Java. All other languages seemed to be okay.
 
-==SMACK==
+#SMACK
 
 SMACK stands for Simplified Mandatory Access Control Kernel. It works similarly to Systrace and ptrace, by intercepting syscalls and deciding whether to allow or deny them based on a policy.
 
 The advantage of SMACK is that it would likely be much faster than Systrace. SMACK makes the decision about whether to allow or deny a syscall in the kernel side of the process being monitored. Therefore, the issue of alternation between Systrace and the untrusted process is eliminated. We expect that using SMACK would eliminate the Java problem.
 
 There are several disadvantages to using SMACK:
+
   * SMACK seems to be more complicated to setup and configure than Systrace
   * SMACK is not yet integrated into the kernels of standard Ubuntu or Debian, and may never be. In order to use it, you need to use a specially-compiled kernel.
 
