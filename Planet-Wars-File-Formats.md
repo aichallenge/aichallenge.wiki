@@ -1,12 +1,6 @@
-#summary Overview and specification of file formats used in the Planet Wars contest.
-
-=Planet Wars File Formats=
-
 This page contains a specification of all the file formats used in the Planet Wars contest. Currently, there are two. The Point-in-Time Format is used to communicate the state of a game of Planet Wars at a given point of time. It is also used to specify Planet Wars maps, since maps are a starting state for a game. The Game Playback format is used to record an entire game of Planet Wars, for later playback and visualization.
 
-<wiki:toc max_depth="2" />
-
-==Planet Wars Point-in-Time Format==
+# Planet Wars Point-in-Time Format
 
 This is a text format which specifies the state of a game of Planet Wars at a single point in time. This format is used in two main places. The first is to specify Planet Wars maps, since maps are just a starting game state. The second is to communicate between the game engine and the client programs (end-user submissions). Basically, the game engine sends a description of the game state to each client, and waits for orders from each client.
 
@@ -24,6 +18,7 @@ P 3.14 2.71 0 15 5 # A neutral planet with real-number coordinates.
 Planets are implicitly numbered starting from zero, in the order that they are encountered in the file.
 
 When players give the order to send ships from one planet to another, they create a fleet. Fleets can take several turns to reach their destination, so they become part of the game state while they are in transit. Fleets are represented by lines that start with a character 'F'. A fleet has
+
   * an owner (integer),
   * a number of ships (integer),
   * a source planet (integer),
@@ -44,7 +39,7 @@ F 2 28 1 2 8 4 # Player two has sent some ships to take over the neutral planet.
 
 The above example is composed of three planets. One is owned by player one, another is owned by player two. Between them is a neutral planet. In addition to the forces owned by each of the two players on the planets themselves, the two players each have fleets in transit. Player one has a fleet of 15 ships that is about to arrive at player two's home planet. Player two has a fleet of 28 ships that is half way to the neutral planet.
 
-==Planet Wars Playback Format==
+# Planet Wars Playback Format
 
 This format is meant to be a complete record of a game of Planet Wars. It will be used primarily to visualize games so that end users can see a playback of their games. Since game playback information will be stored using a string of characters in a MySQL database, newline characters will not be used.
 
