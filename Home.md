@@ -27,3 +27,4 @@ The roadmap for the next contest interations are available on the [forums](http:
 * [[Revenue Models]]
 * [[Epsilon Submission Status Codes]]
 * [[C++ Style Guide]]
+* [[Python Style Guide]]
