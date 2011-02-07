@@ -10,13 +10,15 @@ The roadmap for the next contest interations are available on the [forums](http:
 ## Games
 * [[Game Criteria]]
 * [[Game Ideas]]
-* [[Planet Wars]]
+    * Feel free to suggest more in the [Suggestions Forum](http://ai-contest.com/forum/viewforum.php?f=21)
+* [[Planet Wars]] - *Fall 2010*
     * [[Planet Wars Game Specification]]
     * [[Planet Wars Strategy idea guide]]
     * [[Planet Wars Decentralization Proposal]]
     * [[Planet Wars Engine]]
     * [[Planet Wars File Formats]]
     * [[Planet Wars Tournament Manager]]
+* [Ants](http://ai-contest.com/forum/viewtopic.php?f=21&t=1243) - *Winter 2011*
 
 ## Misc
 * [[How to Contribute]]
