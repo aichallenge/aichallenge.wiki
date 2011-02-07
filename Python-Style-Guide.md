@@ -4,6 +4,6 @@ Although we are not strictly enforcing any style guide at this time, there are a
 * For alignment (eg. putting function arguments or list/tuple elements on multiple lines), use spaces to line up the first argument on each line with the first argument.
 * 80-character lines maximum.
 * Document your code! For example, Python doesn't require you specify the types of the arguments a function takes, and it can be nonintuitive for someone reading the code for the first time.
-
+* For executable scripts please include `#!/usr/bin/env python` and `chmod +x` the file
 
 For more good suggestions, see the [Google Python Style Guide](http://google-styleguide.googlecode.com/svn/trunk/pyguide.html).
