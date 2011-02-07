@@ -1,4 +1,4 @@
-# Introduction
+# Decentralization
 
 My idea is basically to stop running the bots on our only server available.
 Move all the sandboxes on other servers that were volunteered, these servers don't necessarily need a lot of bandwidth(ex: hypertriangle.com, corn-syrup, a few others). The main server can still have mysqld, httpd and the Tournament Manager, but it doesn't have to consume its CPU for the bots.
