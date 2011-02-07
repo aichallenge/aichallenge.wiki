@@ -1,5 +1,3 @@
-**This info does not apply to the zeta engine.**
-
   * 10: entry record created in database.
   * 15: entry archive file placed in temporary directory. Still has to be transferred to where the compile script expects to find it.
   * 20: Ready to be unzipped and compiled.
