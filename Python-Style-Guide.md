@@ -6,4 +6,4 @@ Although we are not strictly enforcing any style guide at this time, there are a
 * Document your code! For example, Python doesn't require you specify the types of the arguments a function takes, and it can be nonintuitive for someone reading the code for the first time.
 * For executable scripts please include `#!/usr/bin/env python` and `chmod +x` the file
 
-For more good suggestions, see the [Google Python Style Guide](http://google-styleguide.googlecode.com/svn/trunk/pyguide.html).
+For more good suggestions, see [PEP 8](http://www.python.org/dev/peps/pep-0008/) and the [Google Python Style Guide](http://google-styleguide.googlecode.com/svn/trunk/pyguide.html).
