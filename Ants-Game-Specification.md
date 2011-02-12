@@ -1,14 +1,34 @@
 Detailed description of the mechanics for Ants.
 
 # Overview
+Ants is an n-player simultaneous game where each player controls a set of ants on a discrete grid with a fog of war. Each turn the players are allowed to move any number of their ants either north, east, south or west. Enemy ants that land too close are automatically engaged in battle, and a food square with an ant near it after battles are resolved is spawned into an ant for that player.
+
+The objective is to eliminate the other colonies from the game, which is achieved by increasing the size of your colony and killing off ants from the other colonies.
+
+# Map
+A map consists of a rectangular grid. Each square can be one of the following things:
+  * Unknown - '?'
+  * Land - '.'
+  * Water - '%'
+  * Food - '*'
+  * An Ant - '[a...z]'
+
+The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming no walls block your path.
+  
+
+# Map Generator
+Maps are generated randomly using a program which is designed to try and result in interesting games while not allowing for people to hard code strategies.
+
+There are currently no restrictions on what form the map generator for the final contest will take, more information will be made available as it is known.
+
+# Bot Input
 
 
+# Bot Output
 
-# The Map
+# Battle Resolution
 
-
-
-# Ants
+# Scoring
 
 
 # File Format
@@ -29,10 +49,7 @@ There is an unspecified maximum turn limit. At the time of this writing, the max
 
 A *turn* is defined as the above four steps. They are performed up to 200 times and then the game stops. This means that the players receive the game state up to 200 times and send sets of orders up to 200 times.
 
-# Bot Input
 
-
-# Bot Output
 
 
 
