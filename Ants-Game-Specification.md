@@ -3,7 +3,7 @@ Detailed description of the mechanics for Ants.
 # Overview
 Ants is an n-player simultaneous game where each player controls a set of ants on a discrete grid with a fog of war. The objective is to have the highest score at the end of the game, which consists of killing the most ants and trying to be the last remaining colony.
 
-Each turn the players are allowed to move any number of their ants either north, east, south or west.  Enemy ants that land too close are automatically engaged in battle, and a food square with ants close enough after battle will either spawn into an ant or disappear, depending on whether their is a conflict.
+Each turn the players are allowed to move any number of their ants either north, east, south or west.  Enemy ants that land too close are automatically engaged in battle, and a food square with ants close enough after battle will either spawn into an ant or disappear, depending on whether there is a conflict.
 
 # Map
 A map consists of a rectangular grid. Each square can be land, water, food, a live ant, a dead ant or unseeable. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming no walls block your path.
@@ -21,20 +21,21 @@ P type value
 
 All values are integers and the possible parameter types are:
 
- * "loadtime": in milliseconds
- * "turntime": in milliseconds
- * "width": of map
- * "height": of map
- * "turns": max turns in the game
- * "viewradius2": interpreted as sqrt(value)
- * "attackradius2": interpreted as sqrt(value)
- * "birthradius2": interpreted as sqrt(value)
+    "loadtime": in milliseconds
+    "turntime": in milliseconds
+    "width": of map
+    "height": of map
+    "turns": max turns in the game
+    "viewradius2": interpreted as sqrt(value)
+    "attackradius2": interpreted as sqrt(value)
+    "birthradius2": interpreted as sqrt(value)
 
 Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up.
 
-Each following turn you will receive information about the map in the following format or a line indicating that the game has ended:
-M [.%*?abcABC]
-end players p1Score ... pnScore
+Each following turn you will either receive a line indicating the game has ended or information about the map in the following format:
+
+    M [.%*?abcABC]
+    end players p1Score ... pnScore
 
 Each line of type 'M' represents one row of the map, passed in order, with the squares being represented in the following format:
 
@@ -49,30 +50,30 @@ The end of input for a turn is indicated by receiving "go" on a separate line.
 
 **Sample Input:**
 
-P loadtime 0.5  
-P turntime 0.5  
-P width 6  
-P height 6  
-P turns 1000  
-P viewradius 10  
-P attackradius 4  
-P birthradius 5  
-ready  
+    P loadtime 0.5  
+    P turntime 0.5  
+    P width 6  
+    P height 6  
+    P turns 1000  
+    P viewradius 10  
+    P attackradius 4  
+    P birthradius 5  
+    ready  
 
-M ??????  
-M ?....?  
-M ......  
-M ..a...  
-M ......  
-M ?....?  
-go  
+    M ??????  
+    M ?....?  
+    M ......  
+    M ..a...  
+    M ......  
+    M ?....?  
+    go  
 
-end 2 0 0
+    end 2 0 0
 
 # Bot Output
 Each bot may move any number of their ants each turn, each move should be on a separate line with the following format:
 
-O x y direction
+    O x y direction
 
 Directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, including "turn 0", bots are to output "go" to indicate to the engine that they have finished issuing moves.
 
@@ -136,70 +137,68 @@ The following conditions will cause the game to end:
 
 The start of the game will consist of the version and parameter information as follows:
 
- * V version  
- * P type value    
- * [.%*abc] #char map giving information about the map  
- * go
+    V version  
+    P type value    
+    [.%*abc] #char map giving information about the map  
+    go
 
 All parameter values are integers and the possible parameter types are:
 
- * "players": number of players
- * "width": of map
- * "height": of map
- * "viewradius": interpreted as sqrt(value)
- * "attackradius": interpreted as sqrt(value)
- * "birthradius": interpreted as sqrt(value)
- * "antvalue": points for a dying ant
+    "players": number of players
+    "width": of map
+    "height": of map
+    "viewradius": interpreted as sqrt(value)
+    "attackradius": interpreted as sqrt(value)
+    "birthradius": interpreted as sqrt(value)
+    "antvalue": points for a dying ant
 
-Each turn:
+The rest of the turns have any of the following lines being passed
 
-Any of the following lines may be passed
-
- * W x y direction               #walk ant
- * C x y direction[may be blank] #collide ant
- * S x y player                  #turn food into ant
- * K x y                         #turn ant into land
- * D x y                         #turn food into land
- * F x y                         #turn land into food
+    W x y direction               #walk ant
+    C x y direction[may be blank] #collide ant
+    S x y player                  #turn food into ant
+    K x y                         #turn ant into land
+    D x y                         #turn food into land
+    F x y                         #turn land into food
 
 The end of a turn is indicated by one of the following two lines, the second indicates the game has ended.  
 
-* go p1Score ... pnScore           #means process moves/end of turn
-* end winner p1score ... pnScore    #winner == 0 for a draw?
+    go p1Score ... pnScore           #means process moves/end of turn
+    end winner p1score ... pnScore    #winner == 0 for a draw?
 
 *the engine should send the moves to the visualizer that lead to the game ending, otherwise it appears as though the game ended one turn earlier than it did.
 
 Sameple Input:   (vision radius is actually 4 and attack radius 2)  
-V 1  
-P players 2  
-P width 10  
-P height 10  
-P viewradius 16  
-P fightradius 4  
-P birthradius 1  
-..........  
-a..b......  
-..........  
-..........  
-aaa.......  
-..........  
-...a.*....  
-..........  
-..........  
-..........  
-go
+    V 1  
+    P players 2  
+    P width 10  
+    P height 10  
+    P viewradius 16  
+    P fightradius 4  
+    P birthradius 1  
+    ..........  
+    a..b......  
+    ..........  
+    ..........  
+    aaa.......  
+    ..........  
+    ...a.*....  
+    ..........  
+    ..........  
+    ..........  
+    go
 
-S 6 6 a  
-go 0 0
+    S 6 6 a  
+    go 0 0
 
-W 0 1 E  
-W 3 1 W  
-K 1 1  
-K 2 1  
-C 0 4 E  
-C 2 4 W  
-C 1 4  
-end 1 5 3
+    W 0 1 E  
+    W 3 1 W  
+    K 1 1  
+    K 2 1  
+    C 0 4 E  
+    C 2 4 W  
+    C 1 4  
+    end 1 5 3
 
 
 # More Information
