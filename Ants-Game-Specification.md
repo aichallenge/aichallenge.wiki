@@ -13,7 +13,7 @@ A map consists of a rectangular grid. Each square can be land, water, food, a li
 A map file is just an ordinary text file with the following format:
 
     width height players
-    [.%*?abc] 
+    [.%*abc] 
 
 **Sample Map:**
     20 20 2
@@ -62,8 +62,8 @@ All values are integers and the possible parameter types are:
 
 Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up. Once you have finished setting up, you are to return "go" on its own line.
 
-**Turn Information:**
-Each following turn you will either receive a line indicating the game has ended or information about the map in the following format:
+**Turn Information:**  
+Each following turn you will either receive a line indicating the game has ended or multiple lines containing information about the map in the following format:
 
     M [.%*?abcABC]
     end players p1Score ... pnScore
@@ -76,6 +76,8 @@ Each line of type 'M' represents one row of the map, passed in order, with the s
  * Live Ant - 'a' or ... or 'z'
  * Dead Ant - 'A' or ... or 'Z'
  * Unknown - '?'
+
+Information is given for ants that died during the battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
 
 The end of input for a turn is indicated by receiving "go" on a separate line.
 
@@ -127,11 +129,13 @@ Grid indexes start from zero and directions are to be passed as either 'N', 'E',
     go  
 
 # Distance
-Distances are calculated using the Euclidean metric, which gives the straight line distance between two points. For two locations a and b, this can be calculated as follows:
+Distances are calculated using the Euclidean metric, which gives the straight line distance between two points. For two locations \(a\) and \(b\), this can be calculated as follows:
  
 \[ dx = min(abs(a.x-b.x), \text{ width}-abs(a.x-b.x)) \]
 \[ dy = min(abs(a.y-b.y), \text{ height}-abs(a.y-b.y)) \]
 \[ distance(a, b) = \sqrt{{dx}^2 + {dy}^2} \]
+
+Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
 
 # Turns
 Once each of the bots has indicated they have finished setting up, the game engine performs the following steps repeatedly:
