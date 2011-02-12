@@ -176,20 +176,21 @@ At the end of the game each players rank is based off the final scores, with a t
 
 # Endbot Conditions
 
-The following conditions will cause a player to finish participating in a game:
+Any of the following conditions will cause a player to finish participating in a game:
 
 * The player has no ants left remaining on the map.
 * The bot crashed.
 * The bot exceeded the time limit without completing its orders.
 
-If a player stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle other ants and spawn new ones with food squares. Their ants just don't make any future moves and you aren't explicitly told they are no longer playing.
+If a player stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle with other ants, and spawn new ones with food squares. Their ants just don't make any future moves and opponents aren't explicitly told those ants are no longer moving.
 
 # Endgame Conditions
 
-The following conditions will cause the game to end:
+Any of the following conditions will cause the game to end:
 
   * The turn limit is reached.
-  * No more than one of the players has any ants left.
+  * No more than one of the players still has ants on the map.
+  * None of the players are still participating in the game.
   * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
 
 If a bot issues an invalid command, it is just ignored. Attempting to walk an ant into a wall is considered to be an invalid command.
