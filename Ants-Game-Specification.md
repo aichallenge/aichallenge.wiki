@@ -20,26 +20,22 @@ At the start of the game there is a "turn 0" where each bot is passed general pa
 P type value
 
 All values are integers and the possible parameter types are:
-
- * "version": of turn input
+ * "loadtime": in milliseconds
+ * "turntime": in milliseconds
  * "width": of map
  * "height": of map
- * "turns"
- * "turntime": in milliseconds
- * "loadtime": in milliseconds
- * "viewradius": interpreted as sqrt(value)
- * "attackradius": interpreted as sqrt(value)
- * "birthradius": interpreted as sqrt(value)
+ * "turns": max turns in the game
+ * "viewradius2": interpreted as sqrt(value)
+ * "attackradius2": interpreted as sqrt(value)
+ * "birthradius2": interpreted as sqrt(value)
 
 Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up.
 
-Each following turn you will either receive height lines of length width containing information about the map followed by a line containing "go" or a single line indicating the game is over with information about the number of players and players scores. The line formats take the form:
-
+Each following turn you will receive information about the map in the following format or a line indicating that the game has ended:
 M [.%*?abcABC]
-E players p1Score ... pnScore
+end players p1Score ... pnScore
 
-
-The possible values represent the following things:
+Each line of type 'M' represents one row of the map, passed in order, with the squares being represented in the following format:
 
   * Land - '.'
   * Water - '%'
@@ -47,6 +43,30 @@ The possible values represent the following things:
   * Live Ant - 'a' or ... or 'z'
   * Dead Ant - 'A' or ... or 'Z'
   * Unknown - '?'
+
+The end of input for a turn is indicated by receiving "go" on a separate line.
+
+**Sample Input:**
+
+P loadtime 0.5  
+P turntime 0.5  
+P width 6  
+P height 6  
+P turns 1000  
+P viewradius 10  
+P attackradius 4  
+P birthradius 5 
+ready  
+
+M ??????  
+M ?....?  
+M ......  
+M ..a...  
+M ......  
+M ?....?  
+go  
+
+end 2 0 0
 
 # Bot Output
 Each bot may move any number of their ants each turn, each move should be on a separate line with the following format:
@@ -115,13 +135,13 @@ The following conditions will cause the game to end:
 
 The start of the game will consist of the version and parameter information as follows:
 
-V version
-P type value
-...
-[.%*abc] #char map giving information about the map
-go
+* V version  
+* P type value    
+* [.%*abc] #char map giving information about the map  
+* go
 
 All parameter values are integers and the possible parameter types are:
+
  * "players": number of players
  * "width": of map
  * "height": of map
@@ -131,13 +151,15 @@ All parameter values are integers and the possible parameter types are:
  * "antvalue": points for a dying ant
 
 Each turn:
+
 Any of the following lines may be passed
-W x y direction               #walk ant
-C x y direction[may be blank] #collide ant
-S x y player                  #turn food into ant
-K x y                         #turn ant into land
-D x y                         #turn food into land
-F x y                         #turn land into food
+
+ * W x y direction               #walk ant
+ * C x y direction[may be blank] #collide ant
+ * S x y player                  #turn food into ant
+ * K x y                         #turn ant into land
+ * D x y                         #turn food into land
+ * F x y                         #turn land into food
 
 The end of a turn is indicated by one of the following two lines, the second indicates the game has ended.
 go p1Score ... pnScore           #means process moves/end of turn
@@ -145,36 +167,36 @@ end winner p1score ... pnScore    #winner == 0 for a draw?
 
 *the engine should send the moves to the visualizer that lead to the game ending, otherwise it appears as though the game ended one turn earlier than it did.
 
-Sameple Input:   (vision radius is actually 4 and attack radius 2)
-V 1
-P players 2
-P width 10
-P height 10
-P viewradius 16
-P fightradius 4
-P birthradius 1
-..........
-a..b......
-..........
-..........
-aaa.......
-..........
-...a.*....
-..........
-..........
-..........
+Sameple Input:   (vision radius is actually 4 and attack radius 2)  
+V 1  
+P players 2  
+P width 10  
+P height 10  
+P viewradius 16  
+P fightradius 4  
+P birthradius 1  
+..........  
+a..b......  
+..........  
+..........  
+aaa.......  
+..........  
+...a.*....  
+..........  
+..........  
+..........  
 go
 
-S 6 6 a
+S 6 6 a  
 go 0 0
 
-W 0 1 E
-W 3 1 W
-K 1 1
-K 2 1
-C 0 4 E
-C 2 4 W
-C 1 4 
+W 0 1 E  
+W 3 1 W  
+K 1 1  
+K 2 1  
+C 0 4 E  
+C 2 4 W  
+C 1 4  
 end 1 5 3
 
 
