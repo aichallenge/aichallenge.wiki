@@ -131,8 +131,8 @@ Grid indexes start from zero and directions are to be passed as either 'N', 'E',
 # Distance
 Distances are calculated using the Euclidean metric, which gives the straight line distance between two points. For two locations \(a\) and \(b\), this can be calculated as follows:
  
-\[ dx = min(abs(a.x-b.x), \text{ width}-abs(a.x-b.x)) \]  
-\[ dy = min(abs(a.y-b.y), \text{ height}-abs(a.y-b.y)) \]  
+\[ dx = min(abs(a.x-b.x), \text{ width}-abs(a.x-b.x)) \]
+\[ dy = min(abs(a.y-b.y), \text{ height}-abs(a.y-b.y)) \]
 \[ distance(a, b) = \sqrt{{dx}^2 + {dy}^2} \]
 
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
