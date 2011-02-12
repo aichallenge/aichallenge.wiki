@@ -47,7 +47,7 @@ There are currently no further restrictions on what form the map generator for t
 **Parameter Information:**  
 At the start of a game each bot is passed general parameters about the game, bots are then given time for different languages to set up and to allocate memory. Each parameter will be passed on a separate line with the following format:
 
-P type value
+    P type value
 
 All values are integers and the possible parameter types are:
 
@@ -70,12 +70,12 @@ Each following turn you will either receive a line indicating the game has ended
 
 Each line of type 'M' represents one row of the map, passed in order, with the squares being represented in the following format:
 
- * Land - '.'
- * Water - '%'
- * Food - '*'
- * Live Ant - 'a' or ... or 'z'
- * Dead Ant - 'A' or ... or 'Z'
- * Unknown - '?'
+    '?' - Unknown 
+    '.' - Land 
+    '%' - Water  
+    '*' - Food  
+    'a' or ... or 'z' - Live Ant 
+    'A' or ... or 'Z' - Dead Ant  
 
 Information is given for ants that died during the battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
 
@@ -131,8 +131,8 @@ Grid indexes start from zero and directions are to be passed as either 'N', 'E',
 # Distance
 Distances are calculated using the Euclidean metric, which gives the straight line distance between two points. For two locations \(a\) and \(b\), this can be calculated as follows:
  
-\[ dx = min(abs(a.x-b.x), \text{ width}-abs(a.x-b.x)) \]
-\[ dy = min(abs(a.y-b.y), \text{ height}-abs(a.y-b.y)) \]
+\[ dx = min(abs(a.x-b.x), \text{ width}-abs(a.x-b.x)) \]  
+\[ dy = min(abs(a.y-b.y), \text{ height}-abs(a.y-b.y)) \]  
 \[ distance(a, b) = \sqrt{{dx}^2 + {dy}^2} \]
 
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
@@ -178,9 +178,9 @@ At the end of the game each players rank is based off the final scores, with a t
 
 Any of the following conditions will cause a player to finish participating in a game:
 
-* The player has no ants left remaining on the map.
-* The bot crashed.
-* The bot exceeded the time limit without completing its orders.
+ * The player has no ants left remaining on the map.
+ * The bot crashed.
+ * The bot exceeded the time limit without completing its orders.
 
 If a player stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle with other ants, and spawn new ones with food squares. Their ants just don't make any future moves and opponents aren't explicitly told those ants are no longer moving.
 
@@ -188,10 +188,10 @@ If a player stops participating due to a crash or timeout, their ants remain on 
 
 Any of the following conditions will cause the game to end:
 
-  * The turn limit is reached.
-  * No more than one of the players still has ants on the map.
-  * None of the players are still participating in the game.
-  * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
+ * The turn limit is reached.
+ * No more than one of the players still has ants on the map.
+ * None of the players are still participating in the game.
+ * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
 
 If a bot issues an invalid command, it is just ignored. Attempting to walk an ant into a wall is considered to be an invalid command.
 
@@ -228,9 +228,7 @@ The end of a turn is indicated by one of the following two lines, the second ind
     go p1Score ... pnScore           #means process moves/end of turn
     end winner p1score ... pnScore    #winner == 0 for a draw?
 
-*the engine should send the moves to the visualizer that lead to the game ending, otherwise it appears as though the game ended one turn earlier than it did.
-
-Sameple Input:   (vision radius is actually 4 and battle radius 2)  
+**Sameple Input:**  
     V 1  
     P players 2  
     P width 10  
