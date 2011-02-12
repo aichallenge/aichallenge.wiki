@@ -50,22 +50,22 @@ The end of input for a turn is indicated by receiving "go" on a separate line.
 
 **Sample Input:**
 
-    P loadtime 0.5  
-    P turntime 0.5  
+    P loadtime 1500  
+    P turntime 500  
     P width 6  
     P height 6  
     P turns 1000  
     P viewradius 10  
     P attackradius 4  
-    P birthradius 5  
+    P birthradius 2  
     ready  
 
     M ??????  
-    M ?....?  
+    M ?%%..?  
     M ......  
     M ..a...  
     M ......  
-    M ?....?  
+    M ?...*?  
     go  
 
     end 2 0 0
