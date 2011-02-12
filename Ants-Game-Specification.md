@@ -55,9 +55,9 @@ The end of input for a turn is indicated by receiving "go" on a separate line.
     P width 6  
     P height 6  
     P turns 1000  
-    P viewradius 10  
-    P attackradius 4  
-    P birthradius 2  
+    P viewradius2 10  
+    P attackradius2 4  
+    P birthradius2 2  
     ready  
 
     M ??????  
