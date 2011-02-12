@@ -50,22 +50,36 @@ The end of input for a turn is indicated by receiving "go" on a separate line.
 
 **Sample Input:**
 
-    P loadtime 1500  
-    P turntime 500  
-    P width 6  
-    P height 6  
+    P loadtime 2000  
+    P turntime 2000  
+    P width 20  
+    P height 20  
     P turns 1000  
-    P viewradius2 10  
-    P attackradius2 4  
-    P birthradius2 2  
+    P viewradius2 96  
+    P attackradius2 5  
+    P birthradius2 1  
     ready  
 
-    M ??????  
-    M ?%%..?  
-    M ......  
-    M ..a...  
-    M ......  
-    M ?...*?  
+    M ??????.......???????
+    M ????...........?????
+    M ???.............????
+    M ??...............???
+    M ?.................??
+    M ?....*............??
+    M ......%..b.........?
+    M ...................?
+    M ...................?
+    M .........a.........?
+    M ...................?
+    M ...................?
+    M ...................?
+    M ?.................??
+    M ?.................??
+    M ??...............???
+    M ???.............????
+    M ????...........?????
+    M ??????.......???????
+    M ????????????????????
     go  
 
     end 2 0 0
@@ -75,7 +89,11 @@ Each bot may move any number of their ants each turn, each move should be on a s
 
     O x y direction
 
-Directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, including "turn 0", bots are to output "go" to indicate to the engine that they have finished issuing moves.
+Grid indexes start from zero and directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, including "turn 0", bots are to output "go" to indicate to the engine that they have finished issuing moves. Below is sample output from player a in the above game.
+
+    go  
+    O 9 9 N  
+    go  
 
 # Battle Resolution
 Option 1:
@@ -103,10 +121,10 @@ If the game ends before the maximum number of turns are reached, the last surviv
 
 # Turns
 
-The game engine performs the following steps repeatedly:
+Once each of the bots has indicated they have finished setting up, the game engine performs the following steps repeatedly:
 
 1. Send the game state to the players.
-2. Receive orders from both players.
+2. Receive orders from the players.
 3. Update the game state.
 4. Check for endgame conditions.
 
