@@ -20,6 +20,7 @@ At the start of the game there is a "turn 0" where each bot is passed general pa
 P type value
 
 All values are integers and the possible parameter types are:
+
  * "loadtime": in milliseconds
  * "turntime": in milliseconds
  * "width": of map
@@ -37,12 +38,12 @@ end players p1Score ... pnScore
 
 Each line of type 'M' represents one row of the map, passed in order, with the squares being represented in the following format:
 
-  * Land - '.'
-  * Water - '%'
-  * Food - '*'
-  * Live Ant - 'a' or ... or 'z'
-  * Dead Ant - 'A' or ... or 'Z'
-  * Unknown - '?'
+ * Land - '.'
+ * Water - '%'
+ * Food - '*'
+ * Live Ant - 'a' or ... or 'z'
+ * Dead Ant - 'A' or ... or 'Z'
+ * Unknown - '?'
 
 The end of input for a turn is indicated by receiving "go" on a separate line.
 
@@ -55,7 +56,7 @@ P height 6
 P turns 1000  
 P viewradius 10  
 P attackradius 4  
-P birthradius 5 
+P birthradius 5  
 ready  
 
 M ??????  
@@ -135,10 +136,10 @@ The following conditions will cause the game to end:
 
 The start of the game will consist of the version and parameter information as follows:
 
-* V version  
-* P type value    
-* [.%*abc] #char map giving information about the map  
-* go
+ * V version  
+ * P type value    
+ * [.%*abc] #char map giving information about the map  
+ * go
 
 All parameter values are integers and the possible parameter types are:
 
@@ -161,9 +162,10 @@ Any of the following lines may be passed
  * D x y                         #turn food into land
  * F x y                         #turn land into food
 
-The end of a turn is indicated by one of the following two lines, the second indicates the game has ended.
-go p1Score ... pnScore           #means process moves/end of turn
-end winner p1score ... pnScore    #winner == 0 for a draw?
+The end of a turn is indicated by one of the following two lines, the second indicates the game has ended.  
+
+* go p1Score ... pnScore           #means process moves/end of turn
+* end winner p1score ... pnScore    #winner == 0 for a draw?
 
 *the engine should send the moves to the visualizer that lead to the game ending, otherwise it appears as though the game ended one turn earlier than it did.
 
