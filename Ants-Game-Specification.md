@@ -7,6 +7,7 @@ The objective is to eliminate the other colonies from the game, which is achieve
 
 # Map
 A map consists of a rectangular grid. Each square can be one of the following things:
+
   * Unknown - '?'
   * Land - '.'
   * Water - '%'
