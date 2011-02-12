@@ -12,7 +12,7 @@ A map consists of a rectangular grid. Each square can be one of the following th
   * Land - '.'
   * Water - '%'
   * Food - '*'
-  * An Ant - '[a...z]'
+  * An Ant - 'a' or ... or 'z'
 
 The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming no walls block your path.
   
