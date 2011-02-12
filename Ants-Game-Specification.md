@@ -20,6 +20,7 @@ At the start of the game there is a "turn 0" where each bot is passed general pa
 P type value
 
 All values are integers and the possible parameter types are:
+
  * "version": of turn input
  * "width": of map
  * "height": of map
@@ -46,27 +47,6 @@ The possible values represent the following things:
   * Live Ant - 'a' or ... or 'z'
   * Dead Ant - 'A' or ... or 'Z'
   * Unknown - '?'
-
-Sample Input:
-P width 6
-P height 6
-P turns 200
-P turntime 5000
-P loadtime 5000
-P viewradius 10
-P attackradius 5
-P birthradius 1
-ready
-
-M ??????
-M ?...??
-M .....?
-M ..a..?
-M .....?
-M ?...??
-go
-
-end 2 0 0 0
 
 # Bot Output
 Each bot may move any number of their ants each turn, each move should be on a separate line with the following format:
