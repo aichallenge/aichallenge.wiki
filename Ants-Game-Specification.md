@@ -29,14 +29,14 @@ There is an unspecified maximum turn limit. At the time of this writing, the max
 
 A *turn* is defined as the above four steps. They are performed up to 200 times and then the game stops. This means that the players receive the game state up to 200 times and send sets of orders up to 200 times.
 
-# Bot I/O
+# Bot Input
 
 
-## Bot Orders
+# Bot Output
 
 
 
-## Game State Update
+# Game State Update
 
 
 # Endgame Conditions
