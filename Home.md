@@ -20,7 +20,7 @@ The roadmap for the next contest interations are available on the [forums](http:
     * [[Planet Wars Tournament Manager]]
 * [[Ants]] - *Winter 2011*
     * [[Ants Game Specification]]
-    * In development
+    * [[Ants Strategy Guide]]
 
 ## Misc
 * [[How to Contribute]]
