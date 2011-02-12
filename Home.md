@@ -18,7 +18,7 @@ The roadmap for the next contest interations are available on the [forums](http:
     * [[Planet Wars Engine]]
     * [[Planet Wars File Formats]]
     * [[Planet Wars Tournament Manager]]
-* [Ants](http://ai-contest.com/forum/viewtopic.php?f=21&t=1243) - *Winter 2011*
+* [[Ants]] - *Winter 2011*
     * In development
 
 ## Misc
