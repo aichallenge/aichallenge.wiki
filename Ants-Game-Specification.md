@@ -113,7 +113,7 @@ The end of input for a turn is indicated by receiving "go" on a separate line.
     M ??????.......???????
     go  
 
-    end 2 1 1
+    end 0 1 1
 
 # Bot Output
 Once the bot has been passed the parameters at the start of the game and they have finished setting up, it is to output "go" on its own line to the engine.
