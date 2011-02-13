@@ -116,13 +116,13 @@ The end of input for a turn is indicated by receiving "go" on a separate line.
     end 0 1 1
 
 # Bot Output
-Once the bot has been passed the parameters at the start of the game and they have finished setting up, it is to output "go" on its own line to the engine.
+Once the bot has been passed the parameters at the start of the game and it has finished setting up, it is to output "go" on its own line to the engine.
 
 Each bot may move any number of their ants each turn either north, east, south or west, provided the destination square does not contain a wall. Each move should be on a separate line with the following format:
 
     O row col direction
 
-Grid indexes start from zero and directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, bots are to output "go" to indicate to the engine that they have finished issuing moves. Below is sample output from player a in the above game.
+Grid indexes start from zero and directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, bots are to output "go" to indicate to the engine that it has finished issuing moves. Below is sample output from player a in the above game.
 
     go  
     O 10 9 N  
@@ -148,7 +148,7 @@ Only movement is blocked by walls. Ants can see, battle and spawn through walls.
 If a bot issues a move for an ant into a wall, it is considered an invalid move and therefore ignored.
 
 # Turns
-Once each of the bots has indicated they have finished setting up, the game engine performs the following steps repeatedly:
+Once each of the bots has indicated it hs finished setting up, the game engine performs the following steps repeatedly:
 
 1. Send the game state to the players.
 2. Receive orders from the players.
