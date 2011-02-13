@@ -12,7 +12,7 @@ A map consists of a rectangular grid. Each square can be land, a wall, food, a l
 
 A map file is just an ordinary text file with the following format:
 
-    width height players
+    rows cols players
     [.%*abc] 
 
 **Sample Map:**
@@ -38,8 +38,6 @@ A map file is just an ordinary text file with the following format:
     ....................
     ....................
 
-The engine considers each line to be a row in the grid, meaning that the information passed to each bot will have information appearing as though it is the transpose of what is in the map file. This should not make any difference to how your bot performs, but you may want to transpose a map when outputting it for debugging purposes.
-
 # Map Generator
 Maps are generated randomly using a program which is designed to try and result in interesting games while not allowing for people to hard code strategies.
 
@@ -53,8 +51,8 @@ At the start of a game each bot is passed general parameters about the game, bot
 All values are integers and the possible parameter types are:
     "loadtime"       # in milliseconds
     "turntime"       # in milliseconds
-    "width"          # of the map
-    "height"         # of the map
+    "rows"           # of the map
+    "cols"           # of the map
     "turns"          # max turns in the game
     "viewradius2"    # view radius squared
     "battleradius2"  # battle radius squared
@@ -85,8 +83,8 @@ The end of input for a turn is indicated by receiving "go" on a separate line.
 
     P loadtime 2000  
     P turntime 2000  
-    P width 20  
-    P height 20  
+    P rows 20  
+    P cols 20  
     P turns 1000  
     P viewradius2 96  
     P battleradius2 5  
@@ -122,20 +120,20 @@ Once the bot has been passed the parameters at the start of the game and they ha
 
 Each bot may move any number of their ants each turn either north, east, south or west, provided the destination square does not contain a wall. Each move should be on a separate line with the following format:
 
-    O x y direction
+    O row col direction
 
 Grid indexes start from zero and directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, bots are to output "go" to indicate to the engine that they have finished issuing moves. Below is sample output from player a in the above game.
 
     go  
-    O 9 10 N  
+    O 10 9 N  
     go  
 
 # Distance
 Distances are calculated using the Euclidean metric, which gives the straight line distance between two points. For two locations \(a\) and \(b\), this can be calculated as follows:
  
-\[ dx = min(abs(a.x-b.x), \text{ width}-abs(a.x-b.x)) \]
-\[ dy = min(abs(a.y-b.y), \text{ height}-abs(a.y-b.y)) \]
-\[ distance(a, b) = \sqrt{{dx}^2 + {dy}^2} \]
+\[ dr = min(abs(a.row-b.row), \text{ width}-abs(a.row-b.row)) \]
+\[ dc = min(abs(a.col-b.col), \text{ height}-abs(a.col-b.col)) \]
+\[ distance(a, b) = \sqrt{{dr}^2 + {dc}^2} \]
 
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
 
@@ -220,20 +218,20 @@ The start of the game will consist of the version and parameter information as f
 
 All parameter values are integers and the possible parameter types are:
     "players"        # number of players
-    "width"          # of the map
-    "height"         # of the map
+    "rows"           # of the map
+    "cols"           # of the map
     "viewradius2"    # view radius squared
     "battleradius2"  # battle radius squared
     "spawnradius2"   # spawn radius squared
     "antvalue"       # points for a dying ant
 
 The rest of the turns have any of the following lines being passed
-    W x y direction               #walk ant
-    C x y direction[may be blank] #collide ant
-    S x y player                  #turn food into ant
-    K x y                         #turn ant into land
-    D x y                         #turn food into land
-    F x y                         #turn land into food
+    W row col direction               #walk ant
+    C row col direction[may be blank] #collide ant
+    S row col player                  #turn food into ant
+    K row col                         #turn ant into land
+    D row col                         #turn food into land
+    F row col                         #turn land into food
 
 The end of a turn is indicated by one of the following two lines, the second indicates the game has ended.  
 
@@ -243,8 +241,8 @@ The end of a turn is indicated by one of the following two lines, the second ind
 **Sameple Input:**  
     V 1  
     P players 2  
-    P width 10  
-    P height 10  
+    P rows 10  
+    P cols 10  
     P viewradius 16  
     P battleradius 4  
     P spawnradius 1  
