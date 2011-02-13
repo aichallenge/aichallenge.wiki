@@ -132,7 +132,7 @@ Grid indexes start from zero and directions are to be passed as either 'N', 'E',
 Distances are calculated using the Euclidean metric, which gives the straight line distance between two points. For two locations \(a\) and \(b\), this can be calculated as follows:
  
 \[ dr = min(abs(a.row-b.row), \text{ rows}-abs(a.row-b.row)) \]
-\[ dc = min(abs(a.col-b.col), \text{ rows}-abs(a.col-b.col)) \]
+\[ dc = min(abs(a.col-b.col), \text{ cols}-abs(a.col-b.col)) \]
 \[ distance(a, b) = \sqrt{{dr}^2 + {dc}^2} \]
 
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
@@ -235,8 +235,8 @@ The rest of the turns have any of the following lines being passed
 
 The end of a turn is indicated by one of the following two lines, the second indicates the game has ended.  
 
-    go p1Score ... pnScore           #means process moves/end of turn
-    end winner p1score ... pnScore    #winner == 0 for a draw?
+    go p1Score ... pnScore           
+    end winner p1score ... pnScore   
 
 **Sameple Input:**  
     V 1  
