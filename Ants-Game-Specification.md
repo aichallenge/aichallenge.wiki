@@ -170,10 +170,10 @@ If a bot issues an invalid command, it is just ignored. Attempting to walk an an
 If more than one ant is in a square once all moves have been made, each of these ants automatically dies. No points are assigned for these deaths and you wont see information about these dead ants.
 
 ## Battle Resolution
-If there are opponent ants within the battle radius of an ant, the ants automatically engage in a battle, even over a wall region. The process for resolving such battles is outlined below:
+If there are opponent ants within the battle radius of an ant, the ants automatically engage in a battle, even over a wall region. The process for checking which ants live or die is outlined below:
 
 **Battle Option 1:**
-For each ant, count up the number of enemy ants within the fight radius. A given ant lives if it has less enemies in range than any of those enemies in range have.
+For each ant \(a\), find the set of enemy ants within the fight radius, \(enemies(a)\) . A given ant \(a\) lives if it has less enemies in range than any of those enemies in range have, that is, \(enemies(a).size < max(enemies(enemies(a)).size) \).
 
 **Battle Option 2:**
 Iteratively remove the closest enemy ants that are within the battle radius from each other until no enemy ants remain within range of each other.
