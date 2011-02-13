@@ -1,7 +1,7 @@
 Detailed description of the mechanics for Ants.
 
 # Overview
-Ants is an n-player simultaneous game where each player controls a set of ants on a discrete grid with a fog of war. The objective is to have the highest score at the end of the game, which consists of killing the most ants and trying to be the last remaining colony.
+Ants is an n-player simultaneous game where each player controls a set of ants on a rectangular grid with the edges wrapped and a fog of war. The objective is to have the highest score at the end of the game, which consists of killing the most ants and trying to be the last remaining colony.
 
 Each turn the players are allowed to move any number of their ants either north, east, south or west.  Enemy ants that land too close are automatically engaged in battle, and a food square with ants close enough after battle will either spawn into an ant or disappear, depending on whether there is a conflict.
 
@@ -51,9 +51,9 @@ At the start of a game each bot is passed general parameters about the game, bot
 All values are integers and the possible parameter types are:
     "loadtime"       # in milliseconds
     "turntime"       # in milliseconds
-    "rows"           # of the map
-    "cols"           # of the map
-    "turns"          # max turns in the game
+    "rows"           # number of rows in the map
+    "cols"           # number of columns in the map
+    "turns"          # maximum number of turns in the game
     "viewradius2"    # view radius squared
     "battleradius2"  # battle radius squared
     "spawnradius2"   # spawn radius squared
@@ -218,8 +218,8 @@ The start of the game will consist of the version and parameter information as f
 
 All parameter values are integers and the possible parameter types are:
     "players"        # number of players
-    "rows"           # of the map
-    "cols"           # of the map
+    "rows"           # number of rows in the map
+    "cols"           # number of columns in the map
     "viewradius2"    # view radius squared
     "battleradius2"  # battle radius squared
     "spawnradius2"   # spawn radius squared
