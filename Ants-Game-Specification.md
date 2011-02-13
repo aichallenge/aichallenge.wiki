@@ -1,14 +1,14 @@
 Detailed description of the mechanics for Ants.
 
 # Overview
-Ants is an n-player simultaneous game where each player controls a set of ants on a rectangular grid with the edges wrapped and a fog of war. The objective is to have the highest score at the end of the game, which consists of killing the most ants and trying to be the last remaining colony.
+Ants is an n-player simultaneous game where each player controls a set of ants on a rectangular grid with the edges wrapped and a fog of war. The objective is to have the highest score at the end of the game, which is achieved by killing the most enemy ants and trying to be the last remaining colony.
 
 Each turn the players are allowed to move any number of their ants either north, east, south or west.  Enemy ants that land too close are automatically engaged in battle, and a food square with ants close enough after battle will either spawn into an ant or disappear, depending on whether there is a conflict.
 
 A players bot is a program written in a language of their choice that communicates with the game engine via standard input and output channels.
 
 # Maps
-A map consists of a rectangular grid. Each square can be land, a wall, food, a live ant, a dead ant or unseeable. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming no walls block your path.
+A map consists of a rectangular grid. Each square can be land, water, food, a live ant, a dead ant or unseeable. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
 
 A map file is just an ordinary text file with the following format:
 
@@ -70,7 +70,7 @@ Each line of type 'M' represents one row of the map, passed in order, with the s
 
          '?'      # Unknown 
          '.'      # Land 
-         '%'      # Wall  
+         '%'      # Water  
          '*'      # Food  
     'a', ..., 'z' # Live Ant 
     'A', ..., 'Z' # Dead Ant  
@@ -118,7 +118,7 @@ The end of input for a turn is indicated by receiving "go" on a separate line.
 # Bot Output
 Once the bot has been passed the parameters at the start of the game and it has finished setting up, it is to output "go" on its own line to the engine.
 
-Each bot may move any number of their ants each turn either north, east, south or west, provided the destination square does not contain a wall. Each move should be on a separate line with the following format:
+Each bot may move any number of their ants each turn either north, east, south or west, provided the destination square is not water. Each move should be on a separate line with the following format:
 
     O row col direction
 
@@ -142,10 +142,8 @@ Each bot is passed a parameter at the start of the game indicating the square of
 
 Each turn you are only given current information for the squares that your live ants can currently see, every other square is marked as unseen with '?'.
 
-# Wall Blocking
-Only movement is blocked by walls. Ants can see, battle and spawn through walls. If you insist, you can think of this as the walls only being so high that they block movement.
-
-If a bot issues a move for an ant into a wall, it is considered an invalid move and therefore ignored.
+# Water Blocking
+Only movement is blocked by water. Ants can see, battle and spawn over water. If a bot issues a move for an ant onto water, it is considered an invalid move and therefore ignored.
 
 # Turns
 Once each of the bots has indicated it hs finished setting up, the game engine performs the following steps repeatedly:
@@ -162,16 +160,18 @@ A *turn* is defined as the above steps. They are performed up to the maximum num
 # Game State Update
 After receiving complete lists of commands from the players, the engine then updates the game state, advancing the game to the next turn. This happens in four phases: movement, collision resolution, battle resolution, and spawn resolution.
 
-If a bot issues an invalid command, it is just ignored. Attempting to walk an ant into a wall is considered to be an invalid command.
+If a bot issues an invalid move, it is just ignored. Attempting to walk an ant onto water is considered to be an invalid move.
 
 ## Collision Resolution
 If more than one ant is in a square once all moves have been made, each of these ants automatically dies. No points are assigned for these deaths and you wont see information about these dead ants.
 
 ## Battle Resolution
-If there are opponent ants within the battle radius of an ant, the ants automatically engage in a battle, even over a wall region. The process for checking which ants live or die is outlined below:
+If there are opponent ants within the battle radius of an ant, the ants automatically engage in a battle, even over water. The process for checking which ants live or die is outlined below:
 
 **Battle Option 1:**
 For each ant \(a\), find the set of enemy ants within the fight radius, \(enemies(a)\) . A given ant \(a\) lives if it has less enemies in range than any of those enemies in range have, that is, \(enemies(a).size < \min_{b \in enemies(a)}(enemies(b).size) \).
+
+This could also be stated as, \(enemies(a).size < enemies(b).size \text{ } \forall \text{ } b \in enemies(a)\).
 
 **Battle Option 2:**
 Iteratively remove the closest enemy ants that are within the battle radius from each other until no enemy ants remain within range of each other.
