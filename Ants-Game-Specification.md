@@ -146,7 +146,7 @@ Each turn you are only given current information for the squares that your live 
 Only movement is blocked by water. Ants can see, battle and spawn over water. If a bot issues a move for an ant onto water, it is considered an invalid move and therefore ignored.
 
 # Turns
-Once each of the bots has indicated it hs finished setting up, the game engine performs the following steps repeatedly:
+Once each of the bots has indicated it has finished setting up, the game engine performs the following steps repeatedly:
 
 1. Send the game state to the players.
 2. Receive orders from the players.
