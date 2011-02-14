@@ -169,9 +169,7 @@ If more than one ant is in a square once all moves have been made, each of these
 If there are opponent ants within the battle radius of an ant, the ants automatically engage in a battle, even over water. The process for checking which ants live or die is outlined below:
 
 **Battle Option 1:**
-For each ant \(a\), find the set of enemy ants within the fight radius, \(enemies(a)\) . A given ant \(a\) lives if it has less enemies in range than any of those enemies in range have, that is, \(enemies(a).size < \min_{b \in enemies(a)}(enemies(b).size) \).
-
-This could also be stated as, \(enemies(a).size < enemies(b).size \text{ } \forall \text{ } b \in enemies(a)\).
+For each ant \(a\), find the set of enemy ants within the fight radius, \(enemies(a)\) . A given ant \(a\) dies if it has at least as many enemies in range as at least one of those enemies in range have, that is, \( \exists b \in enemies(a) \text{ } st \text{ } enemies(b).size \leq enemies(a).size \).
 
 **Battle Option 2:**
 Iteratively remove the closest enemy ants that are within the battle radius from each other until no enemy ants remain within range of each other.
