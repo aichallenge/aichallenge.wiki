@@ -45,7 +45,7 @@ There are currently no further restrictions on what form the map generator for t
 
 # Bot Input
 **Parameter Information:**  
-At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Each parameter will be passed on a separate line with the following format:
+At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Parameter will then be passed on separate lines with the following format:
     type value
 
 All values are integers and the possible parameter types are:
@@ -65,10 +65,10 @@ Each following turn begins with a line:
     turn turnNo
 
 Followed by lines of information about the squares you can currently see with the following format: 
-    F row col                            # food square
-    A row col owner                      # live ant square
-    D row col owner                      # dead ant
-    W row col                            # water square
+    f row col                            # food square
+    a row col owner                      # live ant square
+    d row col owner                      # dead ant
+    w row col                            # water square
 
 The end of input for a turn is indicated by receiving "go" on its own line.
 
@@ -189,8 +189,11 @@ At the end of the game each players rank is based off the final scores, with a t
 The start of the game will consist of the version and parameter information as follows:
 
     V version  
-    P type value    
-    [.%*abc] #char map giving information about the map  
+
+    turn 0
+    type value   
+    ...
+    m [.%*abc] #char map giving information about the map  
     go
 
 All parameter values are integers and the possible parameter types are:
@@ -202,18 +205,17 @@ All parameter values are integers and the possible parameter types are:
     "spawnradius2"   # spawn radius squared
     "antvalue"       # points for a dying ant
 
-The rest of the turns have any of the following lines being passed
-    W row col direction               #walk ant
-    C row col direction[may be blank] #collide ant
-    S row col player                  #turn food into ant
-    K row col                         #turn ant into land
-    D row col                         #turn food into land
-    F row col                         #turn land into food
 
-The end of a turn is indicated by one of the following two lines, the second indicates the game has ended.  
+Each following turn begins by indicating which turn it is, or just a single line "end" indicating the following lines contain information for the final state of the game:
+    turn turnNo
 
-    go p1Score ... pnScore           
-    end winner p1score ... pnScore   
+Followed by lines of information about the current state with the following format:
+    f row col                            # food square
+    a row col owner                      # live ant square
+    d row col owner                      # dead ant
+
+
+
 
 **Sameple Input:**  
     V 1  
@@ -235,19 +237,10 @@ The end of a turn is indicated by one of the following two lines, the second ind
     ..........  
     ..........  
     ..........  
-    go
-
-    S 6 6 a  
-    go 0 0
-
-    W 1 0 E  
-    W 1 3 W  
-    K 1 1  
-    K 1 2  
-    C 4 0 E  
-    C 4 2 W  
-    C 4 1  
-    end 1 5 3
+    
+    turn 1
+    #will do this later
+    
 
 
 # More Information
