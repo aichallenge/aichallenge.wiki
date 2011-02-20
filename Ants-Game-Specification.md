@@ -48,7 +48,7 @@ There are currently no further restrictions on what form the map generator for t
 At the start of a game each bot is passed general parameters about the game, bots are then given time for different languages to set up, and to allocate memory. Each parameter will be passed on a separate line with the following format:
     P type value
 
-All values are integers and the possible parameter types are:
+All values are natural numbers, and the possible parameter types are:
     "loadtime"       # in milliseconds
     "turntime"       # in milliseconds
     "rows"           # number of rows in the map
