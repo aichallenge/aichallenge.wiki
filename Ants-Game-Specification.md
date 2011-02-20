@@ -45,10 +45,10 @@ There are currently no further restrictions on what form the map generator for t
 
 # Bot Input
 **Parameter Information:**  
-At the start of a game each bot is passed general parameters about the game, bots are then given time for different languages to set up, and to allocate memory. Each parameter will be passed on a separate line with the following format:
-    P type value
+At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Each parameter will be passed on a separate line with the following format:
+    type value
 
-All values are natural numbers, and the possible parameter types are:
+All values are integers and the possible parameter types are:
     "loadtime"       # in milliseconds
     "turntime"       # in milliseconds
     "rows"           # number of rows in the map
@@ -58,62 +58,39 @@ All values are natural numbers, and the possible parameter types are:
     "battleradius2"  # battle radius squared
     "spawnradius2"   # spawn radius squared
 
-Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up. Once you have finished setting up, you are to output "go" on its own line.
+Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up for as long as the loadtime specifies. Once you have finished setting up, you are to output "go" on its own line.
 
 **Turn Information:**  
-Each following turn you will either receive a line indicating the game has ended or multiple lines containing information about the map in the following format:
+Each following turn begins with a line:
+    turn turnNo
 
-    M [.%*?abcABC]
-    end players p1Score ... pnScore
+Followed by lines of information about the squares you can currently see with the following format: 
+    F row col                            # food square
+    A row col owner                      # live ant square
+    D row col owner                      # dead ant
+    W row col                            # water square
 
-Each line of type 'M' represents one row of the map, passed in order, with the squares being represented in the following format:
+The end of input for a turn is indicated by receiving "go" on its own line.
 
-         '?'      # Unknown 
-         '.'      # Land 
-         '%'      # Water  
-         '*'      # Food  
-    'a', ..., 'z' # Live Ant 
-    'A', ..., 'Z' # Dead Ant  
+Information about a water square will only be sent the first turn in which it is visible by one of your live ants. You will be passed information for live ants and food squares every turn they are within sight of one of your currently live ants. 
 
 Information is given for ants that died during the battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
 
-The end of input for a turn is indicated by receiving "go" on a separate line.
-
 **Sample Input:**
-
-    P loadtime 2000  
-    P turntime 2000  
-    P rows 20  
-    P cols 20  
-    P turns 1000  
-    P viewradius2 96  
-    P battleradius2 5  
-    P spawnradius2 1  
+    turn 0
+    loadtime 2000  
+    turntime 2000  
+    rows 20  
+    cols 20  
+    turns 1000  
+    viewradius2 96  
+    battleradius2 5  
+    spawnradius2 1  
     ready  
 
-    M ????????????????????
-    M ??????.......???????
-    M ????...........?????
-    M ???.............????
-    M ??...............???
-    M ?.................??
-    M ?....*............??
-    M ......%..b.........?
-    M ...................?
-    M ...................?
-    M .........a.........?
-    M ...................?
-    M ...................?
-    M ...................?
-    M ?.................??
-    M ?.................??
-    M ??...............???
-    M ???.............????
-    M ????...........?????
-    M ??????.......???????
+    turn 1
+    #state info
     go  
-
-    end 0 1 1
 
 # Bot Output
 Once the bot has been passed the parameters at the start of the game and it has finished setting up, it is to output "go" on its own line to the engine.
@@ -240,11 +217,13 @@ The end of a turn is indicated by one of the following two lines, the second ind
 
 **Sameple Input:**  
     V 1  
-    P players 2  
-    P rows 10  
-    P cols 10  
-    P viewradius 16  
-    P battleradius 4  
+
+    turn 0
+    players 2  
+    rows 10  
+    cols 10  
+    viewradius 16  
+    battleradius 4  
     P spawnradius 1  
     ..........  
     a..b......  
