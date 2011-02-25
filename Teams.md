@@ -10,6 +10,7 @@
 # Ants
 * Leader: McLeopold
 * antimatroid
+* Frontier
 
 # Zeta
 ## Website
