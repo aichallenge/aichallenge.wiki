@@ -89,20 +89,24 @@ Information is given for ants that died during the battle resolution of the prev
     ready  
 
     turn 1
-    #state info
+    a 2 2 0
+    f 3 3
+    w 1 1
     go  
+
+    end 4 0 0 0 0
 
 # Bot Output
 Once the bot has been passed the parameters at the start of the game and it has finished setting up, it is to output "go" on its own line to the engine.
 
 Each bot may move any number of their ants each turn either north, east, south or west, provided the destination square is not water. Each move should be on a separate line with the following format:
 
-    O row col direction
+    o row col direction
 
 Grid indexes start from zero and directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, bots are to output "go" to indicate to the engine that it has finished issuing moves. Below is sample output from player a in the above game.
 
     go  
-    O 10 9 N  
+    o 2 2 N  
     go  
 
 # Distance
