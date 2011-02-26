@@ -1,12 +1,23 @@
 # Starter Package Strategy
 
-The starter bots should reset all information for grids each turn then simply move each ant into the first available square adjacent to it, in the order of north, east, south then west.
+The starter bots need to be able to do the following things:  
 
-## Improvement #1
-Store information across turns like what squares have yet to be seen, where walls are and previously visible squares that currently had food or enemy ants when it went out of visibility range.
+* Read information from standard input in to a rectangular grid, I propose doing this with a char grid with the following format for information:
 
-## Improvement #2
-Very naively calculate which of each ants available adjacent squares is closest to an enemy, food or unseen square, simply by calculating the Euclidean distance between squares and ignoring paths being blocked by walls.
+    '.' = land
+    '%' = water
+    '*' = food
+    'a'-'z' = live ant
+    'A'-'Z' = dead ant (may even want to just make these land squares when reading?
 
-## Improvement #3
-This one involves slightly more work. For each ant, paint outwards until you see something attractive like an enemy, food or unseen square, then make the move placing you closer.
+The input format is given on the specifications page, basically at the start of each turn, reset every non-wall square to land, then read in the information as it is given.
+
+* Calculate the "new location" from moving 'N', 'E', 'S' or 'W' from a specified location with edges wrapped.
+
+* Calculate the "Euclidean distance" between two locations with the edges wrapped.
+
+* Give the time since the start of the turn and how much is remaining.
+
+* Output turns for the ants on a given turn. My basic proposal would be to iterate through the grid moving an ant into the first available square trying 'N', 'E', 'S' then 'W', this means almost anyone that can compile it and make a change should be able to make noticeable improvements almost right away.
+
+
