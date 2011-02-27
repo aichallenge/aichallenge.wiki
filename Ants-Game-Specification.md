@@ -55,7 +55,7 @@ All values are integers and the possible parameter types are:
     "cols"           # number of columns in the map
     "turns"          # maximum number of turns in the game
     "viewradius2"    # view radius squared
-    "battleradius2"  # battle radius squared
+    "attackradius2"  # battle radius squared
     "spawnradius2"   # spawn radius squared
 
 Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up for as long as the loadtime specifies. Once you have finished setting up, you are to output "go" on its own line.
@@ -84,7 +84,7 @@ Information is given for ants that died during the battle resolution of the prev
     cols 20  
     turns 1000  
     viewradius2 96  
-    battleradius2 5  
+    attackradius2 5  
     spawnradius2 1  
     ready  
 
@@ -205,7 +205,7 @@ All parameter values are integers and the possible parameter types are:
     "rows"           # number of rows in the map
     "cols"           # number of columns in the map
     "viewradius2"    # view radius squared
-    "battleradius2"  # battle radius squared
+    "attackradius2"  # battle radius squared
     "spawnradius2"   # spawn radius squared
     "antvalue"       # points for a dying ant
 
@@ -229,7 +229,7 @@ Followed by lines of information about the current state with the following form
     rows 10  
     cols 10  
     viewradius 16  
-    battleradius 4  
+    attackradius 4  
     P spawnradius 1  
     ..........  
     a..b......  
