@@ -31,3 +31,7 @@ j3camero is responsible for this. He will go around shaking his tin cup with pot
 ## The Architect
 
 Nobody so far. This person is responsible for making sure that we have enough sysadmins of high enough skill that we can respond to sudden production issues. This person does not necessarily have to be a pro sysadmin themselves, but it would help if they were somewhat of a Linux guru. Basically, it's this person's job to make sure that we find more people like danielvf and janzert who can save our asses when the web servers get crushed.
+
+## Ranking and matching
+
+Nobody so far.
