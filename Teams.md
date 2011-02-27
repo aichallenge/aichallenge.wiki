@@ -23,3 +23,7 @@ Antimatroid is responsible for coming up with a set of good maps before the laun
 * Haskell - jmcarthur
 * D - Frontier
 * scheme - pyro-
+
+## Getting Money
+
+j3camero is responsible for this. He will go around shaking his tin cup with potential sponsors, with right of first refusal going to our generous sponsor from past contests, Google. He also has to perhaps register us as a non-profit corporation so that he does not incur personal income tax liability when sponsors give him money.
