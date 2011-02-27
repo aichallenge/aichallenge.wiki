@@ -1,21 +1,12 @@
 # Teams
 
-# Epsilon
-## Website
-* amstan
+This page is used to have a record of who is working on which parts for the Ants contest.
 
-## Engine/Worker
-* Janzert. source of info, if asked nicely
+## Website and Database
+Amstan
 
-# Ants
-* Leader: McLeopold
-* antimatroid
-* Frontier
+## Game Playing Server Software
+McLeopold is responsible for producing software for the game-playing servers. This involves the game engine itself, the sadbox, and a component that talks back and forth with the game coordinator.
 
-# Zeta
-## Website
-* amstan
-## Manager
-* maybe amstan
-## Worker
-* jbroman has done some work
+## Wed-Based Game Visualizer
+Frontier is working on this. He will have to work closely with Amstan and McLeopold.
