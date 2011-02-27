@@ -10,3 +10,6 @@ McLeopold is responsible for producing software for the game-playing servers. Th
 
 ## Wed-Based Game Visualizer
 Frontier is working on this. He will have to work closely with Amstan and McLeopold.
+
+## Map Generation
+Antimatroid is responsible for coming up with a set of good maps before the launch. Other tasks in this area are creating a one-off map generator, a script that does static analysis of a map to guess how fair it is, a system for measuring the fairness of a map using live game outcomes, and a system for updating the priorities of maps given their fairness.
