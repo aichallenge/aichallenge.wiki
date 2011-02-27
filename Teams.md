@@ -27,3 +27,7 @@ Antimatroid is responsible for coming up with a set of good maps before the laun
 ## Getting Money
 
 j3camero is responsible for this. He will go around shaking his tin cup with potential sponsors, with right of first refusal going to our generous sponsor from past contests, Google. He also has to perhaps register us as a non-profit corporation so that he does not incur personal income tax liability when sponsors give him money.
+
+## The Architect
+
+Nobody so far. This person is responsible for making sure that we have enough sysadmins of high enough skill that we can respond to sudden production issues. This person does not necessarily have to be a pro sysadmin themselves, but it would help if they were somewhat of a Linux guru. Basically, it's this person's job to make sure that we find more people like danielvf and janzert who can save our asses when the web servers get crushed.
