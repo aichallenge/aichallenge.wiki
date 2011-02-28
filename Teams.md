@@ -15,7 +15,7 @@ Frontier is working on this. He will have to work closely with Amstan and McLeop
 Antimatroid is responsible for coming up with a set of good maps before the launch. Other tasks in this area are creating a one-off map generator, a script that does static analysis of a map to guess how fair it is, a system for measuring the fairness of a map using live game outcomes, and a system for updating the priorities of maps given their fairness.
 
 ## Starter Packages
-* Java - 
+* Java - McLeopold
 * Python - McLeopold
 * C# - 
 * C++ - antimatroid
