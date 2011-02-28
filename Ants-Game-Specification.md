@@ -7,6 +7,8 @@ Each turn the players are allowed to move any number of their ants either north,
 
 A players bot is a program written in a language of their choice that communicates with the game engine via standard input and output channels.
 
+In order to ensure that people are able to see how well their bot performs relative to the other people who decide to participate in the contest, we encourage people not to share code that specifically implements anything related to the moves a bot would make. It is still alright, in fact highly encouraged, for people to share strategy ideas and general tools that people can use, both to improve their bot or enable easier development and debugging.
+
 # Maps
 A map consists of a rectangular grid. Each square can be land, water, food, a live ant, a dead ant or unseeable. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
 
@@ -70,7 +72,7 @@ Each following turn begins with one of the following lines:
 
 "end" indicates that the game is over, the winner of the game will receive state information for the final state of the game.
 
-Followed by lines of information about the squares you can currently see with the following format: 
+The first line is followed by lines of information about the squares you can currently see with the following format:
     f row col                            # food square
     a row col owner                      # live ant square
     d row col owner                      # dead ant
@@ -109,7 +111,6 @@ Below is sample input for player 'a' in the above game:
 
     end
     f 6 5
-    w 7 6
     d 7 8 1 
     a 9 8 0
     a 9 9 0
