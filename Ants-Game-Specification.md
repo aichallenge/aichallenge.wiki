@@ -193,7 +193,7 @@ If a bot issues an invalid move, it is just ignored. Attempting to walk an ant o
 If more than one ant is in a square once all moves have been made, each of these ants automatically dies. No points are assigned for these deaths and you wont see information about these dead ants.
 
 ## Battle Resolution
-If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\sqrt(6)\). The process for checking which ants live or die is outlined below:
+If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\small \sqrt{6}\). The process for checking which ants live or die is outlined below:
 
 **Battle Option 1:**
 First count up how many enemies each ant has around them within the battle radius. An ant dies if it has at least as many enemies in range as any of those enemies in range have.
@@ -204,7 +204,7 @@ If it helps to make that any clearer, let \(enemies(x)\) be the set of enemies w
 Iteratively remove the closest enemy ants that are within the battle radius from each other until no enemy ants remain within range of each other.
 
 ## Spawn Resolution
-If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The spawn radius is currently set at \(\sqrt(6)\).
+If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The spawn radius is currently set at \(\small \sqrt{6}\).
 
 # Endbot Conditions
 
