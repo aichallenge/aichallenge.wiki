@@ -12,7 +12,7 @@ In order to ensure that people are able to see how well their bot performs relat
 It is still alright, in fact highly encouraged, for people to share strategy ideas and general tools that people can use, both to improve their bot or enable easier development and debugging.
 
 # Maps
-A map consists of a rectangular grid. Each square can be land, water, food, a live ant, a dead ant or unseeable. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
+A map consists of a rectangular grid. Each square can be land, water, food, a live ant or a dead ant. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
 
 A map file is just an ordinary text file with the following format:
     rows noRows
@@ -74,11 +74,11 @@ Each following turn begins with one of the following lines:
 
 "end" indicates that the game is over, the winner of the game will receive state information for the final state of the game.
 
-The first line is followed by lines of information about the squares you can currently see with the following format:
+You are then passed information about the squares you can currently see with the following format:
     f row col                            # food square
+    w row col                            # water square
     a row col owner                      # live ant square
     d row col owner                      # dead ant
-    w row col                            # water square
 
 If the game is over, bots will then receive two lines giving the number of players and scores in the following format:
     players noPlayers
@@ -193,7 +193,7 @@ If a bot issues an invalid move, it is just ignored. Attempting to walk an ant o
 If more than one ant is in a square once all moves have been made, each of these ants automatically dies. No points are assigned for these deaths and you wont see information about these dead ants.
 
 ## Battle Resolution
-If there are opponent ants within the battle radius of an ant, the ants automatically engage in a battle, even over water. The process for checking which ants live or die is outlined below:
+If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\sqrt(6)\). The process for checking which ants live or die is outlined below:
 
 **Battle Option 1:**
 First count up how many enemies each ant has around them within the battle radius. An ant dies if it has at least as many enemies in range as any of those enemies in range have.
@@ -204,7 +204,7 @@ If it helps to make that any clearer, let \(enemies(x)\) be the set of enemies w
 Iteratively remove the closest enemy ants that are within the battle radius from each other until no enemy ants remain within range of each other.
 
 ## Spawn Resolution
-If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player.
+If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The spawn radius is currently set at \(\sqrt(6)\).
 
 # Endbot Conditions
 
