@@ -11,32 +11,35 @@ A players bot is a program written in a language of their choice that communicat
 A map consists of a rectangular grid. Each square can be land, water, food, a live ant, a dead ant or unseeable. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
 
 A map file is just an ordinary text file with the following format:
-
-    rows cols players
-    [.%*abc] 
+    rows noRows
+    cols noCols
+    players noPlayers
+    m [.%*abc] 
 
 **Sample Map:**
-    20 20 2
-    ....................
-    ....................
-    ....................
-    ....................
-    ....................
-    ....................
-    .....*..............
-    ......%..b..........
-    ....................
-    ....................
-    .........a..........
-    ....................
-    ....................
-    ....................
-    ....................
-    ....................
-    ....................
-    ....................
-    ....................
-    ....................
+    rows 20 
+    cols 20 
+    players 2
+    m ....................
+    m ....................
+    m ....................
+    m ....................
+    m ....................
+    m ....................
+    m .....*..............
+    m ......%..b..........
+    m ....................
+    m ....................
+    m ........aa..........
+    m ....................
+    m ....................
+    m ....................
+    m ....................
+    m ....................
+    m ....................
+    m ....................
+    m ....................
+    m ....................
 
 # Map Generator
 Maps are generated randomly using a program which is designed to try and result in interesting games while not allowing for people to hard code strategies.
@@ -61,14 +64,21 @@ All values are integers and the possible parameter types are:
 Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up for as long as the loadtime specifies. Once you have finished setting up, you are to output "go" on its own line.
 
 **Turn Information:**  
-Each following turn begins with a line:
+Each following turn begins with one of the following lines:
     turn turnNo
+    end
+
+"end" indicates that the game is over, the winner of the game will receive state information for the final state of the game.
 
 Followed by lines of information about the squares you can currently see with the following format: 
     f row col                            # food square
     a row col owner                      # live ant square
     d row col owner                      # dead ant
     w row col                            # water square
+
+If the game is over, bots will then receive two lines giving the number of players and scores in the following format:
+    players noPlayers
+    scores p1Score ... pnScore
 
 The end of input for a turn is indicated by receiving "go" on its own line.
 
@@ -77,24 +87,49 @@ Information about a water square will only be sent the first turn in which it is
 Information is given for ants that died during the battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
 
 **Sample Input:**
+Below is sample input for player 'a' in the above game:
     turn 0
     loadtime 2000  
     turntime 2000  
     rows 20  
     cols 20  
-    turns 1000  
-    viewradius2 96  
-    attackradius2 5  
-    spawnradius2 1  
+    turns 500  
+    viewradius2 93  
+    attackradius2 6  
+    spawnradius2 6  
     ready  
 
     turn 1
-    a 2 2 0
-    f 3 3
-    w 1 1
+    f 6 5
+    w 7 6
+    a 7 9 1 
+    a 10 8 0
+    a 10 9 0
     go  
 
-    end 4 0 0 0 0
+    end
+    f 6 5
+    w 7 6
+    d 7 8 1 
+    a 9 8 0
+    a 9 9 0
+    players 2
+    scores 1 0
+    go  
+
+Below is sample input for player 'b' in the above game, starting from the first turn:
+    turn 1
+    f 6 5
+    w 7 6
+    a 7 9 0 
+    a 10 8 1
+    a 10 9 1
+    go  
+
+    end
+    players 2
+    scores 1 0
+    go
 
 # Bot Output
 Once the bot has been passed the parameters at the start of the game and it has finished setting up, it is to output "go" on its own line to the engine.
@@ -103,10 +138,18 @@ Each bot may move any number of their ants each turn either north, east, south o
 
     o row col direction
 
-Grid indexes start from zero and directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, bots are to output "go" to indicate to the engine that it has finished issuing moves. Below is sample output from player a in the above game.
+Grid indexes start from zero and directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, bots are to output "go" to indicate to the engine that it has finished issuing moves. 
 
+**Sample Output:**
+Below is sample output from player 'a' in the above game:
     go  
-    o 2 2 N  
+    o 10 8 N 
+    o 10 9 N
+    go  
+
+Below is sample output from player 'b' in the above game:
+    go  
+    o 7 9 W 
     go  
 
 # Distance
