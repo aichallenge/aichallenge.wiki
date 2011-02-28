@@ -90,7 +90,7 @@ Information about a water square will only be sent the first turn in which it is
 
 Information is given for ants that died during the battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
 
-**Sample Input:**
+**Sample Input:**  
 Below is sample input for player 'a' in the above game:
     turn 0
     loadtime 2000  
@@ -143,7 +143,7 @@ Each bot may move any number of their ants each turn either north, east, south o
 
 Grid indexes start from zero and directions are to be passed as either 'N', 'E', 'S' or 'W'. At the end of each turn, bots are to output "go" to indicate to the engine that it has finished issuing moves. 
 
-**Sample Output:**
+**Sample Output:**  
 Below is sample output from player 'a' in the above game:
     go  
     o 10 8 N 
@@ -210,9 +210,10 @@ If a food square has ants from more than one player within the spawn radius of i
 
 Any of the following conditions will cause a player to finish participating in a game:
 
- * The player has no ants left remaining on the map.
+ * The player has no live ants left remaining on the map.
  * The bot crashed.
  * The bot exceeded the time limit without completing its orders.
+ * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
 
 If a player stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle with other ants, and spawn new ones with food squares. Their ants just don't make any future moves and opponents aren't explicitly told those ants are no longer moving.
 
@@ -221,18 +222,16 @@ If a player stops participating due to a crash or timeout, their ants remain on 
 Any of the following conditions will cause the game to end:
 
  * The turn limit is reached.
- * No more than one of the players still has ants on the map.
- * None of the players are still participating in the game.
- * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
-
+ * No more than one of the players is still participating in the game.
+ 
 # Scoring
-Each ant is worth an equal number of points. When an ant is dying from a battle, all enemy ants within the fighting radius of that ant get an equal proportion of these points, which are then given to the ants owner.
+Each ant is worth an equal number of points. When an ant is dying from a battle, all enemy ants within the attack radius of that ant get an equal proportion of these points, which are then given to the ants owner.
 
-If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points aren't passed onto its owner, they disappear from the game.
+If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points aren't passed to its owner, they disappear from the game.
 
-If the game ends before the maximum number of turns are reached, the last surviving bot gets a food bonus, which consists of all food squares currently on the map as well as all food squares that would have spawned in the remaining turns.
+If the game ends before the maximum number of turns are reached, the last surviving bots gets an equal proportion of a food bonus, which consists of all food squares currently on the map as well as all food squares that would have spawned in the remaining turns.
 
-At the end of the game each players rank is based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only your relative position for each game.
+At the end of the game, each player is ranked based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only your relative position for each game.
 
 # Visualizer Input
 
@@ -265,8 +264,6 @@ Followed by lines of information about the current state with the following form
     d row col owner                      # dead ant
 
 
-
-
 **Sameple Input:**  
     V 1  
 
@@ -274,19 +271,19 @@ Followed by lines of information about the current state with the following form
     players 2  
     rows 10  
     cols 10  
-    viewradius 16  
-    attackradius 4  
-    P spawnradius 1  
-    ..........  
-    a..b......  
-    ..........  
-    ..........  
-    aaa.......  
-    ..........  
-    ...a.*....  
-    ..........  
-    ..........  
-    ..........  
+    viewradius 93  
+    attackradius 6  
+    spawnradius 6  
+    m ..........  
+    m a..b......  
+    m ..........  
+    m ..........  
+    m aaa.......  
+    m ..........  
+    m ...a.*....  
+    m ..........  
+    m ..........  
+    m ..........  
     
     turn 1
     #will do this later
