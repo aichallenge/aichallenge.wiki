@@ -35,4 +35,5 @@ Nobody so far. This person is responsible for making sure that we have enough sy
 ## Ranking and matching
 
 dmj111 has found and polished a [trueskill library](https://github.com/aichallenge/trueskill), so this part is done.
-Matchings still have to be decided
+
+Matchings still have to be decided.
