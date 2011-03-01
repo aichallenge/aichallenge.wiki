@@ -1,4 +1,4 @@
-# Five Minute Quickstart Guide
+# Ants Five Minute Quickstart Guide
 
 This five-minute quickstart guide will guide you through the steps to get your name on the global leaderboard in less than five minutes. There is also a Next Steps section to give you some idea which direction to go after you've completed this guide.
 
