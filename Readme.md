@@ -47,16 +47,10 @@ Schema files are located in `sql/`, from that folder execute
 
 Change `www/check_submit.php` and `manager/compile_daemon.py` to point to the submissions directory
 
+* Setup apache to serve up `www/` directory.
+
 ### Worker
 
 * For java bots `apt-get install openjdk-6-jre-headless openjdk-6-jdk`
 
-* Regenerate jail users ssh key then create the users with:
-
 `sudo python create_jail_users.py 10`
-
-* Make sure private key `jail_id_rsa` has restricted permissions
-
-* Setup apache to serve up `www/` directory.
-
-* Bump hard nproc limit up to 15 so java bots can run in `/etc/security/limits.conf`
