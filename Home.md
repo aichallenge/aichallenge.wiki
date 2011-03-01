@@ -16,7 +16,7 @@ The roadmap for the next contest interations are available on the [forums](http:
 * [[Ants]] - *Winter 2011*
     * [[Ants Game Specification]]
     * [[Ants Strategy Guide]]
-    * [[Epsilon Launch Checklist]]
+    * [Launch Checklist](https://github.com/aichallenge/aichallenge/issues/labels/launch)
 * [[Planet Wars]] - *Fall 2010*
     * [[Planet Wars Game Specification]]
     * [[Planet Wars Strategy idea guide]]
