@@ -2,8 +2,8 @@ The objective is to create a computer program that plays the game of Ants as int
 
 Ants is a strategy game set on a rectangular grid with the edges wrapped. The objective is to take over all the resources by eliminating all of the enemy colonies.
  
-The game is turn-based. Your bot is a program that inputs information about squares it can currently see and outputs some orders. 
+The game is turn-based. Your bot is a program that inputs information about squares it can currently see and outputs orders to move any number of their ants either north, east, south or west. 
 
-Your bot can issue up to one order for each of its ants during one turn. Each order specifies an ant location and direction to move it. Once the order is executed, the given number of ships leave the source planet, to go towards the destination planet. Your bot issues orders using the IssueOrder(src, dest, num_ships) function. See the starter packages for an example that you can use as a starting point.
+Your bot can issue up to one order for each of its ants during one turn. Each order specifies an ant location and direction to move it. Once the order is executed, the given number of ships leave the source planet, to go towards the destination planet. Your bot issues orders by outputting this information in the format outlined on the specifications page.
 
 The game ends when only one player remains, or if the game goes past a certain number of turns.
