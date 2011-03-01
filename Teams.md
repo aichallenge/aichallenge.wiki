@@ -17,7 +17,7 @@ Antimatroid is responsible for coming up with a set of good maps before the laun
 ## Starter Packages
 * Java - McLeopold
 * Python - McLeopold
-* C# - 
+* C# - ZogStriP
 * C++ - antimatroid
 * C - flag
 * Haskell - jmcarthur
