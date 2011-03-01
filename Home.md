@@ -5,7 +5,6 @@ The roadmap for the next contest interations are available on the [forums](http:
 
 # Organization
 * [[Teams]]
-* [[Epsilon Launch Checklist]]
 * [Google Groups Mailing List](http://groups.google.com/group/ai-contest-discuss)
 
 ## [[Contest Architecture]]
