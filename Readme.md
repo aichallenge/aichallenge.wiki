@@ -53,4 +53,6 @@ Change `www/check_submit.php` and `manager/compile_daemon.py` to point to the su
 
 * For java bots `apt-get install openjdk-6-jre-headless openjdk-6-jdk`
 
+* Create the users with:
+
 `sudo python create_jail_users.py 10`
