@@ -14,7 +14,9 @@ The roadmap for the next contest interations are available on the [forums](http:
 
 ## Games
 * [[Ants]] - *Winter 2011*
+    * [[Ants Problem Description]]
     * [[Ants Game Specification]]
+    * [[Ants Five Minute Quickstart Guide]]
     * [[Ants Strategy Guide]]
     * [Launch Checklist](https://github.com/aichallenge/aichallenge/issues/labels/launch)
 * [[Planet Wars]] - *Fall 2010*
