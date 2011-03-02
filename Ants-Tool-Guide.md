@@ -18,8 +18,7 @@ First, go to the starter package that you just unzipped using the following comm
 
 Next, we will invoke the game visualizer. Don't worry if you don't understand this long command. All you have to do is copy and paste it.
 
-'''java
-java -jar tools/PlayGame.jar maps/map7.txt 1000 1000 log.txt "java -jar example_bots/StarterBot.jar" "java -jar example_bots/HunterBot.jar" | java -jar tools/ShowGame.jar
-'''
+    java -jar tools/PlayGame.jar maps/map7.txt 1000 1000 log.txt "java -jar example_bots/StarterBot.jar" "java -jar example_bots/HunterBot.jar" | java -jar tools/ShowGame.jar
+
 
 The above command plays a game between two of the sample strategies. Once the game is complete, the visualizer window pops up to play back the game graphically. Hit the play button to watch the game.
