@@ -9,8 +9,8 @@ You are probably a participant in the AI Challenge. You have some coding experie
     * Or download an IRC client and connect it to irc.freenode.net, then join the room #aichallenge.
 * Read the ai-contest project Wiki. You don't have to read it all. Just the stuff that you're curious about. Nothing formal.
 * Get familiar with the code by browsing through it.
-* File an issue. If you find a problem with the contest or you have an idea to make it better, [file an issue](https://github.com/aichallenge/aichallenge/issues). You will get a lot more attention if you submit a pull request and actually provide the fix. Consult with people in the IRC channel as you go.
-6. Fix someone else's issue. If you see an issue that has no fix, and you think you know how to fix it, give it a try. Fork the code and send a pull request. People will love you if you do this.
+* File an [issue](https://github.com/aichallenge/aichallenge/issues). If you find a problem with the contest or you have an idea to make it better, [file an issue](https://github.com/aichallenge/aichallenge/issues). You will get a lot more attention if you submit a pull request and actually provide the fix. Consult with people in the IRC channel as you go.
+6. Fix someone else's [issue](https://github.com/aichallenge/aichallenge/issues). If you see an issue that has no fix, and you think you know how to fix it, give it a try. Fork the code and send a pull request. People will love you if you do this.
 
 # For Contributors
 
