@@ -14,7 +14,7 @@ It is still alright, in fact highly encouraged, for people to share strategy ide
 # Maps
 A map consists of a rectangular grid. Each square can be land, water, food, a live ant or a dead ant. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
 
-A map file is just an ordinary text file with the following format:
+A map file is like an ordinary text file, except the extension is ".map" rather than ".txt", with the following format:
     rows noRows
     cols noCols
     players noPlayers
@@ -74,15 +74,15 @@ Each following turn begins with one of the following lines:
 
 "end" indicates that the game is over, the winner of the game will receive state information for the final state of the game.
 
+If the game is over, bots will then receive two lines giving the number of players and scores in the following format:
+    players noPlayers
+    scores p1Score ... pnScore
+
 You are then passed information about the squares you can currently see with the following format:
     f row col                            # food square
     w row col                            # water square
     a row col owner                      # live ant square
     d row col owner                      # dead ant
-
-If the game is over, bots will then receive two lines giving the number of players and scores in the following format:
-    players noPlayers
-    scores p1Score ... pnScore
 
 The end of input for a turn is indicated by receiving "go" on its own line.
 
@@ -112,12 +112,12 @@ Below is sample input for player 'a' in the above game:
     go  
 
     end
+    players 2
+    scores 1 0
     f 6 5
     d 7 8 1 
     a 9 8 0
     a 9 9 0
-    players 2
-    scores 1 0
     go  
 
 Below is sample input for player 'b' in the above game, starting from the first turn:
