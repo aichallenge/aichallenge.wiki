@@ -76,7 +76,7 @@ Each following turn begins with one of the following lines:
 
 If the game is over, bots will then receive two lines giving the number of players and scores in the following format:
     players noPlayers
-    scores p1Score ... pnScore
+    score p1Score ... pnScore
 
 You are then passed information about the squares you can currently see with the following format:
     f row col                            # food square
@@ -113,7 +113,7 @@ Below is sample input for player 'a' in the above game:
 
     end
     players 2
-    scores 1 0
+    score 1 0
     f 6 5
     d 7 8 1 
     a 9 8 0
@@ -131,7 +131,7 @@ Below is sample input for player 'b' in the above game, starting from the first 
 
     end
     players 2
-    scores 1 0
+    score 1 0
     go
 
 # Bot Output
