@@ -11,6 +11,8 @@ The roadmap for the next contest interations are available on the [forums](http:
 ## [[Contest Architecture]]
 * [[Common Contest Components]]
 * [[Sandboxing]]
+* [[TrueSkill Matchmaking]]
+* [[Worker/Manager Communication]]
 
 ## Games
 * [[Ants]] - *Winter 2011*
