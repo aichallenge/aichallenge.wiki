@@ -44,13 +44,13 @@ api_get_submission
     // get response
     Content-type: application/x-compressed
 
-To ensure the file was downloaded entirely, the worker should issue a second request for the md5 hash of the file.
+To ensure the file was downloaded entirely, the worker should issue a second request for the hash of the file and compare it with the results of submission_hash.py.
 
     // get request
     http://ai-contest.com/api_get_submission_hash.php?api_key=<string>&submission_id=<number>
 
     // get response
-    { 'md5hash': <string> } // hash of submission using submission_hash.py
+    { 'hash': <string> } // hash of submission using submission_hash.py
 
 map_files
 ---------
