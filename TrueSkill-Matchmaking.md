@@ -34,7 +34,7 @@ Motivations:  Mostly documented above.  This strategy also eschews hard exclusio
 1. Pick the number of players for the match.  This should be number that the seed player participated in the longest time ago.  It should also be less than then number of active users/submissions.
 1. Pick a map that the player has played as seed the least often, starting with the lowest priority maps.  Attempt to rotate their position if the map has been played before.
     * If we go with straight LFU: When/if new maps are added later in the contest, they will be played exclusively until they've had just as many games as the original maps.  Priority takes over after the counts equalize.
-    * If we go with straight LRU: New maps will be played approximately once when they are added and maps will be played is a roughly round-robin fashion.  Priority will mean very little.
+    * If we go with straight LRU: New maps will be played approximately once when they are added and all maps will be played in a roughly round-robin fashion.  Priority will mean very little.
     * In both cases, map priority doesn't mean a whole lot.
 1. Fill out the map by picking additional users 1 at a time:
     1. *Never* include a user in a match twice.
