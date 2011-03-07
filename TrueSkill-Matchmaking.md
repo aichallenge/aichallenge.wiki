@@ -29,12 +29,8 @@
 Motivations:  Mostly documented above.  This strategy also eschews hard exclusions in favor of negative weighting to allow the sorting done by the RDBMS to handle what were previously failure cases.
 
 1. Pick a seed user.
-    1. If there is a user whose latest submission has not played in a match and the user's last match was more than COOLDOWN (tunable) minutes ago, take a user among those based on how long it has been since their last match.  Given the granularity of the time stamp, there should be no ties, but if there are, take one of the ties at "random".  This prefers having a submission play at least one game quickly, but prevents "submission SPAMing" from tying up worker resources.
-        * NB: Since submissions (not users) are given TrueSkill™ ratings, there is no ranking advantage to be had from resubmitting often.
-        * No hard decision on if there should be some way to bypass the "cooldown" period.  stephen-smith doesn't think it is necessary and it could introduce ways for sophisticated "submission SPAMing" to tie up worker resources.
-    1. Otherwise, if there are users that have not played a match, take one of them at "random".
-    1. Otherwise, take the user was used as the seed the longest time ago.  In case of ties, take the tie that played a match the longest time ago.  If ties remain, take one of the ties at "random".  This attempts to equalize how often users are used as the seed, but users that are preferred by the later steps may play more often.
-    1. If there is at least one user, this always chooses some seed.
+    1. Take the user with that has least recently played in a game (never playing is counted as infinitely long ago)
+        * specifically in the implementation get the maximum game_id for each player then choose the player with the lowest one (with nulls being lowest)
 1. Pick the number of players for the match.
     1. Eliminate numbers of players greater than the number of users with an active submission.
     1. If there is a number of players that the seed player has no participated in, take one of those at "random".
@@ -47,6 +43,7 @@ Motivations:  Mostly documented above.  This strategy also eschews hard exclusio
     * In both cases, map priority doesn't mean a whole lot.
 1. Fill out the map by picking additional users 1 at a time:
     1. *Never* include a user in a match twice.
+    1. If any submissions in the match so far have no played games when possible choose a submission that has played previously.
     1. If there are any users that have played none of the existing players in the match, choose one of them based on TrueSkill™ matchmaking on their latest submission.  This attempts to make the competition graph connected.
     1. Otherwise if there are any users that have not player on a map with this many players, choose one of them based on TrueSkill™ matchmaking on their latest submission.  3+ player matches look to be a big part of this competition, so this exposes users to them quickly.
     1. Otherwise if there are any users that have not played on this map, choose one of them based on TrueSkill™ matchmaking on their latest submission.  This attempts to make sure each user plays every map.
