@@ -1,11 +1,37 @@
 ## Existing
 
+(This section documents [[commit bf5d|https://github.com/stephen-smith/aichallenge/commit/bf5decb67436f87dc9ad696af9d88250ee4bf24a]] which is referenced in [[Pull Request 18|https://github.com/aichallenge/aichallenge/pull/18]].)
+
+1. Pick a seed user.
+    1. If there is a submission that is "latest" and has not played a game, use one of them at "random".
+    1. Otherwise, use one of the players that was in the first recorded game.  (??? If so, **BUG**!)
+    1. If there is at least one user, this always chooses some seed.
+1. Pick the number of players to match
+    1. Take the LFU number of players based on all matches the seed user has been in.  In case of ties, take the LRU one out of the ties.  Given the granularity of the time stamp, there should be no ties, but if there are pick one of the ties at "random".
+    1. Could possibly choose more players than we have active users/submissions.
+    1. If there is at least one map, this always chooses some number of players.
+1. Pick the map on which to play the match.
+    1. Take the LFU map of the already chosen number of players based on all matches the seed user has participated in.  In case of ties, take the LRU one out of the ties.  Given the granularity of the time stamp, there should be no times, but if there are pick one of the ties at "random".
+    1. Could possibly choose a map that will can't fill if there are not enough active users/submissions.
+    1. If there is at least one map with that number of players, the always chooses some map.
+1. Fill out the map by picking additional users 1 at a time:
+    1. Exclude users that have played on a map with this number of players in their last Y (tunable; 1 in example) matches.
+    1. Exclude users that have played on a this map in the last Z (tunable; 1 in example) matches.
+    1. Exclude any user already added to the match and users that have played any user already added to the match in their last X (tunable; 1 in example) matches.
+    1. Take the user that has the best TrueSkill™ match with the users already added to the match.
+        1. TrueSkill™ gives a match quality between any two users as a number in the range [0, 1].  We take a product of qualities across all users already added to the match paired with users we are considering to also give a number in the range [0,1].  (MySQL lacks a PRODUCT aggregate, so we use an EXP(SUM(LOG(x))) construction instead.
+        1. Have to work around a MySQL limitation about referring to a temporary table twice in the same query.
+    1. Possible *bug* in all of the "last XYZ" queries.  Also, have to work around a MySQL limitation about LIMIT in subqueries.
+    1. Many "hard" exclusions could possibly result in being unable to produce a suitable next player.  When this happens a severe error (Attempt to index NoneType) occurs.
+
 ## Future
+
+Motivations:  Mostly documented above.  This strategy also eschews hard exclusions in favor of negative weighting to allow the sorting done by the RDBMS to handle what were previously failure cases.
 
 1. Pick a seed player.
     1. This should be the active player that was picked as a seed the longest time ago.  Based on submission id, but there will be a cool down period of 10 minutes based on user_id. (So long as we seed by player not submission the delay for resubmission should just be the time taken for the initial compilation/testing - janzert)
     2. If the latest submission has had an invalid game, don't pick the submission.  Mark the submission invalid.  It will be taken out of the rotation.  Also don't penalize the next submission with the cool down period. (not sure what an invalid game is, but I'd rather not go back to disabling submissions for crashing, this didn't work well at all during the tron contest - janzert)
-1. Pick the number of players for the match.  This should be number that the seed player participated in the longest time ago.  It should also be less than then number of 
+1. Pick the number of players for the match.  This should be number that the seed player participated in the longest time ago.  It should also be less than then number of active users/submissions.
 1. Pick a map that the player has played as seed the least often, starting with the lowest priority maps.  Attempt to rotate their position if the map has been played before.
     * If we go with straight LFU: When/if new maps are added later in the contest, they will be played exclusively until they've had just as many games as the original maps.  Priority takes over after the counts equalize.
     * If we go with straight LRU: New maps will be played approximately once when they are added and maps will be played is a roughly round-robin fashion.  Priority will mean very little.
@@ -19,4 +45,4 @@
     1. Otherwise, choose simply on TrueSkill™ matchmaking.  Once we have good coverage of the competition graph, TrueSkill™ matchmaking is one of the best methods to drive down any remaining uncertainty about the submission's ranking.
     1. This always finds a match unless there are fewer users/submissions than are needed to fill out the map.
 
-The entire process should be able to be written with SQL.  TrueSkill™ matchmaking can easily be done in SQL based on the various competitors μ, σ, and a fixed β.
+The entire process should be able to be written with SQL.  TrueSkill™ matchmaking can easily be done in SQL based on the various competitors μ, σ, and a fixed β (tunable; 8.333 in example).
