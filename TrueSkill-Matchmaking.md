@@ -28,21 +28,30 @@
 
 Motivations:  Mostly documented above.  This strategy also eschews hard exclusions in favor of negative weighting to allow the sorting done by the RDBMS to handle what were previously failure cases.
 
-1. Pick a seed player.
-    1. This should be the active player that was picked as a seed the longest time ago.  Based on submission id, but there will be a cool down period of 10 minutes based on user_id. (So long as we seed by player not submission the delay for resubmission should just be the time taken for the initial compilation/testing - janzert)
-    2. If the latest submission has had an invalid game, don't pick the submission.  Mark the submission invalid.  It will be taken out of the rotation.  Also don't penalize the next submission with the cool down period. (not sure what an invalid game is, but I'd rather not go back to disabling submissions for crashing, this didn't work well at all during the tron contest - janzert)
-1. Pick the number of players for the match.  This should be number that the seed player participated in the longest time ago.  It should also be less than then number of active users/submissions.
+1. Pick a seed user.
+    1. If there is a user whose latest submission has not played in a match and the user's last match was more than COOLDOWN (tunable) minutes ago, take a user among those based on how long it has been since their last match.  Given the granularity of the time stamp, there should be no ties, but if there are, take one of the ties at "random".  This prefers having a submission play at least one game quickly, but prevents "submission SPAMing" from tying up worker resources.
+        * NB: Since submissions (not users) are given TrueSkill™ ratings, there is no ranking advantage to be had from resubmitting often.
+        * No hard decision on if there should be some way to bypass the "cooldown" period.  stephen-smith doesn't think it is necessary and it could introduce ways for sophisticated "submission SPAMing" to tie up worker resources.
+    1. Otherwise, if there are users that have not played a match, take one of them at "random".
+    1. Otherwise, take the user was used as the seed the longest time ago.  In case of ties, take the tie that played a match the longest time ago.  If ties remain, take one of the ties at "random".  This attempts to equalize how often users are used as the seed, but users that are preferred by the later steps may play more often.
+    1. If there is at least one user, this always chooses some seed.
+1. Pick the number of players for the match.
+    1. Eliminate numbers of players greater than the number of users with an active submission.
+    1. If there is a number of players that the seed player has no participated in, take one of those at "random".
+    1. If there is a number of players that the seed player has not yet seeded, take one of those based on the longest time since the seed player participated in them.  In case of ties, take one of the ties at "random".
+    1. Take should be number of players that the seed player participated in the longest time ago.  In case of ties, take one of the ties at "random".
+    1. As long as there are enough users to populate at least one map, this always chooses some number of players.
 1. Pick a map that the player has played as seed the least often, starting with the lowest priority maps.  Attempt to rotate their position if the map has been played before.
     * If we go with straight LFU: When/if new maps are added later in the contest, they will be played exclusively until they've had just as many games as the original maps.  Priority takes over after the counts equalize.
     * If we go with straight LRU: New maps will be played approximately once when they are added and all maps will be played in a roughly round-robin fashion.  Priority will mean very little.
     * In both cases, map priority doesn't mean a whole lot.
 1. Fill out the map by picking additional users 1 at a time:
     1. *Never* include a user in a match twice.
-    1. If there are any users that have played none of the existing players in the match, choose one of them based on TrueSkill™ matchmaking.  This attempts to make the competition graph connected.
-    1. Otherwise if there are any users that have not player on a map with this many players, choose one of them based on TrueSkill™ matchmaking.  3+ player matches look to be a big part of this competition, so this exposes users to them quickly.
-    1. Otherwise if there are any users that have not played on this map, choose one of them based on TrueSkill™ matchmaking.  This attempts to make sure each user plays every map.
+    1. If there are any users that have played none of the existing players in the match, choose one of them based on TrueSkill™ matchmaking on their latest submission.  This attempts to make the competition graph connected.
+    1. Otherwise if there are any users that have not player on a map with this many players, choose one of them based on TrueSkill™ matchmaking on their latest submission.  3+ player matches look to be a big part of this competition, so this exposes users to them quickly.
+    1. Otherwise if there are any users that have not played on this map, choose one of them based on TrueSkill™ matchmaking on their latest submission.  This attempts to make sure each user plays every map.
     1. Otherwise if there are any users that have not played on this position in the chosen map, choose one of them based on TrueSkill™ matchmaking.  This attempts to make sure each user plays every position on every map.
-    1. Otherwise, choose simply on TrueSkill™ matchmaking.  Once we have good coverage of the competition graph, TrueSkill™ matchmaking is one of the best methods to drive down any remaining uncertainty about the submission's ranking.
+    1. Otherwise, choose simply on TrueSkill™ matchmaking on latest submissions.  Once we have good coverage of the competition graph, TrueSkill™ matchmaking is one of the best methods to drive down any remaining uncertainty about the submission's ranking.
     1. This always finds a match unless there are fewer users/submissions than are needed to fill out the map.
 
 The entire process should be able to be written with SQL.  TrueSkill™ matchmaking can easily be done in SQL based on the various competitors μ, σ, and a fixed β (tunable; 8.333 in example).
