@@ -1,6 +1,7 @@
 Workers will communicate with the manager via the website using json.
 
-Upon post request by the worker, the manager should return the md5 hash of the data passed to ensure it received all of the data.
+get requests
+============
 
 Workers need to request the following information:
 
@@ -37,28 +38,39 @@ The worker should then proceed to download the map and submissions, run the game
 api_get_submission
 ------------------
 
-    // post request
-    http://ai-contest.com/api_get_submission.php?api_key=<string>
-    { 'submission_id': <number> }
+    // get request
+    http://ai-contest.com/api_get_submission.php?api_key=<string>&submission_id=<number>
 
-    // post response
+    // get response
     Content-type: application/x-compressed
 
 To ensure the file was downloaded entirely, the worker should issue a second request for the md5 hash of the file.
 
-    // post request
-    http://ai-contest.com/api_get_submission_hash.php?api_key=<string>
-    { 'submission_id': <number> }
+    // get request
+    http://ai-contest.com/api_get_submission_hash.php?api_key=<string>&submission_id=<number>
 
-    // post response
-    { 'md5hash': <string> } // hash of full json string sent to server
+    // get response
+    { 'md5hash': <string> } // hash of submission using submission_hash.py
+
+map_files
+---------
+
+Maps do not need an api_key to access and will be available at:
+
+    http://ai-contest.com/maps/<string>
+
+Post Requests
+=============
+
+Upon post requests by the worker, the manager should return the md5 hash of the data passed to inform the worker that it received all of the data.  If the hash is different, the worker should resend the request.  The post_id sent by the worker should be a unique number for the life of the worker, so that the server can ignore duplicate posts if sent.
 
 api_compile_result
 ------------------
 
     // post request
     http://ai-contest.com/api_compile_result.php?api_key=<string>
-    { 'submission_id': <number>,
+    { 'post_id': <number>,
+      'submission_id': <number>,
       'status_id': <number> }
 
     // post response
@@ -71,7 +83,8 @@ After completing a game, the worker will pass the following info to the manager:
 
     // post request
     http://ai-contest.com/api_game_result.php?api_key=<string>
-    { 'game_id': <number>,
+    { 'post_id': <number>,
+      'game_id': <number>,
       'player_info': [ { 'errors': <string>,   // invalid, unparsable, etc...
                          'stderr': <string>,   // first 1024 characters only
                          'valid': <boolean> }, 
@@ -82,11 +95,3 @@ After completing a game, the worker will pass the following info to the manager:
 
     // post response
     { 'md5_hash': <string> }
-
-
-map_files
----------
-
-Maps do not need an api_key to access and will be available at:
-
-    http://ai-contest.com/maps/<string>
