@@ -1,3 +1,10 @@
+* Maps are a grid.
+* There's land and water.
+* Food can only spawn on land.
+* Don't spawn on top of existing food or ants.
+* Don't bias spawning away from or close to anything.
+* Attempt to make it fair, especially at the beginning.
+
 Asymmetric Spawning
 -------------------
 
