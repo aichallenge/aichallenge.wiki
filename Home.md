@@ -21,6 +21,7 @@ The roadmap for the next contest interations are available on the [forums](http:
     * [[Ants Five Minute Quickstart Guide]]
     * [[Ants Strategy Guide]]
     * [[Food Spawning]]
+    * [[Worker Manager Communication]]
     * [Launch Checklist](https://github.com/aichallenge/aichallenge/issues/labels/launch)
 * [[Planet Wars]] - *Fall 2010*
     * [[Planet Wars Game Specification]]
