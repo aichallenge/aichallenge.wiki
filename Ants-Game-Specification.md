@@ -190,7 +190,7 @@ After receiving complete lists of commands from the players, the engine then upd
 If a bot issues an invalid move, it is just ignored. Attempting to walk an ant onto water is considered to be an invalid move.
 
 ## Collision Resolution
-If more than one ant is in a square once all moves have been made, each of these ants automatically dies. No points are assigned for these deaths and you wont see information about these dead ants.
+If more than one ant is in a square once all moves have been made, each of these ants automatically dies.
 
 ## Battle Resolution
 If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\small \sqrt{6}\). The process for checking which ants live or die is outlined below:
