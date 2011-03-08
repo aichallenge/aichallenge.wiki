@@ -32,4 +32,10 @@ Split the map into sections that each ant can access first at the start of the g
 Symmetric Spawning
 ------------------
 
-?
+### Method 1 - antimatroids method (requires no two players start in the same row or column)
+Find the starting location of two players, loc1 and loc2, then calculate [r/c]translate = abs(loc1.[row/col]-loc2.[row/col]). When placing a food square, pick a location, then also place a food square in each of the locations you get when translating your location by [r/c]translate as many times as there are players.
+
+Issue's pop up when only some of the squares that have been picked are already filled with food or even ants, I'll let a discussion happen on that..
+
++ Pros: Probably fair
++ Cons: ?
