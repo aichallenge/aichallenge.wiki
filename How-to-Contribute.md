@@ -20,8 +20,10 @@ You want to contribute code to the contest, but you do not have committer access
 * Make changes
 * Test your changes
 * Send a pull request
+* You do not need to update your form with new changes from upstream unless there have been changes in the same region. If you do need to do this, use `git pull` to pull upstream instead of the Fork Queue feature from github.
 
 # For Commiters
-* Use branches with liberty. New feature => new branch.
+* ***Use branches*** with liberty. New feature => new branch.
     * At the same time, delete branches that are not needed anymore
 * Remember that zeta/epsilon branch will always be the live ones, make sure they're stable when used.
+* Pull often, in order to minimize simple merges, they kinda pollute the tree. Ideally pull before you start working.
