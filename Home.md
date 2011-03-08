@@ -20,6 +20,7 @@ The roadmap for the next contest interations are available on the [forums](http:
     * [[Ants Game Specification]]
     * [[Ants Five Minute Quickstart Guide]]
     * [[Ants Strategy Guide]]
+    * [[Ants Spawning]]
     * [Launch Checklist](https://github.com/aichallenge/aichallenge/issues/labels/launch)
 * [[Planet Wars]] - *Fall 2010*
     * [[Planet Wars Game Specification]]
