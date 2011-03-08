@@ -32,6 +32,22 @@ Motivations:  Mostly documented above.  This strategy also eschews hard exclusio
     1. Eliminate users without a submission.
     1. If there is a user that has not played, take one of them based on longest time since account creation (user_id).
     1. Otherwise, take the user that played least recently (game_id).
+    ### Proposed SQL
+```mysql
+SELECT u.user_id AS seed_user_id
+FROM user AS u
+     JOIN submission AS s
+       ON u.user_id = s.user_id
+     LEFT JOIN game_player AS gp
+            ON s.submission_id = gp.submission_id
+GROUP BY seed_user_id
+ORDER BY CASE WHEN MAX(gp.game_id) IS NULL THEN 1 ELSE 2 END ASC,
+         MAX(gp.game_id) ASC, u.user_id ASC
+LIMIT 1
+;
+```
+    When the case is 1, MAX(gp.game_id) is always NULL, so we get the lowest user_id.
+    When the case is 2, MAX(gp.game_id) gives the most recent game the user was in, so we get the least recent game.  It is possible that two players from that game have both not played since (super-rare), we break ties with lowest user id.  (Seems mildly unfair, might need to consider last time a player was the seed.)
 1. Pick the number of players for the match.
     1. Eliminate numbers of players greater than the number of users with an active submission.
     1. If there is a number of players that the seed player has no participated in, take one of those at "random".
