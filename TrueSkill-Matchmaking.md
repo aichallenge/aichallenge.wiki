@@ -29,8 +29,9 @@
 Motivations:  Mostly documented above.  This strategy also eschews hard exclusions in favor of negative weighting to allow the sorting done by the RDBMS to handle what were previously failure cases.
 
 1. Pick a seed user.
-    1. Take the user with that has least recently played in a game (never playing is counted as infinitely long ago)
-        * specifically in the implementation get the maximum game_id for each player then choose the player with the lowest one (with nulls being lowest)
+    1. Eliminate users without a submission.
+    1. If there is a user that has not played, take one of them based on longest time since account creation (user_id).
+    1. Otherwise, take the user that played least recently (game_id).
 1. Pick the number of players for the match.
     1. Eliminate numbers of players greater than the number of users with an active submission.
     1. If there is a number of players that the seed player has no participated in, take one of those at "random".
