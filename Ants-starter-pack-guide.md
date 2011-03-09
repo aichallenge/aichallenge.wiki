@@ -10,34 +10,37 @@ Starter Bot Logic
 Core Functions
 --------------
 
-*   Game Loop
+*   **Game Loop**:
     Read and cache bot input until a 'ready', 'go', or 'end' is received, then call the update function.
 
-*   Update
+*   **Update**:
     Parse the bot input and update the internal state of the game.
 
-*   Issue Order
+*   **Issue Order**:
     Function to receive an order in the languages preferred data structure and translate it to a string for bot output.
 
-*   Finish Turn
+*   **Finish Turn**:
     Function to send a 'go' string to the game engine.
+
+*   **Game Variables**:
+    Be able to add a getter function, object property, or the languages equivilant to allow to allow the bot to reference the game variables passed in by the engine.
 
 Helper Functions (Optional)
 ---------------------------
 
-*   My Ants
+*   **My Ants**:
     Function to return an iterable list of ants that belong to the bot.
 
-*   Enemy Ants
+*   **Enemy Ants**:
     Function to return an iterable list of ants that do not belong to the bot.
 
-*   Food
+*   **Food**:
     Function to return an iterable list of food on the map.
 
-*   Distance
+*   **Distance**:
     Provide a function to determine the shortest distance between 2 points on a torus.
 
-*   Direction
+*   **Direction**:
     Provide a function to determine the 1 or 2 orthogonal directions from 1 point to another on a torus.
 
 Please keep the functions named as given, using the naming conventions of the language. (issue_order, issueOrder)  This will allow for contestants to be able to discuss and help others with multiple languages with some consistency.
