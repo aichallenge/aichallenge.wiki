@@ -41,6 +41,6 @@ Helper Functions (Optional)
     Provide a function to determine the shortest distance between 2 points on a torus.
 
 *   **Direction**:
-    Provide a function to determine the 1 or 2 orthogonal directions from 1 point to another on a torus.
+    Provide a function to determine the 1 or 2 orthogonal directions from one point to another on a torus.
 
 Please keep the functions named as given, using the naming conventions of the language. (issue_order, issueOrder)  This will allow for contestants to be able to discuss and help others with multiple languages with some consistency.
