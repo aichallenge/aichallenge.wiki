@@ -264,13 +264,13 @@ As stated above the optional parameters are settled between the *players* and *m
  * *gameid \<id\>* For games that are listed in a database this is the lookup id.
  * *gamelocation \<url\>* The original context and visualizer for this replay if it comes from the internets. An example would be 'http://ai-contest.com/ants/visualizer.php', but TCP server URLs are also encouraged.
  * *gameidparam \<parameter name\>* The name of the URL request parameter to use for the game id. In conjunction with *gameid* and *gamelocation*, the complete URL is restored to: *gamelocation*?*gameidparam*=*gameid*
- * *turns <\turn limit\>* The turn limit that the match was going for. It can - of course - have ended earlier.
- * *turntime <\turn time\>* The time (in ms) a bot can use each turn before it would be disqualified.
- * *loadtime <\load time\>* Suplimentary time (in ms) ahead of the game that was used for the bots to load up. This can be used for debugging possible turn 1 crashes.
- * *viewradius2 <\view radius^2\>* The used view radius (squared) as described in the rules. (If this was 81 the effective view radius is 9.)
- * *attackradius2 <\attack radius^2\>* The used attack radius (squared) as described in the rules.
- * *spawnradius2 <\birth radius^2\>* The radius (squared) within which food is converted to ants of the same color.
- * *antvalue <\bounty\>* The score value for a dying ant.
+ * *turns \<turn limit\>* The turn limit that the match was going for. It can - of course - have ended earlier.
+ * *turntime \<turn time\>* The time (in ms) a bot can use each turn before it would be disqualified.
+ * *loadtime \<load time\>* Suplimentary time (in ms) ahead of the game that was used for the bots to load up. This can be used for debugging possible turn 1 crashes.
+ * *viewradius2 \<view radius^2 \>* The used view radius (squared) as described in the rules. (If this was 81 the effective view radius is 9.)
+ * *attackradius2 \<attack radius^2 \>* The used attack radius (squared) as described in the rules.
+ * *spawnradius2 \<birth radius^2 \>* The radius (squared) within which food is converted to ants of the same color.
+ * *antvalue \<bounty\>* The score value for a dying ant.
 
 **Example file:**
 
