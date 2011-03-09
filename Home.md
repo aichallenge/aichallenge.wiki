@@ -16,6 +16,7 @@ The roadmap for the next contest interations are available on the [forums](http:
 
 ## Games
 * [[Ants]] - *Winter 2011*
+    * [[Ants Starter Pack Guide]]
     * [[Ants Problem Description]]
     * [[Ants Game Specification]]
     * [[Ants Five Minute Quickstart Guide]]
