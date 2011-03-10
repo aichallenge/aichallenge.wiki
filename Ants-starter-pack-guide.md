@@ -23,7 +23,7 @@ Core Functions
     Function to send a 'go' string to the game engine.
 
 *   **Game Variables**:
-    Be able to add a getter function, object property, or the languages equivilant to allow to allow the bot to reference the game variables passed in by the engine.
+    Be able to add a getter function, object property, or the language's equivilant to allow to allow the bot to reference the game variables passed in by the engine.
 
 Helper Functions (Optional)
 ---------------------------
