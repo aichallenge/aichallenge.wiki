@@ -22,7 +22,7 @@ Core Functions
     Internal matrix representation of the map in row, col format.  Ability to remember seen water.  Everything is land unless told otherwise.  Anything with ants or food will be assumed to be land when updating.
 
 *   **Update**:
-    Parse the bot input and update the internal state of the game.  Should clear ants and food before each turn and only add back what is given by the engine.  *Optionally attempt to calc view distance and determine difference between unseen area and land.  Optionally attempt to remember ants and food that was last seen.*
+    Parse the bot input and update the internal state of the game.  Should clear ants and food before each turn and only add back what is given by the engine.
 
 *   **Issue Order**:
     Function to receive an order in the languages preferred data structure and translate it to a string for bot output.
