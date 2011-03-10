@@ -12,7 +12,7 @@ Starter Bot Logic
 
 (This logic will tend to get ants stuck in a NE corner of the map.)
 
-Core Functions
+Core Functionality
 --------------
 
 *   **State Tracking**:
