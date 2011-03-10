@@ -53,9 +53,9 @@ LIMIT 1
 
 1. Pick the number of players for the match.
     1. Eliminate numbers of players greater than the number of users with an active submission.
-    1. If there is a number of players that the seed player has no participated in, take one of those at "random".
-    1. If there is a number of players that the seed player has not yet seeded, take one of those based on the longest time since the seed player participated in them.  In case of ties, take one of the ties at "random".
-    1. Take should be number of players that the seed player participated in the longest time ago.  In case of ties, take one of the ties at "random".
+    1. If there is a number of players that the seed player has not participated in, take one of those.  (We use the number of players for the first map where the user hasn't participated in that number of players.)
+    1. If there is a number of players that the seed player has not yet seeded, take one of those based on the longest time since the seed player participated in them.
+    1. Take should be number of players that the seed player participated in the longest time ago.
     1. As long as there are enough users to populate at least one map, this always chooses some number of players.
     ### Proposed SQL
 ```mysql
@@ -95,10 +95,7 @@ LIMIT 1
 
     When the case is 2 or 3, MAX(j1.game_id) gives the most recent time that number of players was used, so we get the one played the longest time ago.
 
-1. Pick a map that the player has played as seed the least often, starting with the lowest priority maps.  Attempt to rotate their position if the map has been played before.
-    * If we go with straight LFU: When/if new maps are added later in the contest, they will be played exclusively until they've had just as many games as the original maps.  Priority takes over after the counts equalize.
-    * If we go with straight LRU: New maps will be played approximately once when they are added and all maps will be played in a roughly round-robin fashion.  Priority will mean very little.
-    * In both cases, map priority doesn't mean a whole lot.
+1. Pick a map that the player has played as seed the least often (LFU), starting with the lowest priority maps.  Attempt to rotate their position if the map has been played before.
 1. Fill out the map by picking additional users 1 at a time:
     1. *Never* include a user in a match twice.
     1. If any submissions in the match so far have no played games when possible choose a submission that has played previously.
