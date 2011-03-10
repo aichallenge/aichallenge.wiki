@@ -1,4 +1,4 @@
-Starter bots should be written with the following philosophy:
+Starter bots should be written with the following philosophy in mind:
 
 The objective of the starter bots should be to be as helpful as possible for beginners who may not be able to do their own rewrite.  It should also showcase good readable design and best practices for the language.
 
@@ -15,11 +15,11 @@ Starter Bot Logic
 Core Functions
 --------------
 
-*   **Game Loop**:
-    Read and cache bot input until a 'ready', 'go', or 'end' is received, then call the update function.
-
 *   **State Tracking**:
-    Internal matrix representation of the map in row, col format.  Ability to remember seen water.  Everything is land unless told otherwise.  Anything with ants or food will be assumed to be land when updating.
+    Internal matrix representation of the map in row, col format.  Ability to remember seen water.  Everything is land unless told otherwise.  Anything with ants or food will be assumed to be land when updating.  All coordinates or vectors should be kept in row, col format.
+
+*   **Game Loop**:
+    Read and cache bot input until a 'ready', 'go', or 'end' is received, then call the update function.  The Update, Issue Order and Finish Turn functions can be rolled into the game loop if clearly commented.
 
 *   **Update**:
     Parse the bot input and update the internal state of the game.  Should clear ants and food before each turn and only add back what is given by the engine.
@@ -50,5 +50,11 @@ Helper Functions (Optional)
 
 *   **Direction**:
     Provide a function to determine the 1 or 2 orthogonal directions from one point to another on a torus.
+
+*   **Visible**:
+    Provide a function to determine if a square can be seen by the bot.
+
+*   **Passable**:
+    Provide a function to determine if an ant can be ordered into a square successfully.
 
 Please keep the functions named as given, using the naming conventions of the language. (issue_order, issueOrder)  This will allow for contestants to be able to discuss and help others with multiple languages with some consistency.
