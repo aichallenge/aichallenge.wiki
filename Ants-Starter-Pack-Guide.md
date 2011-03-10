@@ -5,12 +5,12 @@ The objective of the starter bots should be to be as helpful as possible for beg
 Starter Bot Logic
 -----------------
 
+(This logic will tend to get ants stuck in a NE corner of the map.)
+
 1.  Loop through each ant owned by the bot
     1.  Attempt to go the following directions in this order: N, E, S, W
     2.  Valid direction are spaces that are land only.
     3.  *Don't* attempt to avoid collision with ants.  This will be part of the strategy guide and an exercise for the programmer.
-
-(This logic will tend to get ants stuck in a NE corner of the map.)
 
 Attempt to separate this logic from the core functionality and helper functions using the best technique for the language.  (OOP, library, separate files)  The game loop can be included in the bot file, in which case attempt to separate the other core functionality out of it.
 
@@ -58,5 +58,8 @@ Helper Functions (Optional)
 
 *   **Passable**:
     Provide a function to determine if an ant can be ordered into a square successfully.
+
+*   **Time Remaining**:
+    Provide a function to return the number of milliseconds left since the last 'go' was received from the game engine.
 
 Please keep the functions named as given, using the naming conventions of the language. (issue_order, issueOrder)  This will allow for contestants to be able to discuss and help others with multiple languages with some consistency.
