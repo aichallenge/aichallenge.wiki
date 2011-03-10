@@ -9,6 +9,7 @@ The roadmap for the next contest interations are available on the [forums](http:
 * [Google Groups Mailing List](http://groups.google.com/group/ai-contest-discuss)
 
 ## [[Contest Architecture]]
+* [[Beginner's Guide]]
 * [[Common Contest Components]]
 * [[Sandboxing]]
 * [[TrueSkill Matchmaking]]
