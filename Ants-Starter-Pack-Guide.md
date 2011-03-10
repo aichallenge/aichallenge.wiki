@@ -12,6 +12,8 @@ Starter Bot Logic
 
 (This logic will tend to get ants stuck in a NE corner of the map.)
 
+Attempt to separate this logic from the core functionality and helper functions using the best technique for the language.  (OOP, library, separate files)  The game loop can be included in the bot file, in which case attempt to separate the other core functionality out of it.
+
 Core Functionality
 --------------
 
@@ -19,7 +21,7 @@ Core Functionality
     Internal matrix representation of the map in row, col format.  Ability to remember seen water.  Everything is land unless told otherwise.  Anything with ants or food will be assumed to be land when updating.  All coordinates or vectors should be kept in row, col format.
 
 *   **Game Loop**:
-    Read and cache bot input until a 'ready', 'go', or 'end' is received, then call the update function.  The **Update**, **Issue Order** and **Finish Turn** functions can be rolled into the game loop if clearly commented.
+    Read and cache bot input until a 'ready', 'go', or 'end' is received, then call the update function.  The **Update**, **Issue Order** and **Finish Turn** functions can be rolled into the game loop if clearly commented, unless the game loop is part of the starter bot logic. (see above)
 
 *   **Update**:
     Parse the bot input and update the internal state of the game.  Should clear ants and food before each turn and only add back what is given by the engine.
