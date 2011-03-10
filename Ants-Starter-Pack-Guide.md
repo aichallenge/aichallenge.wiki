@@ -5,6 +5,8 @@ The objective of the starter bots should be to be as helpful as possible for beg
 Starter Bot Logic
 -----------------
 
+See [[Ant Bot Input Output]] for specifics of parsing and issuing orders.
+
 (This logic will tend to get ants stuck in a NE corner of the map.)
 
 1.  Loop through each ant owned by the bot
