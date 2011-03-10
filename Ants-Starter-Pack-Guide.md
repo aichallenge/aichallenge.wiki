@@ -19,13 +19,13 @@ Core Functions
     Internal matrix representation of the map in row, col format.  Ability to remember seen water.  Everything is land unless told otherwise.  Anything with ants or food will be assumed to be land when updating.  All coordinates or vectors should be kept in row, col format.
 
 *   **Game Loop**:
-    Read and cache bot input until a 'ready', 'go', or 'end' is received, then call the update function.  The Update, Issue Order and Finish Turn functions can be rolled into the game loop if clearly commented.
+    Read and cache bot input until a 'ready', 'go', or 'end' is received, then call the update function.  The **Update**, **Issue Order** and **Finish Turn** functions can be rolled into the game loop if clearly commented.
 
 *   **Update**:
     Parse the bot input and update the internal state of the game.  Should clear ants and food before each turn and only add back what is given by the engine.
 
 *   **Issue Order**:
-    Function to receive an order in the languages preferred data structure and translate it to a string for bot output.
+    Function to receive an order in the languages preferred data structure and translate it to a string for bot output.  *Don't* update the internal state.  This will be part of the strategy guide and an exercise for the programmer.
 
 *   **Finish Turn**:
     Function to send a 'go' string to the game engine.
