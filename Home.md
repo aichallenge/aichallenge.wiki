@@ -19,6 +19,8 @@ The roadmap for the next contest interations are available on the [forums](http:
     * [[Ants Starter Pack Guide]]
     * [[Ants Problem Description]]
     * [[Ants Game Specification]]
+        * [[Ant Bot Input Output]]
+        * [[Ants Replay Format]]
     * [[Ants Five Minute Quickstart Guide]]
     * [[Ants Strategy Guide]]
     * [[Food Spawning]]
