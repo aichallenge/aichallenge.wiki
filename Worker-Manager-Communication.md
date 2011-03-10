@@ -28,6 +28,7 @@ The worker should then proceed to download the submission using api_get_submissi
     // json response
     { 'task': 'game',
       'game_id': <number>,
+      'options': <string>,
       'map_url': <string>,
       'players': [<number>, <number>] // list of submission_id's    
     }
