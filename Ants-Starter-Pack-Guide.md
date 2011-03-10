@@ -1,9 +1,14 @@
+Starter bots should be written with the following philosophy:
+
+The objective of the starter bots should be to be as helpful as possible for beginners who may not be able to do their own rewrite.  It should also showcase good readable design and best practices for the language.
+
 Starter Bot Logic
 -----------------
 
 1.  Loop through each ant owned by the bot
     1.  Attempt to go the following directions in this order: N, E, S, W
-    2.  Valid direction are spaces that are land.  Depending on the order of the ants, you may get different results with the same configuration of ants.
+    2.  Valid direction are spaces that are land only.
+    3.  *Don't* attempt to avoid collision with ants.  This will be part of the strategy guide and an exercise for the programmer.
 
 (This logic will tend to get ants stuck in a NE corner of the map.)
 
