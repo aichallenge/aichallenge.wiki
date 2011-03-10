@@ -46,14 +46,55 @@ ORDER BY CASE WHEN MAX(gp.game_id) IS NULL THEN 1 ELSE 2 END ASC,
 LIMIT 1
 ;
 ```
+
     When the case is 1, MAX(gp.game_id) is always NULL, so we get the lowest user_id.
+
     When the case is 2, MAX(gp.game_id) gives the most recent game the user was in, so we get the least recent game.  It is possible that two players from that game have both not played since (super-rare), we break ties with lowest user id.  (Seems mildly unfair, might need to consider last time a player was the seed.)
+
 1. Pick the number of players for the match.
     1. Eliminate numbers of players greater than the number of users with an active submission.
     1. If there is a number of players that the seed player has no participated in, take one of those at "random".
     1. If there is a number of players that the seed player has not yet seeded, take one of those based on the longest time since the seed player participated in them.  In case of ties, take one of the ties at "random".
     1. Take should be number of players that the seed player participated in the longest time ago.  In case of ties, take one of the ties at "random".
     1. As long as there are enough users to populate at least one map, this always chooses some number of players.
+    ### Proposed SQL
+```mysql
+SELECT m.players as best_player_count
+FROM map AS m
+     LEFT JOIN (SELECT g.map_id AS map_id,
+                       gp.user_id AS user_id,
+                       g.seed_id AS seed_id,
+                       g.game_id AS game_id
+                FROM game AS g
+                     JOIN game_player AS gp
+                       ON g.game_id = gp.game_id
+                WHERE gp.user_id = %(seed_user_id)s
+                ) AS j1
+            ON m.map_id = j1.map_id
+WHERE m.players <= (SELECT COUNT(DISTINCT u.user_id)
+                    FROM user AS u
+                         JOIN submission AS s
+                         ON u.user_id = s.user_id
+                   )
+GROUP BY best_player_count
+ORDER BY CASE
+          WHEN COUNT(j1.user_id) = 0 THEN 1
+          WHEN COUNT(CASE
+                      WHEN j1.seed_id = j1.user_id
+                      THEN j1.user_id
+                     END) = 0
+               THEN 2
+          ELSE 3
+         END ASC,
+         MAX(j1.game_id) ASC, MIN(m.map_id) ASC
+LIMIT 1
+;
+```
+
+    When the case is 1, MAX(j1.game_id) is NULL, so we use the number of players from the first map.
+
+    When the case is 2 or 3, MAX(j1.game_id) gives the most recent time that number of players was used, so we get the one played the longest time ago.
+
 1. Pick a map that the player has played as seed the least often, starting with the lowest priority maps.  Attempt to rotate their position if the map has been played before.
     * If we go with straight LFU: When/if new maps are added later in the contest, they will be played exclusively until they've had just as many games as the original maps.  Priority takes over after the counts equalize.
     * If we go with straight LRU: New maps will be played approximately once when they are added and all maps will be played in a roughly round-robin fashion.  Priority will mean very little.
