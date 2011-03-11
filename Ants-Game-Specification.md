@@ -257,10 +257,10 @@ The replay files are made up of 4 components: a version identifier, parameters, 
 
 As stated above the optional parameters are settled between the *players* and *m* keywords. Actually *players* is sort of a parameter, but it is important enough to be a requirement. The parameter list ends when the first *m* keyword is encountered. At this point you can check the length of the string argument to *m*, to set up the map width before moving on to parsing it.
 
- * *player_status \<N\> \<status\>* This explains what happened to a player at the end of its *s* line. Status could be any string with spaces. The following predefined strings don't have to be displayed literally. 'timeout' could be displayed as '... did not respond in time' or '... timed out': 'timeout' = the bot did not respond in time and was disqualified, 'crash' = the bot program crashed, 'eliminated' = no ants survived. 'survived' = the bot survived to the end of the game. Other status messages could also be used and must be displayed literally. E.g.: 'The bot tried to install a root kit'.
- * *player_name \<N\> \<name\>* The player name can be any string, just like the status. '#' and spaces are explicitly allowed for the purpose of the replay file. When displaying names or status, keep in mind that you need to escape '\' characters to avoid unwanted special formatting. The default player name is 'player n'.
- * *player_color \<N\> \<html color code\>* The replay file can set player colors in html notation. This is either #rrggbb or #rgb where r, g and b are upper- or lowercase hexadecimal digits. A visualizer must be prepared to select default colors for the players if the replay lacks them. An example can be found here [[http://martin.ankerl.com/2009/12/09/how-to-create-random-colors-programmatically/]]
- * *player_submitid \<N\> \<id\>* Each ant bot code submitted to the contest is assigned a unique id. For reference this can be included in the replay. In case player's submissions are made available after the contest, the id from a downloaded replay can be used to find the code.
+ * *playerstatus \<N\> \<status\>* This explains what happened to a player at the end of its *s* line. Status could be any string with spaces. The following predefined strings don't have to be displayed literally. 'timeout' could be displayed as '... did not respond in time' or '... timed out': 'timeout' = the bot did not respond in time and was disqualified, 'crash' = the bot program crashed, 'eliminated' = no ants survived. 'survived' = the bot survived to the end of the game. Other status messages could also be used and must be displayed literally. E.g.: 'The bot tried to install a root kit'.
+ * *playername \<N\> \<name\>* The player name can be any string, just like the status. '#' and spaces are explicitly allowed for the purpose of the replay file. When displaying names or status, keep in mind that you need to escape '\' characters to avoid unwanted special formatting. The default player name is 'player n'.
+ * *playercolor \<N\> \<html color code\>* The replay file can set player colors in html notation. This is either #rrggbb or #rgb where r, g and b are upper- or lowercase hexadecimal digits. A visualizer must be prepared to select default colors for the players if the replay lacks them. An example can be found here [[http://martin.ankerl.com/2009/12/09/how-to-create-random-colors-programmatically/]]
+ * *playersubmitid \<N\> \<id\>* Each ant bot code submitted to the contest is assigned a unique id. For reference this can be included in the replay. In case player's submissions are made available after the contest, the id from a downloaded replay can be used to find the code.
  * *gameid \<id\>* For games that are listed in a database this is the lookup id.
  * *gamelocation \<url\>* The original context and visualizer for this replay if it comes from the internets. An example would be 'http://ai-contest.com/ants/visualizer.php', but TCP server URLs are also encouraged.
  * *gameidparam \<parameter name\>* The name of the URL request parameter to use for the game id. In conjunction with *gameid* and *gamelocation*, the complete URL is restored to: *gamelocation*?*gameidparam*=*gameid*
@@ -280,9 +280,9 @@ As stated above the optional parameters are settled between the *players* and *m
     
     players 3
       # indentation can be used and the order of parameters is not strict
-      player_name 1 phil
-      player_name 3 bill
-      player_name 2 gill
+      playername 1 phil
+      playername 3 bill
+      playername 2 gill
     gameid 12
     gamelocation http://ai-contest.com/ants/visualizer.php
     gameidparam game_id
