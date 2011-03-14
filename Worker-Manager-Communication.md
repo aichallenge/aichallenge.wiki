@@ -27,13 +27,13 @@ The worker should then proceed to download the submission using api_get_submissi
 
     // json response
     { 'task': 'game',
-      'game_id': <number>,
+      'matchup_id': <number>,
       'options': <string>,
       'map_url': <string>,
       'players': [<number>, <number>] // list of submission_id's    
     }
 
-The worker should then proceed to download the map and submissions, run the game and send the results back to the manager using api_record_game.php.
+The worker should then proceed to download the map and submissions, run the game and send the results back to the manager using api_record_game.php.  *Note:* programming language types will not be passed to the worker.  The worker will always detect the language.  It will only report a language name, which is a string.
 
 
 api_get_submission
@@ -75,7 +75,7 @@ api_compile_result
       'status_id': <number> }
 
     // post response
-    { 'md5hash': <string> } // hash of full json string sent to server
+    { 'hash': <string> } // hash of full json string sent to server
 
 api_record_game
 ---------------
@@ -85,7 +85,7 @@ After completing a game, the worker will pass the following info to the manager:
     // post request
     http://ai-contest.com/api_game_result.php?api_key=<string>
     { 'post_id': <number>,
-      'game_id': <number>,
+      'matchup_id': <number>,
       'player_info': [ { 'errors': <string>,   // invalid, unparsable, etc...
                          'stderr': <string>,   // first 1024 characters only
                          'valid': <boolean> }, 
@@ -96,3 +96,16 @@ After completing a game, the worker will pass the following info to the manager:
 
     // post response
     { 'md5_hash': <string> }
+
+If there is an error setting up or running the game, the worker will pass the following:
+
+    // post request
+    http://ai-contest.com/api_game_result.php?api_key=<string>
+    { 'post_id': <number>,
+      'matchup_id': <number>,
+      'error': <string> }
+
+    // post response
+    { 'hash': <string> }
+
+The server can then reassign the game to a different worker, or notify the admins if something needs to be fixed.
