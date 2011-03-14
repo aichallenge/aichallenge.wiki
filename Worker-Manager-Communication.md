@@ -72,7 +72,8 @@ api_compile_result
     http://ai-contest.com/api_compile_result.php?api_key=<string>
     { 'post_id': <number>,
       'submission_id': <number>,
-      'status_id': <number> }
+      'status_id': <number>,
+      'language': <string> }
 
     // post response
     { 'hash': <string> } // hash of full json string sent to server
