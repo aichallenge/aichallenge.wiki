@@ -1,6 +1,11 @@
+## Versions in use
+
+There are actually two formats in use and both are uncompressed text files. There is one format for storage and backup in files. It is in use on the official server and has to be parsed fully before playback can begin. The file size is typically several 100 KBs.
+The other format is a streaming format. Each turn in the streaming format can be parsed separately which allows you to visualize games while they are played. The amount of data for a game is typically in the range of a few MBs.
+
 ## Storage format
 
-The replay files are made up of 4 components: a version identifier, parameters, the map and the actual replay data. Comments are allowed on new lines only and start with '#'. To parse a line the following steps must be perfomed:
+The replay files are made up of 4 components: a version identifier, parameters, the map and the actual replay data. Comments are allowed on new lines only and start with '#'. To parse a line the following steps must be performed:
 
 1. Trim the line (remove leading and tailing white-space).
 2. Ignore the line if it starts with a # and continue at 1. with the next line.
@@ -13,9 +18,8 @@ The replay files are made up of 4 components: a version identifier, parameters, 
  * *v ants \<uint version identifier\>* The specification version the file was produced for. This is currently 'v ants 1'. If you write an engine that outputs a different format, document it here, possibly with a reference to the version it is based off. If you write a visualizer and encounter an unknown version you should just exit with a hint to the user. The *v* keyword is followed by number of
  * *players \<uint player count\>* This sets up the number of players in the replay. It can be anywhere from 1 to 26. This keyword is followed by the parameter list.
  * *\<parameter name\> \<value\>* Parameters can have arbitrary names and are meant for an easy extension of the format. There are two rules to it. A parameter keyword (in lowercase) must not match any of the other fixed keywords *v*, *m*, *f* and *a* or be redefined with different value types. They may not contain any space character. For currently defined parameters see below. The visualizer can skip any keyword it does not understand as they are all optional!
- * *m \<map row\>* This defines a map row in ASCII graphics. The length of the first map row a visualizer encounters defines the width of the map. Any subsequent rows must match. The total number of map rows defines the height of the map. The engine writes the map rows after all the parameters are defined. The used characters in maps are: . = land, % = water, * = food. If a player has a starting ant, instead of '.' the map will show a letter from 'a' to 'z' = player 1 to 26. These spawns and the food locations are not authorative for the visualizer, but can be used as a preview in a replay browser application. A visualizer should only use the wall information. The map is followed by the list of food.
- * *f \<row\> \<col\> \<start turn\> \<optional end turn\>* All the food that appears and disappears in the course of a match has a *f* line. As common praxis with string and array operations, \<start turn\> will be the first turn in which the food item is visible to the ants and <\end turn\> is the first turn in which the food has been turned into an ant or disappeared (due to two ants close to it). If the food 'survived' till the end of the match there will be no fourth argument to *f*. Turns start at 0, so the literal 'turn 1' will become 0.
- * *a \<owner\> \<start row\> \<start col\> \<start turn\> \<direction list\>* After the food is defined, the ants come into play. Like the food each ant has a single line telling its whole story. \<owner\> is an integer starting at 0 for player 1. \<start row\> and \<start col\> set the location and <\start turn\> in which turn it starts to exist. Note that you can find food converted to ants, by looking up the location and match the food's \<end turn\> with the ant's \<start turn\>. The \<direction list\> defines what the ant did and how long it lived. Each character is either '-' = do nothing or a move order ('n', 'e', 's', 'w') for a turn starting with \<start turn\>. The ants are followed by the player scores.
+ * *m \<map row\>* This defines a map row in ASCII graphics. The length of the first map row a visualizer encounters defines the width of the map. Any subsequent rows must match. The total number of map rows defines the height of the map. The engine writes the map rows after all the parameters are defined. The used characters in maps are: . = land, % = water, * = food. If a player has a starting ant, instead of '.' the map will show a letter from 'a' to 'z' = player 1 to 26. These spawns and the food locations are not authorative for the visualizer, but can be used as a preview in a replay browser application. A visualizer should only use the wall information. The map is followed by the list of ants.
+ * *a \<row\> \<col\> \<start turn\> \<conversion turn\> \<end turn\> \<player\> \<moves\>* These lines combine food and ants, as all ants except for the start ants emerge from food at the same map location. Each object has an initial \<row\> and \<col\> on the map as well as the \<start turn\> in which they first appear on the map. For the \<conversion turn\> and the \<end turn\> there is a special rule that makes parsing easier: The turn number is the total number of turns +1 if the food or ant survives the game. The \<conversion turn\> tells the visualizer when the food is converted into an ant or disappears from the map. The parameter list may end here if the food is not converted to a player (i.e. it disappears or survives the whole game). If the food is converted, the following parameters exist. \<end turn\> is basically the same as \<conversion turn\>. It is either total turns +1 or the turn in which the ant is dead. \<player\> is the 0 based player number and \<moves\> is a string of commands issued by the bot for the ant. Each character is either '-' = do nothing or a move order ('n', 'e', 's', 'w') for a turn starting with \<conversion turn\>. Note: For ants that are there from the beginning of the game both \<start turn\> and <\conversion turn\> are 0! The ants are followed by the player scores.
  * *s \<score in turn 0\> \<score in turn 1\> \<score in turn 2\> ... \<score after last turn\>* There will be exactly as many *s* lines as there are *players*. The first line is for player 1, the second for player 2 and so on. Each value on the line sets the player's score for the start of a turn. If a player crashed before completing its first turn there will be one score entry (usually 0). If a player survived a 200 turns game, there will be 201 values including the end game score. A reason why a certain player did not make it to the end may be given in the parameter list (see below). The scores are the only values that must be parsed as floating point numbers. An engine may output them in any precision, but should avoid a high number of digits to keep the file size small. For example the last score value for each player can be of higher precision than the others. It is an error if the number of *s* lines does not match *players*.
 
 **Optional parameter keywords:**
@@ -63,20 +67,24 @@ As stated above the optional parameters are settled between the *players* and *m
     m ..%%*.
     m %a..b.
     m %...%%
-    m *.c%*.
-    f 0 4 0
-    # this food item disappears in turn 4
-    f 3 0 0 4
-    f 3 4 0
-    # this food item spaws in turn 2
-    f 0 1 2
-    # player 1 has an ant that moves around a little and lives for 5 turns
-    a 0 1 2 0 sense
-    # player 2 has an ant that does nothing
-    a 1 1 5 0 -----
-    a 2 3 2 0 wnee-
-    # this is an ant that spawns from the disappearing food in turn 4
-    a 2 3 0 4 w
+    m *.c%..
+    # food spawns after 1 turn and survives
+    a 0 1 1 201
+    # starting food disappears after 3 turns
+    a 0 4 0 3
+    # starting food is converted to ant of player 2 after 3
+    # it lives for two more turns and walks to the east and then stops for a turn
+    a 3 0 0 3 5 2 e-
+    # ant starts (start and convert are 0)
+    a 1 1 0 0 5 0 nsew-
+    a 1 4 0 0 4 1 wsww
+    a 3 2 0 0 3 2 nsw
+    # ant dies
+    a 0 0 1 5 7 1 we
+    # ant survives (there is always one less char in the command string than
+    # the result of 'end turn' - 'conversion turn' for survivors)
+    a 2 2 111 190 201 0 wneswnesnw
+    # scores
     s 0 1 2 3 4 5 10.2 12.3
     s 0 1 2 3 4 5.5 6 8
     # player 3 is out of the game after five turns
