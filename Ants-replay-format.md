@@ -81,3 +81,8 @@ As stated above the optional parameters are settled between the *players* and *m
     s 0 1 2 3 4 5.5 6 8
     # player 3 is out of the game after five turns
     s 0 1 2 3 4 5
+
+## Streaming format
+
+The streaming format can be used to visualize games in progress. It produces a lot more data than the storage format, but has the benefit of being turn based. That means that each turn can be visualized as soon as the engine completed it.
+Details of the format follow...
