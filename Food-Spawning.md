@@ -15,6 +15,14 @@ Pick 1 land spot at random each turn.
 + Pros: Fast, Already Done
 + Cons: Totally Unfair
 
+*aerique:* This has the (funny?) potential of causing chain reactions if there are multiple food tiles within spawn distance of eachother. Once an ant is close enough to one of the food tiles new ants will be spawned over the following turns.  Example:
+
+    . . . . . . . .       . . . . . . . .       . . . . . . . .
+    . a . . . . . .       . a . . . . . .       . a . . . . . .
+    . . . . . . . .  ==>  . . . . . . . .  ==>  . . . . . . . .  etc.
+    . * . * . * . *       . a . a . * . *       . a . a . a . *
+    . * * . * . * .       . * * . * . * .       . a a . a . * .
+
 ### Method 2 - Offset
 
 Pick a cow/row offset each turn.  Calculate this offset for each bots starting location and place food there.  If the spot is not land, find the closest land to that spot and place the food there.
