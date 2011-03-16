@@ -15,7 +15,7 @@ Pick 1 land spot at random each turn.
 + Pros: Fast, Already Done
 + Cons: Totally Unfair
 
-*aerique:* This has the (funny?) potential of causing chain reactions if there are multiple food tiles within spawn distance of eachother. Once an ant is close enough to one of the food tiles new ants will be spawned over the following turns. I'm afraid that if we have only maps with random food placement the game will devolve into a race for the food clumps. Example:
+*aerique:* This has the (funny?) potential of causing chain reactions if there are multiple food tiles within spawn distance of eachother. Once an ant is close enough to one of the food tiles new ants will be spawned over the following turns. I'm afraid that if we have only maps with random food placement the game will devolve into a race for the food clumps. Example:  
 *I just heard on IRC that possibly only one food tile per turn will be spawned. If so, this point is moot.*
 
     . . . . . . . .       . . . . . . . .       . . . . . . . .
