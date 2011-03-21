@@ -1,7 +1,7 @@
 # AI Challenge
 
 This repository is the home of the *Google AI Challenge*.
-The roadmap for the next contest interations are available on the [forums](http://www.ai-contest.com/forums/viewtopic.php?f=20&t=1238).
+The roadmap for the next contest iterations are available on the [forums](http://www.ai-contest.com/forums/viewtopic.php?f=20&t=1238).
 
 # Organization
 * [[Teams]]
