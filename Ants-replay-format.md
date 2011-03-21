@@ -13,7 +13,7 @@ The engine outputs two raw formats. The first format is a streaming format that 
         "game_id": "12345",
         "game_url": "http://ai-contest.com/ants/visualizer.php?game_id=~",
         "replayformat": "storage"
-        "replaydata": "players 3\nturns 200\n<...>"
+        "replaydata": "v ants 1\nplayers 3\nturns 200\n<...>"
     }
 
 This format was designed to be future proof, so it contains additional information to distinguish it from other replays:
