@@ -1,4 +1,4 @@
-As everyone knows, there have been a number of possible battle resolutions being thrown about, below is a (hopefully) intuitive explanation of each, the types of strategies they encourage and a few examples. 
+There have been a number of possible battle resolutions being thrown about, below is a (hopefully) intuitive explanation of the ones still being considered, the types of strategies they encourage and a few examples. 
 
 ## Resolution options
 Each resolution option has been given a name that is meant to somewhat describe the way battles are resolved, rather than referring to them numerically.
@@ -33,7 +33,7 @@ Depending on the resolution option, the view radius may need to be something rel
 
 For the support option, the view radius must be greater than the attack radius.
 
-For the power and damage options, the view radius must be a greater than double the attack radius.
+For the power and damage options, the view radius must be greater than double the attack radius.
 
 For the iterative closest option, it's possible that that you may not be able to correctly determine the outcome of possible moves, although such situations should be extremely rare, if they ever happen at all.
 
