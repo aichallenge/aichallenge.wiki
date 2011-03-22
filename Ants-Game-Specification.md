@@ -1,18 +1,24 @@
 Detailed description of the mechanics for Ants.
 
 # Overview
-Ants is an n-player simultaneous game where each player controls a set of ants on a rectangular grid with the edges wrapped and a fog of war. The objective is to have the highest score at the end of the game, which is achieved by killing the most enemy ants and trying to be the last remaining colony.
+Ants is a strategy game set on a rectangular grid with the edges wrapped. The objective is to create a computer program in a language of your choice that plays the game of Ants as intelligently as possible, which consists of take over all the resources by eliminating all of the enemy colonies.
 
-Each turn the players are allowed to move any number of their ants either north, east, south or west.  Enemy ants that land too close are automatically engaged in battle, and a food square with ants close enough after battle will either spawn into an ant or disappear, depending on whether there is a conflict.
+It is recommended that you use one of the starter packages as a starting point. If you are looking to get up and running as quickly as possible, check out the Five Minute Quickstart Guide.
 
-A players bot is a program written in a language of their choice that communicates with the game engine via standard input and output channels.
+The game is turn-based. Your bot is a program that inputs information about squares it can currently see and outputs orders to move any number of their ants either north, east, south or west.
+
+Your bot can issue up to one order for each of its ants during one turn. Each order specifies an ant location and direction to move it. 
+
+Once all the bots have issued their orders, ants move one square in the given direction. Enemy ants that land too close to each other are automatically engaged in battle. Similarly, if an ant lands close enough to a food square, it spawns into a new ant for that bot.
+
+The game ends when only one player remains, or if the game goes past a certain number of turns.
 
 In order to ensure that people are able to see how well their bot performs relative to the other people who decide to participate in the contest, we encourage people not to share code that specifically implements anything related to the moves a bot would make until final submissions are closed. 
 
 It is still alright, in fact highly encouraged, for people to share strategy ideas and general tools that people can use, both to improve their bot or enable easier development and debugging.
 
 # Maps
-A map consists of a rectangular grid. Each square can be land, water, food, a live ant or a dead ant. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
+A map consists of a rectangular grid. Each square can contain land, water, food, a live ant or dead ants. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
 
 A map file is like an ordinary text file, except the extension is ".map" rather than ".txt", with the following format:
     rows noRows
@@ -52,7 +58,7 @@ There are currently no further restrictions on what form the map generator for t
 
 # Bot Input
 **Parameter Information:**  
-At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Parameter will then be passed on separate lines with the following format:
+At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Parameters will then be passed on separate lines with the following format:
     type value
 
 All values are integers and the possible parameter types are:
@@ -65,30 +71,32 @@ All values are integers and the possible parameter types are:
     "attackradius2"  # battle radius squared
     "spawnradius2"   # spawn radius squared
 
-Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up for as long as the loadtime specifies. Once you have finished setting up, you are to output "go" on its own line.
+Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up for as long as the loadtime specifies.
 
 **Turn Information:**  
 Each following turn begins with one of the following lines:
     turn turnNo
     end
 
-"end" indicates that the game is over, the winner of the game will receive state information for the final state of the game.
+"end" indicates that the game is over, the winner of the game will receive information for the final state of the game following this, should they wish to use it for local testing.
 
 If the game is over, bots will then receive two lines giving the number of players and scores in the following format:
     players noPlayers
     score p1Score ... pnScore
 
 You are then passed information about the squares you can currently see with the following format:
-    f row col                            # food square
-    w row col                            # water square
-    a row col owner                      # live ant square
+    f row col                            # food
+    w row col                            # water
+    a row col owner                      # live ant
     d row col owner                      # dead ant
 
 The end of input for a turn is indicated by receiving "go" on its own line.
 
-Information about a water square will only be sent the first turn in which it is visible by one of your live ants. You will be passed information for live ants and food squares every turn they are within sight of one of your currently live ants. 
+You are always passed information as though you are player 0, the first enemy you see always appears as player 1, and so on. This helps to ensure that you do not know how many players started in the game.
 
-Information is given for ants that died during the battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
+Information about a water square will only be sent the first turn in which it is visible by one of your live ants. You will be passed information for live ants and food squares every turn they are within sight of one of your live ants. 
+
+Information is given for ants that died during the collision or battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
 
 **Sample Input:**  
 Below is sample input for player 'a' in the above game:
@@ -135,7 +143,7 @@ Below is sample input for player 'b' in the above game, starting from the first 
     go
 
 # Bot Output
-Once the bot has been passed the parameters at the start of the game and it has finished setting up, it is to output "go" on its own line to the engine.
+Once the bot has been passed the parameters at the start of the game and it has finished setting up, it is to indicate this to the engine by outputting "go" on its own line.
 
 Each bot may move any number of their ants each turn either north, east, south or west, provided the destination square is not water. Each move should be on a separate line with the following format:
 
