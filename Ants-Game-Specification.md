@@ -227,7 +227,7 @@ Each ant is worth one point. When an ant is dying from a battle, all enemy ants 
 
 If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points are not passed to its owner, they disappear from the game.
 
-If the game ends before the maximum number of turns are reached, the last surviving bot gets an equal proportion of a food bonus, which consists of the number of food squares currently on the map, the number of food squares that would have spawned in the remaining turns and the number of enemy ants left on the map from a bot that is no longer participating.
+If the game ends before the maximum number of turns are reached, the last surviving bot gets a food bonus, which consists of the number of food squares currently on the map, the number of food squares that would have spawned in the remaining turns and the number of enemy ants left on the map from a bot that is no longer participating.
 
 At the end of the game, each player is ranked based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only your relative position for each game.
 
