@@ -1,18 +1,18 @@
 There have been a number of possible battle resolutions being thrown about, below is a (hopefully) intuitive explanation of the ones still being considered, the types of strategies they encourage and a few examples. 
 
 ## Resolution options
-Each resolution option has been given a name that is meant to somewhat describe the way battles are resolved, rather than referring to them numerically.
+Each resolution option has been given a name that is meant to somewhat describe the way battles are resolved. Next to the name is the arguments for the engine to use the attack option.
 
-** Power option ** (old option 1)  
+** Power option ** (old option 1) `--attack power`  
 An ant lives if it has less enemies in range than each of those enemies in range have.
 
-** Iterative Closest Option ** (old option 2)  
+** Iterative Closest Option ** (old option 2) `--attack closest`  
 Iteratively kill enemy ants that are closest together until no ants remain within the attack radius of each other.
 
-** Support option **  
+** Support option ** `--attack support`  
 An ant lives if it has at least as many friends than enemies within the attack radius.
 
-** Damage option **  
+** Damage option ** (current default) `--attack damage`  
 An ant with enemies in range distributes 1 point of damage split evenly among those enemies. An ant then lives it it receives less than 1 full point of damage in a turn.
 
 ## Properties of the possible resolution options
@@ -45,7 +45,7 @@ For the power and damage options, the view radius must be greater than double th
 For the iterative closest option, it's possible that that you may not be able to correctly determine the outcome of possible moves, although such situations should be extremely rare, if they ever happen at all.
 
 ## Examples
-Below are a few examples showing the outcome of the different resolution options. Please note that the edges are not wrapped for these examples to minimise the size of output.
+Below are a few examples showing the outcome of the different resolution options. Please that only a portion of the map is shown, hence the edges do not wrap. These examples were created using the `ants/battle_sim.py` script, and use an attack radius of \(\small \sqrt{6}\).
 
 ** Example 1 **  
     initial position: 
