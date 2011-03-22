@@ -21,8 +21,8 @@ People already have the incentive to spread their ants out as much as possible i
 
 Some of us think it would be much more interesting if there was balance involved here, which the power, support and damage options provide, as you want to get as many ants as possible into each battle. Whereas with the iterative closest option you don't want more than one ant involved in a conflict, encouraging you to spread your ants out and giving no balance.
 
-** Interesting battles ** 
-A large component of the game, and perhaps the most interesting thing to watch, is the battles, so it would be good if they were interesting to watch. 
+** Interesting battles **  
+A large component of the game, and perhaps the most interesting thing to watch, is the battles, so it would be good if they were both visually and strategically interesting. 
 
 With the iterative closest option, you only want one ant per battle, so really once you come across an enemy, you will both probably just kamakazee one ant into each other at a time, and doing so without much strategy involved.
 
