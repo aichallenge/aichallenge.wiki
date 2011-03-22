@@ -88,7 +88,7 @@ You are then passed information about the squares you can currently see with the
 
 The end of input for a turn is indicated by receiving "go" on its own line.
 
-You are always passed information as though you are player 0, the first enemy you see always appears as player 1, and so on. This helps to ensure that you do not know how many players started in the game.
+You are always passed information as though you are player zero, the first enemy you see always appears as player one, and so on. This helps to ensure that you do not know how many players started in the game.
 
 Information about a water square will only be sent the first turn in which it is visible by one of your live ants. You will be passed information for live ants and food squares every turn they are within sight of one of your live ants. 
 
@@ -171,7 +171,7 @@ Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if
 # Fog of War
 Each bot is passed a parameter at the start of the game indicating the square of each ants visibility, which is how far each ant can see around them. At the moment this is set at 96, giving a view radius of approximately 9.8. 
 
-Each turn you are only given current information for the squares that your live ants can currently see, every other square is marked as unseen with '?'.
+Each turn you are only given current information for the squares that your live ants can currently see.
 
 # Water Blocking
 Only movement is blocked by water. Ants can see, battle and spawn over water. If a bot issues a move for an ant onto water, it is considered an invalid move and therefore ignored.
@@ -189,7 +189,7 @@ There is a specified maximum turn limit. At the time of this writing, the maximu
 A *turn* is defined as the above steps. They are performed up to the maximum number of turns times and then the game stops. 
 
 # Game State Update
-After receiving complete lists of commands from the players, the engine then updates the game state, advancing the game to the next turn. This happens in four phases: movement, collision resolution, battle resolution, and spawn resolution.
+After receiving complete orders from the players, the engine then updates the game state, advancing the game to the next turn. This happens in four phases: movement, collision resolution, battle resolution, and spawn resolution.
 
 If a bot issues an invalid move, it is just ignored. Attempting to walk an ant onto water is considered to be an invalid move.
 
@@ -197,18 +197,12 @@ If a bot issues an invalid move, it is just ignored. Attempting to walk an ant o
 If more than one ant is in a square once all moves have been made, each of these ants automatically dies.
 
 ## Battle Resolution
-If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\small \sqrt{6}\). The process for checking which ants live or die is outlined below:
+If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\small \sqrt{6}\). 
 
-**Battle Option 1:**
-First count up how many enemies each ant has around them within the battle radius. An ant dies if it has at least as many enemies in range as any of those enemies in range have.
-
-If it helps to make that any clearer, let \(enemies(x)\) be the set of enemies within the battle radius for ant \(x\). An ant \(a\) dies from battle if \( \exists b \in enemies(a) \text{ } st \text{ } enemies(b).size \leq enemies(a).size \).
-
-**Battle Option 2:**
-Iteratively remove the closest enemy ants that are within the battle radius from each other until no enemy ants remain within range of each other.
+The process for checking which ants live or die has not yet been decided, please check the [[Ants Battle Resolution Options]] page for a discussion on the resolution options currently under consideration, along with some examples.
 
 ## Spawn Resolution
-If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The spawn radius is currently set at \(\small \sqrt{6}\).
+If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The spawn radius is currently set at \(\small \sqrt{2}\).
 
 # Endbot Conditions
 
@@ -219,7 +213,7 @@ Any of the following conditions will cause a player to finish participating in a
  * The bot exceeded the time limit without completing its orders.
  * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
 
-If a player stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle with other ants, and spawn new ones with food squares. Their ants just don't make any future moves and opponents aren't explicitly told those ants are no longer moving.
+If a player stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle with other ants, and spawn new ones with food squares. Their ants just do not make any future moves and opponents are not explicitly told those ants owner are no longer participating.
 
 # Endgame Conditions
 
@@ -229,11 +223,11 @@ Any of the following conditions will cause the game to end:
  * No more than one of the players is still participating in the game.
  
 # Scoring
-Each ant is worth an equal number of points. When an ant is dying from a battle, all enemy ants within the attack radius of that ant get an equal proportion of these points, which are then given to the ants owner.
+Each ant is worth one point. When an ant is dying from a battle, all enemy ants within the attack radius of that ant get an equal proportion of these points, which are then given to the ants owner.
 
-If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points aren't passed to its owner, they disappear from the game.
+If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points are not passed to its owner, they disappear from the game.
 
-If the game ends before the maximum number of turns are reached, the last surviving bots gets an equal proportion of a food bonus, which consists of all food squares currently on the map as well as all food squares that would have spawned in the remaining turns.
+If the game ends before the maximum number of turns are reached, the last surviving bot gets an equal proportion of a food bonus, which consists of the number of food squares currently on the map, the number of food squares that would have spawned in the remaining turns and the number of enemy ants left on the map from a bot that is no longer participating.
 
 At the end of the game, each player is ranked based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only your relative position for each game.
 
