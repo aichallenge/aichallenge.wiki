@@ -45,3 +45,162 @@ For the power and damage options, the view radius must be greater than double th
 For the iterative closest option, it's possible that that you may not be able to correctly determine the outcome of possible moves, although such situations should be extremely rare, if they ever happen at all.
 
 ## Examples
+Below are a few examples showing the outcome of the different resolution options. Please note that the edges are not wrapped for these examples to minimise the size of output.
+
+** Example 1 **  
+    initial position: 
+    ..a.b.c..
+
+    occupied:
+    ..a...c..
+
+    closest:
+    .........
+
+    support:
+    .........
+
+    damage:
+    ..a...c..
+
+** Example 2 **  
+    initial position: 
+    %%%%%%
+    .a.b..
+    .a%%%%
+    %%%...
+
+    occupied:
+    %%%%%%
+    .a....
+    .a%%%%
+    %%%...
+
+    closest:
+    %%%%%%
+    ......
+    .a%%%%
+    %%%...
+
+    support:
+    %%%%%%
+    .a....
+    .a%%%%
+    %%%...
+
+    damage:
+    %%%%%%
+    .a....
+    .a%%%%
+    %%%...
+
+** Example 3 **  
+    initial position: 
+    .b.
+    a.a
+    .a.
+
+    occupied:
+    ...
+    a.a
+    .a.
+
+    closest:
+    ...
+    ...
+    .a.
+
+    support:
+    ...
+    a.a
+    .a.
+
+    damage:
+    ...
+    a.a
+    .a.
+
+** Example 4 **  
+    initial position: 
+    %%bb%%
+    %%..%%
+    %aaaa%
+
+    occupied:
+    %%..%%
+    %%..%%
+    %aaaa%
+
+    closest:
+    %%..%%
+    %%..%%
+    %a..a%
+
+    support:
+    %%..%%
+    %%..%%
+    %aaaa%
+
+    damage:
+    %%..%%
+    %%..%%
+    %aaaa%
+
+
+** Example 5 **  
+    initial position: 
+    %%bb%%
+    %%..%%
+    %aaaa%
+
+    occupied:
+    %%..%%
+    %%..%%
+    %aaaa%
+
+    closest:
+    %%..%%
+    %%..%%
+    %a..a%
+
+    support:
+    %%..%%
+    %%..%%
+    %aaaa%
+
+    damage:
+    %%..%%
+    %%..%%
+    %aaaa%
+
+** Example 6 **  
+
+    initial position: 
+    %%bbb%%
+    %%...%%
+    %aa.aa%
+    %..a..%
+
+    occupied:
+    %%...%%
+    %%...%%
+    %a...a%
+    %..a..%
+
+    closest:
+    %%.b.%%
+    %%...%%
+    %a...a%
+    %..a..%
+
+    support:
+    %%bbb%%
+    %%...%%
+    %aa.aa%
+    %..a..%
+
+    damage:
+    %%...%%
+    %%...%%
+    %a...a%
+    %..a..%
