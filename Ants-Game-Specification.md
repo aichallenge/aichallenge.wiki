@@ -1,7 +1,7 @@
 Detailed description of the mechanics for Ants.
 
 # Overview
-Ants is a turn-based strategy game set on a rectangular grid with the edges wrapped. The objective is to create a computer program in a language of your choice that plays the game of Ants as intelligently as possible, which consists of taking over all the resources by eliminating all of the enemy colonies.
+Ants is a strategy game set on a rectangular grid with the edges wrapped. The objective is to create a computer program in a language of your choice that plays the game of Ants as intelligently as possible, which consists of taking over all the resources by eliminating all of the enemy colonies.
 
 Your bot is a program that inputs information about squares it can currently see and outputs orders to move any number of their ants either north, east, south or west. It is recommended that you use one of the starter packages as a starting point. If you are looking to get up and running as quickly as possible, check out the Five Minute Quickstart Guide.
 
