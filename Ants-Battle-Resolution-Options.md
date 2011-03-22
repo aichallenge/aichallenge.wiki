@@ -44,6 +44,9 @@ For the power and damage options, the view radius must be greater than double th
 
 For the iterative closest option, it's possible that that you may not be able to correctly determine the outcome of possible moves, although such situations should be extremely rare, if they ever happen at all.
 
+** Ability to understand **  
+It is important that people, even beginners, are able to understand the option chosen, if people are unable to grasp what is going on, they will give up quickly in frustration. The support option is probably easiest to understand, followed by the damage and iterated closest options, then most people have trouble grasping the power method on their first look.
+
 ## Examples
 Below are a few examples showing the outcome of the different resolution options. Please that only a portion of the map is shown, hence the edges do not wrap. These examples were created using the `ants/battle_sim.py` script, and use an attack radius of \(\small \sqrt{6}\).
 
