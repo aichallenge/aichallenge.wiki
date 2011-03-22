@@ -51,7 +51,7 @@ Below are a few examples showing the outcome of the different resolution options
     initial position: 
     ..a.b.c..
 
-    occupied:
+    power:
     ..a...c..
 
     closest:
@@ -70,7 +70,7 @@ Below are a few examples showing the outcome of the different resolution options
     .a%%%%
     %%%...
 
-    occupied:
+    power:
     %%%%%%
     .a....
     .a%%%%
@@ -100,7 +100,7 @@ Below are a few examples showing the outcome of the different resolution options
     a.a
     .a.
 
-    occupied:
+    power:
     ...
     a.a
     .a.
@@ -126,7 +126,7 @@ Below are a few examples showing the outcome of the different resolution options
     %%..%%
     %aaaa%
 
-    occupied:
+    power:
     %%..%%
     %%..%%
     %aaaa%
@@ -153,7 +153,7 @@ Below are a few examples showing the outcome of the different resolution options
     %%...%%
     %aaaaa%
 
-    occupied:
+    power:
     %%...%%
     %%...%%
     %aa.aa%
@@ -181,7 +181,7 @@ Below are a few examples showing the outcome of the different resolution options
     %aa.aa%
     %..a..%
 
-    occupied:
+    power:
     %%...%%
     %%...%%
     %a...a%
@@ -214,7 +214,7 @@ Below are a few examples showing the outcome of the different resolution options
     ab...
     ..c.a
 
-    occupied:
+    power:
     .b...
     ....a
     .....
@@ -253,7 +253,7 @@ Below are a few examples showing the outcome of the different resolution options
     b.b.b
     .b.b.
 
-    occupied:
+    power:
     a.a.a
     .....
     .....
@@ -285,7 +285,7 @@ Below are a few examples showing the outcome of the different resolution options
     ......
     .....b
 
-    occupied:
+    power:
     .c....
     c.....
     ......
@@ -319,7 +319,7 @@ Below are a few examples showing the outcome of the different resolution options
     .....
     ..a.b
 
-    occupied:
+    power:
     a....
     .....
     .....
