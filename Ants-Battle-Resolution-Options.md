@@ -32,7 +32,7 @@ With the power, support and damage options, you want to get lots of ants into ea
 Part of the point of having a game with more than two players is so that players can cooperate with each other to mutually improve their relative positions in the game. 
 
 If the resolution option takes into account the number of enemies of an ants enemies, then a greater level of cooperation with individual attacks become possible. For example, consider the following situation:  
-    ...a..b..c...
+    ...a.b.c...
 With the power and damage options, a and c work together to kill b, whereas with the iterative closest and support options, all three ants die. 
 
 ** Ability to correctly determine the outcome of battles **  
