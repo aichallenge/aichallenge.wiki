@@ -149,29 +149,29 @@ Below are a few examples showing the outcome of the different resolution options
 
 ** Example 5 **  
     initial position: 
-    %%bb%%
-    %%..%%
-    %aaaa%
+    %%bbb%%
+    %%...%%
+    %aaaaa%
 
     occupied:
-    %%..%%
-    %%..%%
-    %aaaa%
+    %%...%%
+    %%...%%
+    %aa.aa%
 
     closest:
-    %%..%%
-    %%..%%
-    %a..a%
+    %%...%%
+    %%...%%
+    %a...a%
 
     support:
-    %%..%%
-    %%..%%
-    %aaaa%
+    %%...%%
+    %%...%%
+    %aaaaa%
 
     damage:
-    %%..%%
-    %%..%%
-    %aaaa%
+    %%...%%
+    %%...%%
+    %aa.aa%
 
 ** Example 6 **  
 
