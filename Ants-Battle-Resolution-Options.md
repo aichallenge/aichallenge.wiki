@@ -3,7 +3,7 @@ As everyone knows, there have been a number of possible battle resolutions being
 Each resolution option has been given a name that is meant to somewhat describe the way battles are resolved, rather than referring to them numerically.
 
 ** Power Option ** (old option 1)  
-For each ant with \(n > 0\) enemies within the attack radius: define their power to be \(power = \frac{1}{n}\), it lives if it has a greater power than all its enemies within the attack radius.
+An ant lives if it has less enemies in range than each of those enemies in range have.
 
 ** Iterative Closest Option ** (old option 2)  
 Iteratively kill enemy ants that are closest together until no ants remain within the attack radius of each other.
@@ -12,4 +12,4 @@ Iteratively kill enemy ants that are closest together until no ants remain withi
 An ant lives if it has at least as many friends than enemies within the attack radius.
 
 ** Damage Option **  
-Each ant with \(n>0\) enemies within the attack radius distributes \(\frac{1}{n}\) damage to each of those enemies. An ant lives if it receives less than 1 damage for that turn.
+An ant with enemies in range distributes 1 point of damage split evenly among those enemies. An ant then lives it it receives less than 1 full point of damage in a turn.
