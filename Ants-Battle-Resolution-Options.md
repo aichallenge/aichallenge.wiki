@@ -28,7 +28,7 @@ If the resolution option takes into account the number of enemies of an ants ene
     ...a..b..c...
 With the power and damage options, a and c work together to kill b, whereas with the iterative closest and support options, all three ants die. 
 
-** Ability to correctly determine the outcome of battles
+** Ability to correctly determine the outcome of battles **  
 Depending on the resolution option, the view radius may need to be something related to the attack radius in order to ensure people can correctly determine the results of the possible moves they and their enemies close by might make.
 
 For the support option this the view radius just needs to be greater than the attack radius.
