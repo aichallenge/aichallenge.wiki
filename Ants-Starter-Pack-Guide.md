@@ -11,7 +11,7 @@ See [[Ant Bot Input Output]] for specifics of parsing and issuing orders.
 
 1.  Loop through each ant owned by the bot
     1.  Attempt to go the following directions in this order: N, E, S, W
-    2.  Valid direction are spaces that not water or food. (LAND, DEAD, ANT, UNSEEN) 
+    2.  Valid direction are spaces that not water. (LAND, DEAD, ANT, UNSEEN, FOOD)  Note: food will block movement, so it is not passable, but the starter bots should still attempt to move there.
     3.  *Don't* attempt to avoid collision with ants.  This will be part of the strategy guide and an exercise for the programmer.
 
 Attempt to separate this logic from the core functionality and helper functions using the best technique for the language.  (OOP, library, separate files)  The game loop can be included in the bot file, in which case attempt to separate the other core functionality out of it.
