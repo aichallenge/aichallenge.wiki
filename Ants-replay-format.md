@@ -5,7 +5,7 @@ The engine outputs two raw formats. The first format is a streaming format that 
     {
         "challenge": "ants",
         "date": "11-11-1111",
-        "players": ["amstan", "a10kn", "mega1"],
+        "players": ["amstan", "a1k0n", "mega1"],
         "playerstatus": ["timeout", "crash", "Some other message"],
         "submitids": [6, 3, 7],
         "user_ids": [94, 813, 39],
