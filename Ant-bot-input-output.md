@@ -16,15 +16,8 @@ All values are integers and the possible parameter types are:
 Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up for as long as the loadtime specifies. Once you have finished setting up, you are to output "go" on its own line.
 
 **Turn Information:**  
-Each following turn begins with one of the following lines:
+Each following turn begins with the following line:
     turn turnNo
-    end
-
-"end" indicates that the game is over, the winner of the game will receive state information for the final state of the game.
-
-If the game is over, bots will then receive two lines giving the number of players and scores in the following format:
-    players noPlayers
-    score p1Score ... pnScore
 
 You are then passed information about the squares you can currently see with the following format:
     f row col                            # food square
@@ -37,6 +30,13 @@ The end of input for a turn is indicated by receiving "go" on its own line.
 Information about a water square will only be sent the first turn in which it is visible by one of your live ants. You will be passed information for live ants and food squares every turn they are within sight of one of your currently live ants. 
 
 Information is given for ants that died during the battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
+
+When the game is over, all players will receive the word "end". The winner of the game will receive state information for the final state of the game, in the same format as above. All other players (the losers) have no more ants and thus have no way of seeing the final game state.
+
+All players will then receive two lines giving the number of players and scores in the following format:
+    players noPlayers
+    score p1Score ... pnScore
+
 
 **Sample Input:**  
 Below is sample input for player 'a' in the above game:
@@ -68,7 +68,7 @@ Below is sample input for player 'a' in the above game:
     a 9 9 0
     go  
 
-Below is sample input for player 'b' in the above game, starting from the first turn:
+Below is sample input for player 'b' in the above game, starting from the first turn (input for turn 0  is identical to player 'a'):
     turn 1
     f 6 5
     w 7 6
