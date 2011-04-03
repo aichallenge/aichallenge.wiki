@@ -10,4 +10,4 @@ The bot will currently move an ant into the first non-water square that is eithe
 
 **Improvement 3:** Making even smarter moves
 
-When picking moves for an ant, try performing a [breadth-first search](http://en.wikipedia.org/wiki/Breadth-first_search) from its location until you find something interesting, like food, an enemy or an unseen square, and move in the direction that moves you closer to that objective square.
+When picking a move for an ant, try performing a [breadth-first search](http://en.wikipedia.org/wiki/Breadth-first_search) from its location until you find something interesting, like food, an enemy or an unseen square, and move in the direction that moves you closer to that objective square.
