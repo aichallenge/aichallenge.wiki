@@ -14,7 +14,7 @@ The easiest way to do this is with a [breadth-first search](http://en.wikipedia.
     6321a%4
     5432123
 
-Comparing the two food locations, we see that the left food square can be reached in 3 moves while the right food square can be reached in 4 turns, despite the fact that the distance to the right food square is shorter.
+Comparing the two food locations, we see that the left food square can be reached in 3 moves while the right food square can be reached in 4 moves, despite the fact that the distance to the right food square is shorter.
 
 Taking any objective square, you can then use the numbers to trace back a shortest path from the ants starting location. 
 
