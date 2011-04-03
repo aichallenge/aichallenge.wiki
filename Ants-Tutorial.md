@@ -2,7 +2,7 @@ The strategies implemented in the starter packages are only meant to serve as a 
 
 **Improvement 1:** Avoiding collisions
 
-Currently the bot only checks that a potential square to move into is not water. Try working out where your starter package does this check and changing it to check that the potential square also does not contain one of your ants, or any ants at all.
+Currently the bot only checks that a potential square to move into is not water. Try working out where your starter package does this check and changing it to also check that the potential square does not contain one of your ants, or any ants at all.
 
 **Improvement 2:** Making smarter moves
 
