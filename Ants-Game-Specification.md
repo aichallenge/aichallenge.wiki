@@ -15,12 +15,14 @@ It is still alright, in fact highly encouraged, for people to share strategy ide
 A map consists of a rectangular grid. Each square can contain land, water, food, a live ant or dead ants. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
 
 A map file is like an ordinary text file, except the extension is ".map" rather than ".txt", with the following format:
+
     rows noRows
     cols noCols
     players noPlayers
     m [.%*abc] 
 
 **Sample Map:**
+
     rows 20 
     cols 20 
     players 2
@@ -53,9 +55,11 @@ There are currently no further restrictions on what form the map generator for t
 # Bot Input
 **Parameter Information:**  
 At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Parameters will then be passed on separate lines with the following format:
+
     type value
 
 All values are integers and the possible parameter types are:
+
     "loadtime"       # in milliseconds
     "turntime"       # in milliseconds
     "rows"           # number of rows in the map
@@ -69,16 +73,19 @@ Once all parameters have been passed you will receive "ready" on a separate line
 
 **Turn Information:**  
 Each following turn begins with one of the following lines:
+
     turn turnNo
     end
 
 "end" indicates that the game is over, the winner of the game will receive information for the final state of the game following this, should they wish to use it for local testing.
 
 If the game is over, bots will then receive two lines giving the number of players and scores in the following format:
+
     players noPlayers
     score p1Score ... pnScore
 
 You are then passed information about the squares you can currently see with the following format:
+
     f row col                            # food
     w row col                            # water
     a row col owner                      # live ant
@@ -94,6 +101,7 @@ Information is given for ants that died during the collision or battle resolutio
 
 **Sample Input:**  
 Below is sample input for player 'a' in the above game:
+
     turn 0
     loadtime 2000  
     turntime 2000  
@@ -123,6 +131,7 @@ Below is sample input for player 'a' in the above game:
     go  
 
 Below is sample input for player 'b' in the above game, starting from the first turn:
+
     turn 1
     f 6 5
     w 7 6
@@ -147,12 +156,14 @@ Grid indexes start from zero and directions are to be passed as either 'N', 'E',
 
 **Sample Output:**  
 Below is sample output from player 'a' in the above game:
+
     go  
     o 10 8 N 
     o 10 9 N
     go  
 
 Below is sample output from player 'b' in the above game:
+
     go  
     o 7 9 W 
     go  
@@ -167,7 +178,7 @@ Distances are calculated using the Euclidean metric, which gives the straight li
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
 
 # Fog of War
-Each bot is passed a parameter at the start of the game indicating the square of each ants visibility, which is how far each ant can see around them. At the moment this is set at 96, giving a view radius of approximately 9.8. 
+Each bot is passed a parameter at the start of the game indicating the square of each ants visibility, which is how far each ant can see around them. At the moment this is set at 93, giving a view radius of approximately 9.6. 
 
 Each turn you are only given current information for the squares that your live ants can currently see.
 
@@ -195,9 +206,10 @@ If a bot issues an invalid move, it is just ignored. Attempting to walk an ant o
 If more than one ant is in a square once all moves have been made, each of these ants automatically dies.
 
 ## Battle Resolution
-If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\small \sqrt{6}\). 
+If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\small \sqrt{6}\). The battles are resolved with the following steps:
 
-The process for checking which ants live or die has not yet been decided, please check the [[Ants Battle Resolution Options]] page for a discussion on the resolution options currently under consideration, along with some examples.
+1. Ants with enemies in range distribute 1 point of damage, split evenly among those enemies. 
+2. Ants with at least 1 full point of damage from that turn die. 
 
 ## Spawn Resolution
 If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The spawn radius is currently set at \(\small \sqrt{2}\).
@@ -221,7 +233,7 @@ Any of the following conditions will cause the game to end:
  * No more than one of the players is still participating in the game.
  
 # Scoring
-Each ant is worth one point. When an ant is dying from a battle, all enemy ants within the attack radius of that ant get an equal proportion of these points, which are then given to the ants owner.
+Each ant is worth one point. At the end of each turn, each ant that died distributes an equal proportion of these points to each of the enemy ants within the attack radius, including other dying ants, which are then given to the ants owner.
 
 If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points are not passed to its owner, they disappear from the game.
 
