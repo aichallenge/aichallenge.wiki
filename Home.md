@@ -5,7 +5,7 @@ The roadmap for the next contest iterations are available on the [forums](http:/
 
 # Organization
 * [[Teams]]
-* [Launch Checklist](https://github.com/aichallenge/aichallenge/issues/labels/launch)
+* [Launch Checklist](https://github.com/aichallenge/aichallenge/issues?milestone=1)
 * [Google Groups Mailing List](http://groups.google.com/group/ai-contest-discuss)
 
 ## [[Contest Architecture]]
