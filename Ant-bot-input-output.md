@@ -40,6 +40,7 @@ All players will then receive two lines giving the number of players and scores 
 
 **Sample Input:**  
 Below is sample input for player 'a' in the above game:
+
     turn 0
     loadtime 2000  
     turntime 2000  
@@ -69,6 +70,7 @@ Below is sample input for player 'a' in the above game:
     go  
 
 Below is sample input for player 'b' in the above game, starting from the first turn (input for turn 0  is identical to player 'a'):
+
     turn 1
     f 6 5
     w 7 6
@@ -93,12 +95,14 @@ Grid indexes start from zero and directions are to be passed as either 'N', 'E',
 
 **Sample Output:**  
 Below is sample output from player 'a' in the above game:
+
     go  
     o 10 8 N 
     o 10 9 N
     go  
 
 Below is sample output from player 'b' in the above game:
+
     go  
     o 7 9 W 
     go  
