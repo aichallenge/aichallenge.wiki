@@ -1,3 +1,4 @@
+# Ants Game Specification
 Detailed description of the mechanics for Ants.
 
 # Overview
