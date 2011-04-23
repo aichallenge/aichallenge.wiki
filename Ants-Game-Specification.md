@@ -1,7 +1,4 @@
 # Ants Game Specification
-Detailed description of the mechanics for Ants.
-
-# Overview
 Ants is a strategy game set on a rectangular grid with the edges wrapped. The objective is to create a computer program in a language of your choice that plays the game of Ants as intelligently as possible, which consists of taking over all the resources by eliminating all of the enemy colonies.
 
 Your bot is a program that inputs information about squares it can currently see and outputs orders to move any number of their ants either north, east, south or west. Each order specifies an ant location and direction to move it. Once all the bots have issued their orders, ants move one square in the given direction. Enemy ants that land too close to each other are automatically engaged in battle. Similarly, if an ant lands close enough to a food square, it spawns into a new ant for that bot.
@@ -48,12 +45,12 @@ A map file is like an ordinary text file, except the extension is ".map" rather 
     m ....................
     m ....................
 
-# Map Generator
+## Map Generator
 Maps are generated randomly using a program which is designed to try and result in interesting games while not allowing for people to hard code strategies.
 
 There are currently no further restrictions on what form the map generator for the final contest will take, more information will be made available as it is known.
 
-# Bot Input
+## Bot Input
 **Parameter Information:**  
 At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Parameters will then be passed on separate lines with the following format:
 
@@ -146,7 +143,7 @@ Below is sample input for player 'b' in the above game, starting from the first 
     score 1 0
     go
 
-# Bot Output
+## Bot Output
 Once the bot has been passed the parameters at the start of the game and it has finished setting up, it is to indicate this to the engine by outputting "go" on its own line.
 
 Each bot may move any number of their ants each turn either north, east, south or west, provided the destination square is not water. Each move should be on a separate line with the following format:
@@ -169,7 +166,7 @@ Below is sample output from player 'b' in the above game:
     o 7 9 W 
     go  
 
-# Distance
+## Distance
 Distances are calculated using the Euclidean metric, which gives the straight line distance between two points. For two locations \(a\) and \(b\), this can be calculated as follows:
  
 \[ dr = min(abs(a.row-b.row), \text{ rows}-abs(a.row-b.row)) \]
@@ -178,15 +175,15 @@ Distances are calculated using the Euclidean metric, which gives the straight li
 
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
 
-# Fog of War
+## Fog of War
 Each bot is passed a parameter at the start of the game indicating the square of each ants visibility, which is how far each ant can see around them. At the moment this is set at 93, giving a view radius of approximately 9.6. 
 
 Each turn you are only given current information for the squares that your live ants can currently see.
 
-# Water Blocking
+## Water Blocking
 Only movement is blocked by water. Ants can see, battle and spawn over water. If a bot issues a move for an ant onto water, it is considered an invalid move and therefore ignored.
 
-# Turns
+## Turns
 Once each of the bots has indicated it has finished setting up, the game engine performs the following steps repeatedly:
 
 1. Send the game state to the players.
@@ -203,19 +200,19 @@ After receiving complete orders from the players, the engine then updates the ga
 
 If a bot issues an invalid move, it is just ignored. Attempting to walk an ant onto water is considered to be an invalid move.
 
-## Collision Resolution
+### Collision Resolution
 If more than one ant is in a square once all moves have been made, each of these ants automatically dies.
 
-## Battle Resolution
+### Battle Resolution
 If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\small \sqrt{6}\). The battles are resolved with the following steps:
 
 1. Ants with enemies in range distribute 1 point of damage, split evenly among those enemies. 
 2. Ants with at least 1 full point of damage from that turn die. 
 
-## Spawn Resolution
+### Spawn Resolution
 If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The spawn radius is currently set at \(\small \sqrt{2}\).
 
-# Endbot Conditions
+## Endbot Conditions
 
 Any of the following conditions will cause a player to finish participating in a game:
 
@@ -226,14 +223,14 @@ Any of the following conditions will cause a player to finish participating in a
 
 If a player stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle with other ants, and spawn new ones with food squares. Their ants just do not make any future moves and opponents are not explicitly told those ants owner are no longer participating.
 
-# Endgame Conditions
+## Endgame Conditions
 
 Any of the following conditions will cause the game to end:
 
  * The turn limit is reached.
  * No more than one of the players is still participating in the game.
  
-# Scoring
+## Scoring
 Each ant is worth one point. At the end of each turn, each ant that died distributes an equal proportion of these points to each of the enemy ants within the attack radius, including other dying ants, which are then given to the ants owner.
 
 If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points are not passed to its owner, they disappear from the game.
@@ -242,6 +239,6 @@ If the game ends before the maximum number of turns are reached, the last surviv
 
 At the end of the game, each player is ranked based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only your relative position for each game.
 
-# More Information
+## More Information
 
 If you have a question about the game mechanics, you may ask in the [forums](http://ai-contest.com/forum/), in the #aichallenge IRC channel on Freenode, or go straight to the contest's [source code](https://github.com/aichallenge/aichallenge).
