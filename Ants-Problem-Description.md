@@ -1,3 +1,5 @@
+#Ants Problem Description
+
 The objective is to create a computer program that plays the game of Ants as intelligently as possible. It is recommended that you use one of the starter packages as a starting point. If you are looking to get up and running as quickly as possible, check out the Five Minute Quickstart Guide. For more details about Ants beyond this introductory document, see the Ants Specification.
 
 Ants is a strategy game set on a rectangular grid with the edges wrapped. The objective is to take over all the resources by eliminating all of the enemy colonies.
