@@ -84,8 +84,9 @@ If the game is over, bots will then receive two lines giving the number of playe
 
 You are then passed information about the squares you can currently see with the following format:
 
-    f row col                            # food
     w row col                            # water
+    f row col                            # food
+    r row col                            # food removed
     a row col owner                      # live ant
     d row col owner                      # dead ant
 
@@ -93,7 +94,9 @@ The end of input for a turn is indicated by receiving "go" on its own line.
 
 You are always passed information as though you are player zero, the first enemy you see always appears as player one, and so on. This helps to ensure that you do not know how many players started in the game.
 
-Information about a water square will only be sent the first turn in which it is visible by one of your live ants (to reduce the amount of data transferred). You will be passed information for live ants and food squares every turn they are within sight of one of your live ants. 
+Information about a water square will only be sent the first turn in which it is visible by one of your live ants (to reduce the amount of data transferred). You will be given information about removing food for a visible square that contained food the last time you saw it and that currently does not contain food.
+
+You will be passed information for live ants and food squares every turn they are within sight of one of your live ants. 
 
 Information is given for ants that died during the collision or battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
 
