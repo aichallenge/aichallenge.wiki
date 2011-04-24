@@ -1,3 +1,3 @@
 # Introducing Ants
 
-Ants is an n-player simultaneous game where each player controls a set of ants on a discrete grid with a fog of war. The objective is to have the highest score at the end of the game, which consists of killing the most ants and trying to be the last remaining colony.
+Ants is a multi-player strategy game set on a rectangular grid with the edges wrapped. The objective is to create a computer program in a language of your choice that plays the game of Ants as intelligently as possible, which consists of eliminating the enemy colonies while taking over all of the resources.
