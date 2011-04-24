@@ -1,5 +1,5 @@
 # Ants Game Specification
-Ants is a strategy game set on a rectangular grid with the edges wrapped. The objective is to create a computer program in a language of your choice that plays the game of Ants as intelligently as possible, which consists of taking over all the resources by eliminating all of the enemy colonies.
+Ants is a multi-player strategy game set on a rectangular grid with the edges wrapped. The objective is to create a computer program in a language of your choice that plays the game of Ants as intelligently as possible, which consists of eliminating the enemy colonies while taking over all of the resources.
 
 Your bot is a program that inputs information about squares it can currently see and outputs orders to move any number of their ants either north, east, south or west. Each order specifies an ant location and direction to move it. Once all the bots have issued their orders, ants move one square in the given direction. Enemy ants that land too close to each other are automatically engaged in battle. Similarly, if an ant lands close enough to a food square, it spawns into a new ant for that bot.
 
