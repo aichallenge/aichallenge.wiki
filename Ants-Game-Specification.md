@@ -234,9 +234,9 @@ Any of the following conditions will cause the game to end:
  * No more than one of the players is still participating in the game.
  
 ## Scoring
-Each ant is worth one point. At the end of each turn, each ant that died distributes an equal proportion of these points to each of the enemy ants within the attack radius, including other dying ants, which are then given to the ants owner.
+You get one point for every ant spawned, including any ants you have on the first turn. Each dying ant is worth one point. At the end of each turn, each ant that died distributes an equal proportion of these points to each of the enemy ants within the attack radius, including other dying ants, which are then given to the ants owner.
 
-If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points are not passed to its owner, they disappear from the game.
+If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points are not passed to its owner, they disappear from the game. If two friend ants collide with no enemy ants in range, those points also disappear from the game.
 
 If the game ends before the maximum number of turns are reached, the last surviving bot gets a food bonus, which consists of the number of food squares currently on the map, the number of food squares that would have spawned in the remaining turns and the number of enemy ants left on the map from a bot that is no longer participating.
 
