@@ -1,9 +1,11 @@
 # Bot Input
 **Parameter Information:**  
 At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Parameter will then be passed on separate lines with the following format:
+
     type value
 
 All values are integers and the possible parameter types are:
+
     "loadtime"       # in milliseconds
     "turntime"       # in milliseconds
     "rows"           # number of rows in the map
@@ -17,9 +19,11 @@ Once all parameters have been passed you will receive "ready" on a separate line
 
 **Turn Information:**  
 Each following turn begins with the following line:
+
     turn turnNo
 
 You are then passed information about the squares you can currently see with the following format:
+
     f row col                            # food square
     r row col                            # previously seen food no longer at location
     w row col                            # water square
@@ -35,6 +39,7 @@ Information is given for ants that died during the battle resolution of the prev
 When the game is over, all players will receive the word "end". The winner of the game will receive state information for the final state of the game, in the same format as above. All other players (the losers) have no more ants and thus have no way of seeing the final game state.
 
 All players will then receive two lines giving the number of players and scores in the following format:
+
     players noPlayers
     score p1Score ... pnScore
 
