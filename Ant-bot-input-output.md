@@ -21,6 +21,7 @@ Each following turn begins with the following line:
 
 You are then passed information about the squares you can currently see with the following format:
     f row col                            # food square
+    r row col                            # previously seen food no longer at location
     w row col                            # water square
     a row col owner                      # live ant square
     d row col owner                      # dead ant
