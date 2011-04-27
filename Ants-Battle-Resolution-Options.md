@@ -51,6 +51,7 @@ It is important that people, even beginners, are able to understand the option c
 Below are a few examples showing the outcome of the different resolution options. Please that only a portion of the map is shown, hence the edges do not wrap. These examples were created using the `ants/battle_sim.py` script, and use an attack radius of \(\small \sqrt{6}\).
 
 ** Example 1 **  
+
     initial position: 
     ..a.b.c..
 
@@ -67,6 +68,7 @@ Below are a few examples showing the outcome of the different resolution options
     ..a...c..
 
 ** Example 2 **  
+
     initial position: 
     %%%%%%
     .a.b..
@@ -98,6 +100,7 @@ Below are a few examples showing the outcome of the different resolution options
     %%%...
 
 ** Example 3 **  
+
     initial position: 
     .b.
     a.a
@@ -124,6 +127,7 @@ Below are a few examples showing the outcome of the different resolution options
     .a.
 
 ** Example 4 **  
+
     initial position: 
     %%bb%%
     %%..%%
@@ -151,6 +155,7 @@ Below are a few examples showing the outcome of the different resolution options
 
 
 ** Example 5 **  
+
     initial position: 
     %%bbb%%
     %%...%%
@@ -209,6 +214,7 @@ Below are a few examples showing the outcome of the different resolution options
     %..a..%
 
 ** Example 7 **  
+
     initial position: 
     .b...
     ..c.a
@@ -250,6 +256,7 @@ Below are a few examples showing the outcome of the different resolution options
     ....a
 
 ** Example 8 **  
+
     initial position: 
     a.a.a
     .a.a.
@@ -281,6 +288,7 @@ Below are a few examples showing the outcome of the different resolution options
     .b.b.
 
 ** Example 9 **  
+
     initial position: 
     .c....
     c.....
@@ -317,6 +325,7 @@ Below are a few examples showing the outcome of the different resolution options
     .....b
 
 ** Example 10 **  
+
     initial position: 
     a.b.a
     .....
