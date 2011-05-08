@@ -16,7 +16,7 @@ Replays you can download from servers are likely the storage format which is rep
         "user_url": "http://ai-contest.com/profile.php?user_id=~",
         "game_id": "12345",
         "game_url": "http://ai-contest.com/ants/visualizer.php?game_id=~",
-        "replayformat": "storage",
+        "replayformat": "json",
         "replaydata": {
             "revision": 2,
             "players": 3,
@@ -30,8 +30,8 @@ Replays you can download from servers are likely the storage format which is rep
 This format was designed to be future proof, so it contains additional information to distinguish it from other replays as well as meta data
 
  * *challenge* is the name of the challenge or game that this replay is for. If it doesn't read "ants" you don't need to parse anything else.
- * *replayformat* for ants should be "storage"
- * *replaydata* is the replay in the format set by "replayformat". As only "storage" is in use, the replay data will automatically be parsed by your JSON library of choice.
+ * *replayformat* for ants should be "json"
+ * *replaydata* is the replay in the format set by "replayformat". As only "json" is in use, the replay data will automatically be parsed by your JSON library of choice.
  * *user_url* and *user_ids* can be used to get a link to each user's page on the respective server. The ~ is replaced by the id.
  * *game_url* and *game_id* can be used to find the original game.
  * *playerstatus* explains what happened to a player after its last turn. The status could be any string with spaces, but the following predefined strings should be used it appropriate: 'timeout' (could be displayed as '... did not respond in time' or '... timed out') = the bot did not respond in time and was disqualified, 'crash' = the bot program crashed, 'eliminated' = no ants survived. 'survived' = the bot survived to the end of the game. Other status messages could also be used and must be displayed literally. E.g.: 'The bot tried to install a root kit'.
