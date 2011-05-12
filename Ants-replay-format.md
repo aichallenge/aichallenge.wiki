@@ -9,7 +9,7 @@ Replays you can download from servers are likely the storage format which is rep
     {
         "challenge": "ants",
         "date": "11-11-1111",
-        "players": ["amstan", "a1k0n", "mega1"],
+        "playernames": ["amstan", "a1k0n", "mega1"],
         "playerstatus": ["timeout", "crash", "Some other message"],
         "submitids": [6, 3, 7],
         "user_ids": [94, 813, 39],
