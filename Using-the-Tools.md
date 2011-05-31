@@ -15,7 +15,7 @@ You can watch a set of bots fight by executing `play_one_game.cmd` for windows, 
 
 The above script plays a game between 4 sample bots. It will take some time to run the game(about 30 seconds); it is recommended that you run this in a terminal so you can see the game in progress. Once the game is complete, the visualizer window pops up to play back the game graphically.
 
-In the playback you just saw, player 1 and 3 are called Hunterbot, and player 2 and 4 are called LeftyBot.  There are other sample strategies that come with the tools package, you can find them all in the`dist/starter_bots/` folder.
+In the playback you just saw, player 1 and 3 are called Hunterbot, and player 2 and 4 are called LeftyBot.  There are other sample strategies that come with the tools package, you can find them all in the `dist/starter_bots/` folder.
 
 At this point you'll probably want to test your own bot in a match. First you'll have to know how to run the bot. C++ bots and other compiled bots usually run when their filenames are typed: `./botexecutable` for unix and `botexecutable.exe` for windows. Interpreted or bots that need a runtime usually need a program to assist them `java MyBot.class` or `python MyBot.py`. When executing this in the terminal you will run the bot directly, it will expect to get game commands from you; this is a good way to test your bot against startup crashes (See test section later on). Once you have the command to start your bot you can either pass it as an argument to `play_one_game`/`test_bot` or you could edit play_one_game to include your bot in every match by appending the command in quotes at the end of the last line in the file.
 
