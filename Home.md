@@ -47,3 +47,4 @@ The roadmap for the next contest iterations are available on the [forums](http:/
 
 ## Website Content
 * [[Using the Tools]]
+* [[Using Playgame]]
