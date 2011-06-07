@@ -86,7 +86,6 @@ You are then passed information about the squares you can currently see with the
 
     w row col                            # water
     f row col                            # food
-    r row col                            # food removed
     a row col owner                      # live ant
     d row col owner                      # dead ant
 
