@@ -212,7 +212,7 @@ If there are opponent ants within the attack radius of an ant, the ants automati
 2. An ant with enemies in range lives if it has less enemies in range than each of those enemies have in range. 
 
 ### Spawn Resolution
-If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The bots are passed the spawn radius squared with is currently set at 1.
+If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The bots are passed the spawn radius squared which is currently set at 1.
 
 ## Endbot Conditions
 
