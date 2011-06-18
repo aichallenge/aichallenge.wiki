@@ -4,7 +4,7 @@ There have been a number of possible battle resolutions being thrown about, belo
 Each resolution option has been given a name that is meant to somewhat describe the way battles are resolved. Next to the name is the arguments for the engine to use the attack option.
 
 ** Power option ** (old option 1) `--attack power`  
-An ant lives if it has less enemies in range than each of those enemies in range have.
+An ant lives if it has less enemies in range than each of those enemies have in range.
 
 ** Iterative Closest Option ** (old option 2) `--attack closest`  
 Iteratively kill enemy ants that are closest together until no ants remain within the attack radius of each other.
