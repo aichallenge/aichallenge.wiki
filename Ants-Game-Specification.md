@@ -108,9 +108,9 @@ Below is sample input for player 'a' in the above game:
     rows 20  
     cols 20  
     turns 500  
-    viewradius2 93  
-    attackradius2 6  
-    spawnradius2 6  
+    viewradius2 55  
+    attackradius2 5  
+    spawnradius2 1  
     ready  
 
     turn 1
@@ -178,7 +178,7 @@ Distances are calculated using the Euclidean metric, which gives the straight li
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
 
 ## Fog of War
-Each bot is passed a parameter at the start of the game indicating the square of each ants visibility, which is how far each ant can see around them. At the moment this is set at 93, giving a view radius of approximately 9.6. 
+Each bot is passed a parameter at the start of the game indicating the square of each ants visibility, which is how far each ant can see around them. At the moment this is set at 55, giving a view radius of approximately 7.4. 
 
 Each turn you are only given current information for the squares that your live ants can currently see.
 
@@ -206,13 +206,13 @@ If a bot issues an invalid move, it is just ignored. Attempting to walk an ant o
 If more than one ant is in a square once all moves have been made, each of these ants automatically dies.
 
 ### Battle Resolution
-If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The attack radius is currently set at \(\small \sqrt{6}\). The battles are resolved with the following steps:
+If there are opponent ants within the attack radius of an ant, the ants automatically engage in a battle, even over water. The bot is passed the attack radius squared, which is currently set at 5, giving an attack radius of approximately 2.2. The battles are resolved with the following steps:
 
-1. Ants with enemies in range distribute 1 point of damage, split evenly among those enemies. 
-2. Ants with at least 1 full point of damage from that turn die. 
+1. The number of enemies in range of each ant is counted up. 
+2. An ant with enemies in range lives if it has less enemies in range than each of those enemies have in range. 
 
 ### Spawn Resolution
-If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The spawn radius is currently set at \(\small \sqrt{2}\).
+If a food square has ants from more than one player within the spawn radius of it, it disappears. If a food square has ants from a single player within the spawn radius of it, the food square spawns into an ant for that player. The bots are passed the spawn radius squared with is currently set at 1.
 
 ## Endbot Conditions
 
