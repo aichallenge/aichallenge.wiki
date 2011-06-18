@@ -103,8 +103,8 @@ Information is given for ants that died during the collision or battle resolutio
 Below is sample input for player 'a' in the above game:
 
     turn 0
-    loadtime 2000  
-    turntime 2000  
+    loadtime 3000  
+    turntime 1000  
     rows 20  
     cols 20  
     turns 500  
