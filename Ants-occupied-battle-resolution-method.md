@@ -127,6 +127,7 @@ These all assume radius = 5, which is the following shape:
 
 *Bob & Bill vs. Roy & Ralph*:
 
+* The top and bottom ants are not within range of each other
 * 1 of each dies
 * Both bots get 1 point
 * 
