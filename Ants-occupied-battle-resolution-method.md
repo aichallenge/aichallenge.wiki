@@ -129,12 +129,12 @@ These all assume radius = 5, which is the following shape:
 
 **Psuedo Code**
 
-// how to check if an ant dies
-for each ant in all_ants:
-    for each enemy in range of ant:
-        if (enemies in range of ant) >= (enemies in range of enemy) then
-            the ant dies
-            break out of enemy loop
+    // how to check if an ant dies
+    for each ant in all_ants:
+        for each enemy in range of ant:
+            if (enemies in range of ant) >= (enemies in range of enemy) then
+                the ant dies
+                break out of enemy loop
 
 **Actual Code in Python**
         # we pre-calculate the number of enemies around each ant to make it faster
