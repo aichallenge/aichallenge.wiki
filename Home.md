@@ -22,6 +22,7 @@ The roadmap for the next contest iterations are available on the [forums](http:/
     * [[Ants Game Specification]]
         * [[Ant Bot Input Output]]
         * [[Ants Replay Format]]
+        * [[Ants Occupied Battle Resolution Method]]
     * [[Ants Five Minute Quickstart Guide]]
     * [[Food Spawning]]
     * [[Worker Manager Communication]]
