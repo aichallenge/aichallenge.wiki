@@ -125,6 +125,16 @@ These all assume radius = 5, which is the following shape:
         ...B??... -> ...5??... -> ...xxx...
         ...???...    ...???...    ...xBx...
 
+*Bob & Bill vs. Roy & Ralph*:
+
+* 1 of each dies
+* Both bots get 1 point
+* 
+
+        .B...    .1...    .B...
+        .B.R. -> .2.2. -> .x.x.
+        ...R.    ...1.    ...R.
+
 **Math**
 
 **Psuedo Code**
