@@ -50,15 +50,15 @@ Then, if there is any ant is next to an enemy with an equal or lesser number, it
 
 **Scenarios**
 
-These all assume radius = 5, which is the following shape:
+These all assume attackradius2 = 5, which is the following shape (with some radii calculated for you):
 
-    .......
-    ..xxx..
-    .xxxxx.
-    .xxAxx.
-    .xxxxx.
-    ..xxx..
-    .......
+    .......    ...9...
+    ..xxx..    .85458.
+    .xxxxx.    .52125.
+    .xxAxx.    9410149
+    .xxxxx.    .52125.
+    ..xxx..    .85458.
+    .......    ...9...
 
 *One-on-One*:
 
