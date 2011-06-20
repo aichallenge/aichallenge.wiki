@@ -2,7 +2,7 @@ An ant is a very simple creature, in fact so simple that it only takes 2 actions
 
 The simplest case is when two lone ants of differing colors get close enough to each and therefore engage in combat. They will both focus solely on the other opposing ant and being completely evenly matched both end up killing the other. With the result that both ants end up dead.
 
-When a lone ant meets 2 opposing ants at the same time though, it splits its attention between all of the opponents. While of course they can concentrate completely on it. This means the ant with its attention split dies and the others survive. So you can see for an ant to survive the opponents it is facing must have their attention split more than it does. If any opponent is equally or less occupied than it is the ant will die.
+When a lone ant meets 2 opposing ants at the same time though, it splits its attention between all of the opponents. While of course they can concentrate completely on it. This means the ant with that is most distracted dies and the others survive. So you can see for an ant to survive the opponents it is facing must have their attention split more than it does. If any opponent is equally or less occupied than it is the ant will die.
 
 Ants also do not distinguish between enemy colors. So if ants of three different colors, say green, red and blue, came together so they could all reach each other. Then each ant would have its attention split two ways and all three would die. But if a green ant would have a red ant on one side and a blue ant on the other, where the red and blue ant could not reach each other only the green ant in the middle. Then the green ant would die because its attention would be split while both the red and blue ants would focus solely on it.
 
