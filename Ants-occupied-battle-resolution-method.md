@@ -55,7 +55,7 @@ These all assume radius = 5, which is the following shape:
     .......
     ..xxx..
     .xxxxx.
-    .xxxxx.
+    .xxAxx.
     .xxxxx.
     ..xxx..
     .......
