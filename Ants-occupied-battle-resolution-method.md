@@ -137,6 +137,7 @@ These all assume radius = 5, which is the following shape:
                 break out of enemy loop
 
 **Actual Code in Python**
+
         # we pre-calculate the number of enemies around each ant to make it faster
 
         # maps ants to nearby enemies
