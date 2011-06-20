@@ -4,4 +4,12 @@ The simplest case is when two lone ants of differing colors get close enough to 
 
 When a lone ant meets 2 opposing ants at the same time though, it splits its attention between all of the opponents. While of course they can concentrate completely on it. This means the ant with its attention split dies and the others survive. So you can see for an ant to survive the opponents it is facing must have their attention split more than it does. If any opponent is equally or less occupied than it is the ant will die.
 
-Ants also do not distinguish between enemy colors. So if ants of three different colors came together each ant would have its attention split two ways and all three would die. But if a green ant would have a red ant on one side and a blue ant on the other, where the red and blue ant could not reach each other only the green ant in the middle. Then the green ant would die because its attention would be split while both the red and blue ants would focus solely on it.
+Ants also do not distinguish between enemy colors. So if ants of three different colors, say green, red and blue, came together so they could all reach each other. Then each ant would have its attention split two ways and all three would die. But if a green ant would have a red ant on one side and a blue ant on the other, where the red and blue ant could not reach each other only the green ant in the middle. Then the green ant would die because its attention would be split while both the red and blue ants would focus solely on it.
+
+Hopefully this helps you understand how ant fights work. In order for you to double check your understanding here is a little more complex example for you to work out the result. There are two blue ants, Bob and Bill, and two red ants, Roy and Ralph wandering around. After moving this time Bill has stepped close enough to fight with both red ants while Bob only moved close enough to fight with Roy. The question for you is which ants die and which survive? No peaking at the answer below until you have come up with your own.
+
+You got an answer already? Don't keep going without one.
+
+The situation above is that both the blue ant Bill and the red ant Roy have there attention split between two opponents. While Bob and Ralph are able to concentrate on just one opponent who has his attention split. So Bill and Roy die while Bob and Ralph survive to fight another day.
+
+Pretty easy right? Of course it is. Every fight works the same way, if an ant has its attention split up among less enemies than any of those enemy ants attention is split up, it survives.
