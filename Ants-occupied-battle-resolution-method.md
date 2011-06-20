@@ -28,12 +28,42 @@ Each ant may have some enemy ants in range.  It is considered to be "occupied" w
 * ant B has more on his mind, is more distracted and less effective than ant A
 * ant A can therefore kill ant B
 * other stuff happens with the C ants, but we are just focusing on A and B
+    * C would kill both A and B even if A and B were not next to each other
+    * the points for killing A and B are split between all three bots
+        * A and the 3 C ants on the right all kill the B ant and split the points
+        * B and the C ant on the left both kill the A ant and split the points
+
 
 Each ant may have more than one ant that it can kill and it may also have more than one ant that it can be killed by.  An ant may both kill another ant, and be killed in the same turn.
 
+To try and calculate it by hand, just write the number of enemy ants surrounding each ant:
+
+    ......1
+    1 2 4 1
+    ......1
+
+Then, if there is any ant is next to an enemy with an equal or lesser number, it will die:
+
+    ......C
+    C.x.x.C
+    ......C
+
+**Scenarios**
+
+
 **Math**
 
-**Code**
+**Psuedo Code**
+
+// how to check if an ant dies
+for each ant in all_ants:
+    for each enemy in range of ant:
+        if (enemies in range of ant) >= (enemies in range of enemy) then
+            the ant dies
+            break out of enemy loop
+
+**Actual Code in Python**
+        # we pre-calculate the number of enemies around each ant to make it faster
 
         # maps ants to nearby enemies
         nearby_enemies = {}
