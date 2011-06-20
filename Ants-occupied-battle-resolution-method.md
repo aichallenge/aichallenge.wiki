@@ -50,24 +50,27 @@ Then, if there is any ant is next to an enemy with an equal or lesser number, it
 
 **Scenarios**
 
-One-on-One:
+*One-on-One*:
 
-* both ants die
+* Both ants die
 * A gets 1 point for killing B
 * B gets 1 point for killing A
+* 
 
-    .....    .....    .....
-    .A.B.    .1.1.    .x.x.
-    .....    .....    .....
+        .....    .....    .....
+        .A.B. -> .1.1. -> .x.x.
+        .....    .....    .....
 
-Two-on-One:
+*Two-on-One*:
 
 * A dies
 * each B ant gets 0.5 points for sharing in the kill of ant A
+* 
 
-    ...B.    ...1.    ...B.
-    .A...    .2...    .x...
-    ...B.    ...1.    ...B.
+        ...B.    ...1.    ...B.
+        .A... -> .2... -> .x...
+        ...B.    ...1.    ...B.
+
 
 **Math**
 
