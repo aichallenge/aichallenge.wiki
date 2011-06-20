@@ -6,7 +6,7 @@ When a lone ant meets 2 opposing ants at the same time though, it splits its att
 
 Ants also do not distinguish between enemy colors. So if ants of three different colors, say green, red and blue, came together so they could all reach each other. Then each ant would have its attention split two ways and all three would die. But if a green ant would have a red ant on one side and a blue ant on the other, where the red and blue ant could not reach each other only the green ant in the middle. Then the green ant would die because its attention would be split while both the red and blue ants would focus solely on it.
 
-Hopefully this helps you understand how ant fights work. In order for you to double check your understanding here is a little more complex example for you to work out the result. There are two blue ants, Bob and Bill, and two red ants, Roy and Ralph wandering around. After moving this time Bill has stepped close enough to fight with both red ants while Bob only moved close enough to fight with Roy. The question for you is which ants die and which survive? No peaking at the answer below until you have come up with your own.
+Hopefully this helps you understand how ant fights work. In order for you to double check your understanding here is a little more complex example for you to work out the result. There are two blue ants, Bob and Bill, and two red ants, Roy and Ralph wandering around. After moving this time Bill has stepped close enough to fight with both red ants while Bob only moved close enough to fight with Roy. The question for you is which ants die and which survive? No peeking at the answer below until you have come up with your own.
 
 You got an answer already? Don't keep going without one.
 
