@@ -50,6 +50,16 @@ Then, if there is any ant is next to an enemy with an equal or lesser number, it
 
 **Scenarios**
 
+These all assume radius = 5, which is the following shape:
+
+    .......
+    ..xxx..
+    .xxxxx.
+    .xxxxx.
+    .xxxxx.
+    ..xxx..
+    .......
+
 *One-on-One*:
 
 * Both ants die
@@ -71,6 +81,37 @@ Then, if there is any ant is next to an enemy with an equal or lesser number, it
         .A... -> .2... -> .x...
         ...B.    ...1.    ...B.
 
+*One-on-One-on-One*:
+
+* All die
+* each ant gets 0.5 points for sharing in the kill of the other 2 ants
+* 
+
+        ...B.    ...2.    ...x.
+        .A... -> .2... -> .x...
+        ...C.    ...2.    ...x.
+
+*One-on-Two-on-One*:
+
+* B and C die
+* B and C both get 0.33 points for helping kill each other
+* A's ants each get 0.66 points for helping kill B and C
+* 
+
+        ...B.    ...3.    ...x.
+        .A.A. -> .2.2. -> .A.A.
+        ...C.    ...3.    ...x.
+
+*Wall Punch*:
+
+* Many die
+* A gets 5 points total for killing 5 B ants
+* B gets 5 points total for killing 5 A ants
+* 
+
+        AAAAAAAAA    013565310    AAxxxxxAA
+        ...BBB... -> ...555... -> ...xxx...
+        ...BBB...    ...333...    ...xBx...
 
 **Math**
 
