@@ -1,5 +1,5 @@
-Summary
-=======
+Focus Battle Resolution Summary
+===============================
 
 The battle resolution can be stated 2 different ways:
 
