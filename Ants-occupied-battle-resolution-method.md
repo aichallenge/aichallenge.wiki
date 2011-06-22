@@ -1,18 +1,20 @@
 **Summary**
 
-The battle resolution can be stated in 2 ways:
+The battle resolution can be stated 2 different ways:
 
-An ant will be killed by an enemy ant if
+> An ant will be killed by an enemy ant
 
-* an enemy ant is in range
-* the enemy is surrounded by less (or the same) of its own enemies than the ant
+> if an enemy ant in range
+
+> is surrounded by less (or the same) of its own enemies than the ant
 
 -or-
 
-An ant will kill an enemy ant if
+> An ant will kill an enemy ant if
 
-* an enemy is in range
-* the ant is surrounded by less (or the same) enemies than its target
+> an enemy in range
+
+> is surrounded by more (or the same) enemies than its target
 
 **The Intuitive Physical World Explanation**
 
