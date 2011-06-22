@@ -109,6 +109,17 @@ These all assume attackradius2 = 5, which is the following shape (with some radi
         .A... -> .2... -> .x...
         ...C.    ...2.    ...x.
 
+*Ant Sandwich*:
+
+* The B ant in the center dies
+* A and C both live
+* A and C both get 0.5 points for a shared kill
+* 
+
+        .....    .....    .....
+        A.B.C -> 1.2.1 -> A.x.C
+        .....    .....    .....
+
 *One-on-Two-on-One*:
 
 * B and C die
