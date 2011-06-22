@@ -1,3 +1,19 @@
+**Summary**
+
+The battle resolution can be stated in 2 ways:
+
+An ant will be killed by an enemy ant if
+
+* an enemy ant is in range
+* the enemy is surrounded by less (or the same) of its own enemies than the ant
+
+-or-
+
+An ant will kill an enemy ant if
+
+* an enemy is in range
+* the ant is surrounded by less (or the same) enemies than its target
+
 **The Intuitive Physical World Explanation**
 
 An ant is a very simple creature, in fact so simple that it only takes 2 actions on its own. The first is to create another ant from food that is close enough to it. This action is of course quite complex for the ant, taking much fine and detailed work (which is why the food must be very close). The results though are quite simple; if the food is close enough it is turned into another ant of the same color. The only exception is when ants of differing colors manage to get close enough at the same time. Then the food is destroyed when both of them try and work with it. The second action an ant will take on its own is to fight with enemy ants. This is actually a much simpler action so can be carried out at a greater distance (although the details aren't completely known it involves much flailing of legs). The results though can be a little more complex to understand than the "spawning" action. 
@@ -16,23 +32,7 @@ The situation above is that both the blue ant Bill and the red ant Roy have ther
 
 Pretty easy right? Of course it is. Every fight works the same way, if an ant has its attention split up among less enemies than any of those enemy ants attention is split up, it survives. Now you're ready to dive into the rest of this document that gives a little more technical explanation and several examples.
 
-**Summary**
-
-The battle resolution can be stated in 2 ways:
-
-An ant will be killed by an enemy ant if
-
-* an enemy ant is in range
-* the enemy is surrounded by less (or the same) of its own enemies than the ant
-
--or-
-
-An ant will kill an enemy ant if
-
-* an enemy is in range
-* the ant is surrounded by less (or the same) enemies than its target
-
-**Description**
+**More Technical Description**
 
 Each ant may have some enemy ants in range.  It is considered to be "occupied" with the task fighting those ants.  Each ant may have a different number of enemies it is "occupied" by.  Ants that are occupied by less enemies are considered to be more focused on their task of killing those enemies than an ants that is occupied by more enemies.  Ants that are equally occupied are able to kill each other.
 
