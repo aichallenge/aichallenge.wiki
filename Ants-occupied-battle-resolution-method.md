@@ -18,25 +18,39 @@ The battle resolution can be stated 2 different ways:
 
 **The Intuitive Physical World Explanation**
 
-An ant is a very simple creature. In fact so simple that it can only take 2 actions.
+An ant is a very simple creature. In fact so simple that it can only take three actions.
 
-The **first** is to create another ant from food that is close enough to it. This action is of course quite complex for the ant, taking much fine and detailed work (which is why the food must be very close). The results are quite simple; if the food is close enough it is turned into another ant of the same color. The only exception is when ants of differing colors manage to get close enough at the same time; the food is destroyed when both of them try and work with it.
+**First** they can move North, South, East or West.
 
-The **second** action an ant will take is to fight with enemy ants. This is a much simpler action than "spawning" so can be carried out at a greater distance (although the details aren't completely known it involves much flailing of legs.) The results can be a little more complex to understand than the "spawning" action. 
+The **second** is to create another ant from food that is close enough to it. This action is of course quite complex for the ant, taking much fine and detailed work (which is why the food must be very close). The results are quite simple; if the food is close enough it is turned into another ant of the same color. The only exception is when ants of differing colors manage to get close enough at the same time; the food is destroyed when both of them try and work with it.
+
+The **third** action an ant will take is to fight with enemy ants. This is a much simpler action than "spawning" so can be carried out at a greater distance (although the details aren't completely known it involves much flailing of legs.) The results can be a little more complex to understand than the "spawning" action. 
 
 The simplest case is when two lone ants of differing colors get close enough to each other and therefore must engage in combat. They will both focus solely on the other opposing ant.  Being evenly matched in focus, both end up killing the other.
 
 When a lone ant meets two opposing ants at the same time, it splits its focus between both enemies. They, of course, can concentrate on the it completely. This means the lone ant, being more distracted, dies and the other two survive. So you can see for an ant to survive the opponents it is facing it must have more focus than they do. If any opponent is equally or less occupied it will die.
 
-Ants also do not distinguish between enemy colors. So if ants of three different colors, say green, red and blue, came together so they could all reach each other. Then each ant would have its attention split two ways and all three would die. But if a green ant would have a red ant on one side and a blue ant on the other, where the red and blue ant could not reach each other only the green ant in the middle. Then the green ant would die because its attention would be split while both the red and blue ants would focus solely on it.
+Ants do not distinguish between enemy colors. If ants of three different colors, say green, red and blue, came together so they could all reach each other, then each ant would have its attention split two ways and all three would die. But if a green ant has a red ant on one side and a blue ant on the other, where the red and blue ant can not reach each other, then the green ant would die because its attention is split while both the red and blue ants would focus solely on it.
 
-Hopefully this helps you understand how ant fights work. In order for you to double check your understanding here is a little more complex example for you to work out the result. There are two blue ants, Bob and Bill, and two red ants, Roy and Ralph wandering around. After moving this time Bill has stepped close enough to fight with both red ants while Bob only moved close enough to fight with Roy. The question for you is which ants die and which survive? No peeking at the answer below until you have come up with your own.
+Hopefully this helps you understand how ant fights work. In order for you to double check your understanding here is a slightly more complex example for you to work out the result:
+
+> There are two blue ants, Bob and Bill, and two red ants, Roy and Ralph wandering around. After moving, Bill has
+> stepped close enough to fight with both red ants while Bob only moved close enough to fight with Roy. The question for
+> you is which ants die and which survive?
+
+No peeking at the answer below until you have come up with your own.
+
+    Bob  -> B..
+            ...
+    Bill -> B.R <- Roy
+            ...
+            ..R <- Ralph
 
 You got an answer already? Don't keep going without one.
 
-The situation above is that both the blue ant Bill and the red ant Roy have there attention split between two opponents. While Bob and Ralph are able to concentrate on just one opponent who has his attention split. So Bill and Roy die while Bob and Ralph survive to fight another day.
+The situation above is that the blue ant Bill and the red ant Roy have their attention split between two opponents. Bob and Ralph are able to concentrate on just one opponent, who happens to have his attention split. So Bill and Roy die while Bob and Ralph survive to fight another day.
 
-Pretty easy right? Of course it is. Every fight works the same way, if an ant has its attention split up among less enemies than any of those enemy ants attention is split up, it survives. Now you're ready to dive into the rest of this document that gives a little more technical explanation and several examples.
+Pretty easy right? Of course it is. Every fight works the same way, if an ant has its focus split up among less enemies than any of those enemy ants focus is split, it survives. Now you're ready to dive into the rest of this document that gives a little more technical explanation and several examples.
 
 **More Technical Description**
 
