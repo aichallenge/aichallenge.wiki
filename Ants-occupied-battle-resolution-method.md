@@ -1,4 +1,5 @@
-**Summary**
+Summary
+=======
 
 The battle resolution can be stated 2 different ways:
 
@@ -16,7 +17,8 @@ The battle resolution can be stated 2 different ways:
 
 > is surrounded by more (or the same) enemies than its target
 
-**The Intuitive Physical World Explanation**
+The Intuitive Physical World Explanation
+========================================
 
 An ant is a very simple creature. In fact so simple that it can only take three actions.
 
@@ -52,7 +54,8 @@ The situation above is that the blue ant Bill and the red ant Roy have their att
 
 Pretty easy right? Of course it is. Every fight works the same way, if an ant has its focus split up among less enemies than any of those enemy ants focus is split, it survives. Now you're ready to dive into the rest of this document that gives a little more technical explanation and several examples.
 
-**More Technical Description**
+More Technical Description
+==========================
 
 Each ant may have some enemy ants in range.  It is considered to be "occupied" with the task fighting those ants.  Each ant may have a different number of enemies it is "occupied" by.  Ants that are occupied by less enemies are considered to be more focused on their task of killing those enemies than an ants that is occupied by more enemies.  Ants that are equally occupied are able to kill each other.
 
@@ -86,7 +89,8 @@ Then, if there is any ant is next to an enemy with an equal or lesser number, it
     C.x.x.C
     ......C
 
-**Scenarios**
+Scenarios
+=========
 
 These all assume attackradius2 = 5, which is the following shape (with some radii calculated for you):
 
@@ -98,7 +102,8 @@ These all assume attackradius2 = 5, which is the following shape (with some radi
     ..xxx..    .85458.
     .......    ...9...
 
-*One-on-One*:
+One-on-One
+----------
 
 * Both ants die
 * A gets 1 point for killing B
@@ -109,7 +114,8 @@ These all assume attackradius2 = 5, which is the following shape (with some radi
         .A.B. -> .1.1. -> .x.x.
         .....    .....    .....
 
-*Two-on-One*:
+Two-on-One
+----------
 
 * A dies
 * each B ant gets 0.5 points for sharing in the kill of ant A
@@ -119,7 +125,8 @@ These all assume attackradius2 = 5, which is the following shape (with some radi
         .A... -> .2... -> .x...
         ...B.    ...1.    ...B.
 
-*One-on-One-on-One*:
+One-on-One-on-One
+-----------------
 
 * All die
 * each ant gets 0.5 points for sharing in the kill of the other 2 ants
@@ -129,7 +136,8 @@ These all assume attackradius2 = 5, which is the following shape (with some radi
         .A... -> .2... -> .x...
         ...C.    ...2.    ...x.
 
-*Ant Sandwich*:
+Ant Sandwich
+------------
 
 * The B ant in the center dies
 * A and C both live
@@ -140,7 +148,8 @@ These all assume attackradius2 = 5, which is the following shape (with some radi
         A.B.C -> 1.2.1 -> A.x.C
         .....    .....    .....
 
-*One-on-Two-on-One*:
+One-on-Two-on-One
+-----------------
 
 * B and C die
 * B and C both get 0.33 points for helping kill each other
@@ -151,7 +160,8 @@ These all assume attackradius2 = 5, which is the following shape (with some radi
         .A.A. -> .2.2. -> .A.A.
         ...C.    ...3.    ...x.
 
-*Wall Punch*:
+Wall Punch
+----------
 
 * Many die
 * A gets 5 points total for killing 5 B ants
@@ -185,12 +195,14 @@ These all assume attackradius2 = 5, which is the following shape (with some radi
         .B.R. -> .2.2. -> .x.x.
         ...R.    ...1.    ...R.
 
-**Math**
+Math
+====
 
-**Psuedo Code**
+Psuedo Code
+===========
 
     // how to check if an ant dies
-    for each ant in all_ants:
+    for every ant:
         for each enemy in range of ant:
             if (enemies in range of ant) >= (enemies in range of enemy) then
                 the ant dies
