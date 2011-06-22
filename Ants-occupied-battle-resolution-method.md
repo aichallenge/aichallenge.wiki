@@ -1,4 +1,4 @@
-** The Intuitive Physical World Explanation **
+**The Intuitive Physical World Explanation**
 
 An ant is a very simple creature, in fact so simple that it only takes 2 actions on its own. The first is to create another ant from food that is close enough to it. This action is of course quite complex for the ant, taking much fine and detailed work (which is why the food must be very close). The results though are quite simple; if the food is close enough it is turned into another ant of the same color. The only exception is when ants of differing colors manage to get close enough at the same time. Then the food is destroyed when both of them try and work with it. The second action an ant will take on its own is to fight with enemy ants. This is actually a much simpler action so can be carried out at a greater distance (although the details aren't completely known it involves much flailing of legs). The results though can be a little more complex to understand than the "spawning" action. 
 
