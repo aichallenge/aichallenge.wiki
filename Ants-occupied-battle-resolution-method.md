@@ -22,7 +22,7 @@ If you don't understand either of those, don't worry, that's what the rest of th
 The Intuitive Physical World Explanation
 ========================================
 
-An ant is a very simple creature. In fact so simple that it will only take two actions on its own without an external command.
+An ant is a very simple creature. In fact it will only take two actions on its own without an external command.
 
 The **first** is to create another ant from food that is close enough to it. This action is of course quite complex for the ant, taking much fine and detailed work (which is why the food must be very close). The results though are quite simple; if the food is close enough it is turned into another ant of the same color. The only exception is when ants of differing colors manage to get close enough at the same time; the food is destroyed when both of them try and work with it.
 
