@@ -30,7 +30,7 @@ The **second** action an ant will take is to fight with enemy ants. This is a mu
 
 The simplest case is when two lone ants of differing colors get close enough to each other and therefore must engage in combat. They will both focus solely on the other opposing ant.  Being evenly matched in focus, both end up killing the other.
 
-When a lone ant meets two opposing ants at the same time, it splits its focus between both enemies. They, of course, can concentrate on the it completely. This means the lone ant, being more distracted, dies and the other two survive. So you can see for an ant to survive the opponents it is facing it must have more focus than they do. If any opponent is equally or less occupied it will die.
+When a lone ant meets two opposing ants at the same time, it splits its focus between both enemies. They, of course, can concentrate on the it completely. This means the lone ant, being more distracted, dies and the other two survive. So you can see for an ant to survive the opponents it is facing it must have more focus than they do. If any opponent is equally or less occupied the ant will die.
 
 Ants do not distinguish between enemy colors. If ants of three different colors, say green, red and blue, came together so they could all reach each other, then each ant would have its attention split two ways and all three would die. But if a green ant has a red ant on one side and a blue ant on the other, where the red and blue ant can not reach each other, then the green ant would die because its attention is split while both the red and blue ants would focus solely on it.
 
