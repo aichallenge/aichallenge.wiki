@@ -25,7 +25,6 @@ Each following turn begins with the following line:
 You are then passed information about the squares you can currently see with the following format:
 
     f row col                            # food square
-    r row col                            # previously seen food no longer at location
     w row col                            # water square
     a row col owner                      # live ant square
     d row col owner                      # dead ant
@@ -48,14 +47,14 @@ All players will then receive two lines giving the number of players and scores 
 Below is sample input for player 'a' in the above game:
 
     turn 0
-    loadtime 2000  
-    turntime 2000  
+    loadtime 3000  
+    turntime 1000  
     rows 20  
     cols 20  
     turns 500  
-    viewradius2 93  
-    attackradius2 6  
-    spawnradius2 6  
+    viewradius2 55  
+    attackradius2 5  
+    spawnradius2 1  
     ready  
 
     turn 1
