@@ -56,7 +56,7 @@ At the start of a game, each bot is passed general parameters about the game, th
 
     type value
 
-All values are integers and the possible parameter types are:
+All values are integers. The set of parameter types may be added to the spec in the future, but none will be removed once they have been added. Here is the current list of parameters that will be passed to the bots:
 
     "loadtime"       # in milliseconds
     "turntime"       # in milliseconds
