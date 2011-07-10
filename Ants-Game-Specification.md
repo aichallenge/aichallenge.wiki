@@ -66,7 +66,7 @@ All values are integers. The set of parameter types may be added to the spec in 
     "viewradius2"    # view radius squared
     "attackradius2"  # battle radius squared
     "spawnradius2"   # spawn radius squared
-    "player_seed"    # seed for random number generator, useful for reproducability
+    "player_seed"    # seed for random number generator, useful for reproducibility
 
 Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up for as long as the loadtime specifies.
 
