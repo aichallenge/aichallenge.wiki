@@ -112,6 +112,7 @@ Below is sample input for player 'a' in the above game:
     viewradius2 55  
     attackradius2 5  
     spawnradius2 1  
+    player_seed 42
     ready  
 
     turn 1
