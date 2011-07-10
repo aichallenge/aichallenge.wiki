@@ -4,7 +4,7 @@ At the start of a game, each bot is passed general parameters about the game, th
 
     type value
 
-All values are integers and the possible parameter types are:
+All values are integers. The set of parameter types may be added to the spec in the future, but none will be removed once they have been added. Here is the current list of parameters that will be passed to the bots:
 
     "loadtime"       # in milliseconds
     "turntime"       # in milliseconds
@@ -14,6 +14,7 @@ All values are integers and the possible parameter types are:
     "viewradius2"    # view radius squared
     "attackradius2"  # battle radius squared
     "spawnradius2"   # spawn radius squared
+    "player_seed"    # seed for random number generator, useful for reproducibility
 
 Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up for as long as the loadtime specifies. Once you have finished setting up, you are to output "go" on its own line.
 
@@ -55,6 +56,7 @@ Below is sample input for player 'a' in the above game:
     viewradius2 55  
     attackradius2 5  
     spawnradius2 1  
+    player_seed 42
     ready  
 
     turn 1
