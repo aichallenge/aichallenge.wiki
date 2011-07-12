@@ -6,7 +6,7 @@ If you have any trouble with this tutorial, please complain on the [forums](http
 
 ## Getting the Tools
 
-[Download the tools](http://ai-contest.com/tools.zip). And if you haven't done so already, download a [starter package](http://ai-contest.com/starter_packages.php).
+Download the tools for [Windows](http://ai-contest.com/tools.zip) or [Linux/MacOS](http://ai-contest.com/tools.tar.bz2). And if you haven't done so already, download a [starter package](http://ai-contest.com/starter_packages.php).
 Unzip the packages in a location of your choice. Since we will be using a command-line terminal in this tutorial, it is better to choose a location that is easy to find using a terminal.
 
 ## Watch Bots Fight
