@@ -13,7 +13,7 @@ Unzip the packages in a location of your choice. Since we will be using a comman
 
 You can watch a set of bots fight by executing `play_one_game.cmd` for Windows, or `play_one_game.sh` for Unix based systems.  (For Unix issue `./play_one_game.sh` since it will probably not be in your $PATH.)
 
-The above script plays a game between 4 sample bots. It will take some time to run the game (about 30 seconds); it is recommended that you run this in a terminal so you can see the game in progress. Once the game is complete, the visualizer window pops up to play back the game graphically.
+The above script plays a game between 4 sample bots. It will take some time to run the game (about 30 seconds). Once the game is complete, the visualizer window pops up to play back the game graphically. If you don't want to wait you can also get a live preview of that game as it is being run by calling the script like this: `play_one_game.[cmd/sh] -So | java -jar visualizer.jar`. Java 6 or higher required.
 
 In the playback you just saw, player 1 and 3 are called Hunterbot, and player 2 and 4 are called LeftyBot.  There are other sample strategies that come with the tools package, you can find them all in the `sample_bots/` folder.
 
