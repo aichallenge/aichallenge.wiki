@@ -225,7 +225,9 @@ Any of the following conditions will cause a player to finish participating in a
  * The bot exceeded the time limit without completing its orders.
  * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
 
-If a player stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle with other ants, and spawn new ones with food squares. Their ants just do not make any future moves and opponents are not explicitly told those ants owner are no longer participating.
+If a bot stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle with other ants, and spawn new ones with food squares. Their ants just do not make any future moves and opponents are not explicitly told those ants owner are no longer participating.
+
+If a bot crashes or times out on a given turn then none of the moves received from that bot will be executed for that turn, nor will it receive any points for that turn. 
 
 ## Endgame Conditions
 
