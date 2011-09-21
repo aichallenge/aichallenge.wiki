@@ -6,7 +6,7 @@ If you have any trouble with this tutorial, please complain on the [forums](http
 
 ## Getting the Tools
 
-Download the tools for [Windows](http://ai-contest.com/tools.zip) or [Linux/MacOS](http://ai-contest.com/tools.tar.bz2). And if you haven't done so already, download a [starter package](http://ai-contest.com/starter_packages.php).
+Download the tools for [Windows](/tools.zip) or [Linux/MacOS](/tools.tar.bz2). And if you haven't done so already, download a [starter package](/starter_packages.php).
 Unzip the packages in a location of your choice. Since we will be using a command-line terminal in this tutorial, it is better to choose a location that is easy to find using a terminal.
 
 ## Watch Bots Fight
@@ -29,7 +29,7 @@ When you submit your code on the Google AI Challenge website, it automatically s
 
 Before submitting your code, you must create a .zip file that contains all your code. It's recommended that you only put code files into this zip file. On Windows, open the folder where your code is, hold the Ctrl key, then click all the .java files. Once all the .java files are selected, you can put them into a .zip file by right-clicking one of them, and from the context menu selecting "Send To" then "Compressed File". Your main code file MUST be called MyBot.java (or MyBot.cc, MyBot.py, etc).
 
-To submit your code online, make sure that your account is activated and you are signed in to the website, then visit the [Upload Your Code](http://ai-contest.com/submit.php) page.
+To submit your code online, make sure that your account is activated and you are signed in to the website, then visit the [Upload Your Code](/submit.php) page.
 
 ## Next Steps
 
