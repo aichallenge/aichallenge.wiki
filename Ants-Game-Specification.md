@@ -24,9 +24,9 @@ Ants is a multi-player strategy game set on a rectangular grid with the edges wr
     m .......%%.
     m ..........
 
-Your bot is a program that inputs information about squares it can currently see and outputs orders to move any number of their ants either north, east, south or west. Each order specifies an ant location and direction to move it. Once all the bots have issued their orders, ants move one square in the given direction. Enemy ants that land too close to each other are automatically engaged in battle. Similarly, if an ant lands close enough to a food square, it spawns into a new ant for that bot.
+Your bot is a program that inputs information about squares it can currently see and outputs orders to move any number of their ants either north, east, south or west. Each order specifies an ant location and direction to move it. Once all the bots have issued their orders, ants move one square in the given direction. Enemy ants that land too close to each other are automatically engaged in battle. Similarly, if an ant lands close enough to a food square, it spawns into a new ant for that bot. If an opposing ant steps onto a hill then the hill is destroyed.
 
-The game ends when only one player remains, or if the game goes past a certain number of turns.
+The game ends when only one player has active ants or hills, or if the game goes past a certain number of turns.
 
 In order to ensure that people are able to see how well their bot performs relative to the other people who decide to participate in the contest, we encourage people not to share code that specifically implements anything related to the moves a bot would make until final submissions are closed. 
 
