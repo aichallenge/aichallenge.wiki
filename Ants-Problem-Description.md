@@ -5,8 +5,8 @@ The objective is to create a computer program that plays the game of Ants as int
 Ants is a multi-player strategy game set on a plot of dirt with water. The objective is to destroy the most enemy ant hills, by gathering food to spawn more ants and seek out your opponents.
 
     #
-    rows 10
-    cols 10
+    rows 30
+    cols 30
     players 2
     m ..............................
     m ..............................
