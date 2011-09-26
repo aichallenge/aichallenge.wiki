@@ -110,6 +110,7 @@ You are then passed information about the squares you can currently see with the
 
     w row col                            # water
     f row col                            # food
+    h row col owner                      # ant hill
     a row col owner                      # live ant
     d row col owner                      # dead ant
 
@@ -244,6 +245,7 @@ If a food square has ants from more than one player within the spawn radius of i
 Any of the following conditions will cause a player to finish participating in a game:
 
  * The player has no live ants left remaining on the map.
+ * The player's hill is destroyed by an opposing ant stepping onto it.
  * The bot crashed.
  * The bot exceeded the time limit without completing its orders.
  * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
@@ -260,11 +262,7 @@ Any of the following conditions will cause the game to end:
  * No more than one of the players is still participating in the game.
  
 ## Scoring
-You get one point for every ant spawned, including any ants you have on the first turn. Each dying ant is worth one point. At the end of each turn, each ant that died distributes an equal proportion of these points to each of the enemy ants within the attack radius, including other dying ants, which are then given to the ants owner.
-
-If an ant belonging to a bot that is no longer participating in the game contributes to the death of an enemy ant, that ant is assigned its fair share of points, but those points are not passed to its owner, they disappear from the game. If two friend ants collide with no enemy ants in range, those points also disappear from the game.
-
-If the game ends before the maximum number of turns are reached, the last surviving bot gets a food bonus, which consists of the number of food squares currently on the map, the number of food squares that would have spawned in the remaining turns and the number of enemy ants left on the map from a bot that is no longer participating.
+You get 2 points for each enemy hill you destroy and 1 point for retaining control of your own hill until the end of the game.
 
 At the end of the game, each player is ranked based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only your relative position for each game.
 
