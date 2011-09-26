@@ -245,7 +245,6 @@ If a food square has ants from more than one player within the spawn radius of i
 Any of the following conditions will cause a player to finish participating in a game:
 
  * The player has no live ants left remaining on the map.
- * The player's hill is destroyed by an opposing ant stepping onto it.
  * The bot crashed.
  * The bot exceeded the time limit without completing its orders.
  * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
