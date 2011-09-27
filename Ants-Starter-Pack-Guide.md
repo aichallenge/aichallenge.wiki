@@ -21,6 +21,7 @@ Core Functionality
 
 *   **State Tracking**:
     Internal matrix representation of the map in row, col format.  Ability to remember seen water.  Everything is land unless told otherwise.  Anything with ants or food will be assumed to be land when updating.  All coordinates or vectors should be kept in row, col format.
+    **Update**: Hills are added to the game.  An ant can be located on a hill.  The matrix can store a bit field/object or not store hills.  Hills turn to land after being razed.
 
 *   **Game Loop**:
     Read and cache bot input until a 'ready', 'go', or 'end' is received, then call the update function.  The **Update**, **Issue Order** and **Finish Turn** functions can be rolled into the game loop if clearly commented, unless the game loop is part of the starter bot logic. (see above)
@@ -39,6 +40,12 @@ Core Functionality
 
 Helper Functions (Optional)
 ---------------------------
+
+*   **My Hills**:
+    Function to return an iterable list of hills that belong to the bot.
+
+*   **Enemy Hills**:
+    Function to return an iterable list of hills that do not belong to the bot.
 
 *   **My Ants**:
     Function to return an iterable list of ants that belong to the bot.
