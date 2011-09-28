@@ -39,12 +39,6 @@ Distances are calculated using the Euclidean metric, which gives the straight li
 
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
 
-### Fog of War
-
-Each bot is passed a parameter at the start of the game indicating the square of each ants visibility, which is how far each ant can see around them. At the moment this is set at 55, giving a view radius of approximately 7.4. 
-
-Each turn you are only given current information for the squares that your live ants can currently see.
-
 ### Water Blocking
 Only movement is blocked by water. Ants can see, battle and spawn over water. If a bot issues a move for an ant onto water, it is considered an invalid move and therefore ignored.
 
