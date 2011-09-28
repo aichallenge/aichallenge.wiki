@@ -1,4 +1,4 @@
-# Map Format
+## Map Format
 
 A map consists of a rectangular grid. Each square can contain land, water, food, a live ant, multiple dead ants or an ant hill.  Ants can also be on top of their own hill. The edges of the map are wrapped, meaning if you walk off the top of the map, you will appear at the bottom, or if you walk off the right, you will appear on the left, assuming water doesn't block your path.
 
