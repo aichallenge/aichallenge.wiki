@@ -4,6 +4,7 @@
 * [[Ants Food Spawning]]
 * [[Ants Battle Resolution]]
 * [[Ants Bot Input Output]]
+* [[Ants Map Format]]
 * [[Ants Replay Format]]
 
 * [[Ants Focus Battle Resolution]]
