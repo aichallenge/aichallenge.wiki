@@ -1,6 +1,6 @@
 #Ants Problem Description
 
-Ants is a multi-player strategy game set on a plot of dirt with water for obstacles and food that randomly drops. Each player has 1 or more hills where ants will spawn.  The objective is for players to seek and destroy the most enemy ant hills while defending their own hills.  Players must also gather food to spawn more ants, however, if a players hills are destroyed they can't get any more ants.
+Ants is a multi-player strategy game set on a plot of dirt with water for obstacles and food that randomly drops. Each player has 1 or more hills where ants will spawn.  The objective is for players to seek and destroy the most enemy ant hills while defending their own hills.  Players must also gather food to spawn more ants, however, if a player's hills are destroyed they can't get any more ants.
 
     # [ { "embedded" : true, "decorated" : false }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2 }, "example_games/1.replay" ]
 
@@ -39,10 +39,10 @@ After the phases, the bot will receive the next game state and issue more moves.
 
 ****
 
-Sometimes bots crash or timeout (don't let your bot do this!) and are removed from the game.  The ants will just stay were they are and must still be attacked and killed to get their territory.  It's is good to control most of the map, because then the bot will be able to gather most of the food and create more ants and have a better chance to raze enemy ant hills.  It's better to defend hills and destroy enemy ant hills, because that's how to get the highest score and win!
+Sometimes bots crash or timeout (don't let your bot do this!) and are removed from the game.  The ants will just stay where they are and must still be attacked and killed to get their territory.  It's is good to control most of the map, because then the bot will be able to gather most of the food and create more ants and have a better chance to raze enemy ant hills.  It's better to defend hills and destroy enemy ant hills, because that's how to get the highest score and win!
 
 The game ends when only one active player has ants, or only one player's ant hills remain, or if the game goes past a certain number of turns.  (The game can also be cut short if no progress is being made by any bot, or if the rank of bots will not change.  The game will continue if the only bot with a hill isn't winning yet.  See our cutoff rules.)
 
 ****
 
-Want to know how to program a bot?  First read the detailed Game Specification, then check out the Five Minute Quickstart Guide!
+Want to know how to program a bot?  First read the detailed Game Specification, and then check out the Five Minute Quickstart Guide!
