@@ -39,9 +39,6 @@ Distances are calculated using the Euclidean metric, which gives the straight li
 
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
 
-### Water Blocking
-Only movement is blocked by water. Ants can see, battle and spawn over water. If a bot issues a move for an ant onto water, it is considered an invalid move and therefore ignored.
-
 ### Turns
 Once each of the bots has indicated it has finished setting up, the game engine performs the following steps repeatedly:
 
