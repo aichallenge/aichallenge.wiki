@@ -2,7 +2,7 @@
 
 There are two formats the engine can write. The first format is a streaming format that outputs data turn by turn. It is about ten times larger, but can be used to view games in progress (see 'Streaming format' below). The other format is used to store replays on the disk (see 'Storage format' below).
 
-## Storage format
+### Storage format
 
 Replays you can download from servers are likely the storage format which is replay data and meta data in JavaScript object notation (JSON). Here is an example file (with the replay data truncated):
 
@@ -63,7 +63,7 @@ The "replaydata" field is an object made up of a list of all ants in the game, t
  * *scores \<array\>* There will be exactly as elements in this array as there are *players*. The first element is for player 1, the second for player 2 and so on. Each element is an array of floating point score values, where each value represents the player's score for the start of a turn. If a player crashed before completing its first turn there will be one score entry (usually 0). If a player survived a 200 turns game, there will be 201 values including the end game score. A reason why a certain player did not make it to the end may be given in the meta data.
  * *bonus \<array\>* An optional field that holds the "food bonus" value for each player. Any number which is not 0 is added to the score after the last turn in the game.
 
-## Streaming format
+### Streaming format
 
 The streaming format can be used to visualize games in progress. It produces a lot more data than the storage format, but has the benefit of being turn based. That means that each turn can be visualized as soon as the engine completed it.
 Details of the format follow...
