@@ -1,10 +1,10 @@
-### Turns and Phases
+## Turns and Phases
 
-#### Setup ####
+### Setup ####
 
 Each bot is send some starting information for the game, including map size, max turns and turn timings.  After the bot has processed this data, it should return a 'ready'.  After all bots are ready, the game will start.
 
-#### Turns ####
+### Turns ####
 
 Once each of the bots has indicated it has finished setting up, the game engine performs the following steps repeatedly:
 
@@ -40,6 +40,6 @@ If a bot stops participating due to a crash or timeout, their ants remain on the
 
 If a bot crashes or times out on a given turn then none of the moves received from that bot will be executed for that turn. 
 
-#### Ranking
+### Ranking
 
 At the end of the game, each player is ranked based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only your relative position for each game.
