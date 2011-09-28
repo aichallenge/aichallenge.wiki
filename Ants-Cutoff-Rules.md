@@ -1,4 +1,4 @@
-### Cutoff Rules
+## Cutoff Rules
 
 To ensure meaningful games are being played on the server, there are several rules in place to cut games short for various reasons.
 
