@@ -1,4 +1,4 @@
-### Bot Output
+## Bot Output
 
 Once the bot has been passed the parameters at the start of the game and it has finished setting up, it is to indicate this to the engine by outputting "go" on its own line.
 
