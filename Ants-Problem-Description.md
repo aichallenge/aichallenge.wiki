@@ -9,21 +9,19 @@ The objective is to create a computer program (a bot) that plays the game of Ant
 ****
 
 <img src="http://aichallengebeta.hypertriangle.com/images/wrap.png" align="left" alt="the map wraps around like a torus" />
-
 The game is turn-based. The map is a grid of squares that wraps around at the edges (a torus).  This means if an ant walks up across the top of the map they appear at the bottom, or walking to the right they appear at the left.  The bot is a program that gets input about the squares it can currently see and outputs orders to move its ants around the map.
 
 ****
 
-<img src="http://aichallengebeta.hypertriangle.com/images/direction.png" align="right" alt="the map wraps around like a torus" />
-
+<img src="http://aichallengebeta.hypertriangle.com/images/direction.png" align="right" alt="ants move in 4 directions" />
 Each ant can see only the area around it, so bots will not start with a full view of the map.  Each turn the bot will be given the following information for all squares that are visible to its ants:
 
-* a list of water squares, that have not been seen before
-* a list of land squares, that have not been seen before
-* a list of ants, including the owner
-* a list of food
-* a list of hills, including the owner
-* a list of dead ants (from the last attack phase), including the owner
+* a list of **water** squares, that have not been seen before
+* a list of **land** squares, that have not been seen before
+* a list of **ants**, including the owner
+* a list of **food**
+* a list of **hills**, including the owner
+* a list of **dead** ants (from the last attack phase), including the owner
 
 A bot can issue up to one order for each ant during a turn. Each order specifies an ant by location and the direction to move it: North, South, East or West. Once the order is executed, ants move one square in the given direction.
 
