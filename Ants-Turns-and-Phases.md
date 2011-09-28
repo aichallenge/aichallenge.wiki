@@ -17,7 +17,7 @@ There is a specified maximum turn limit for each map.  This will be adjusted con
 
 A *turn* is defined as the above steps. They are performed up to the maximum number of turns times and then the game stops. 
 
-#### Phases
+### Phases
 
 After receiving complete orders from the players, the engine then updates the game state, advancing the game to the next turn. This happens in 5 phases:
 
@@ -27,7 +27,7 @@ After receiving complete orders from the players, the engine then updates the ga
 * gather
 * spawn
 
-#### Endbot Conditions
+### Endbot Conditions
 
 Any of the following conditions will cause a player to finish participating in a game:
 
