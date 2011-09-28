@@ -47,3 +47,13 @@ Below is sample output from player 'b' in the above game:
     go  
     o 7 9 W 
     go  
+
+### Blocking
+
+Only movement is blocked by water. Ants can see and attack over water. If a bot issues a move for an ant onto water, it is considered an invalid move and therefore ignored.
+
+Food will also block an ants movement.  This can happen if food spawns next to an ant.  Don't move the ant and it will be gathered the next turn.
+
+### Collisions
+
+You can order 2 ants to the same space.  If you do this, both ants will die.  You can be on the same space as an enemy.  This can happen if an ant spawns next to an enemy.  (You might also be close to losing your hill!)
