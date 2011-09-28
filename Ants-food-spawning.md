@@ -1,3 +1,5 @@
+****
+
 ### Food spawning
 
 Food spawning is done symmetrically.  Every map is symmetric, meaning each bot's starting position looks like every other bots starting position.
