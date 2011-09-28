@@ -39,43 +39,6 @@ Distances are calculated using the Euclidean metric, which gives the straight li
 
 Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
 
-### Turns
-Once each of the bots has indicated it has finished setting up, the game engine performs the following steps repeatedly:
-
-1. Send the game state to the players.
-2. Receive orders from the players.
-3. Update the game state.
-4. Check for endgame conditions.
-
-There is a specified maximum turn limit. At the time of this writing, the maximum is undecided, but will be available when it is. The intent is to have this number nailed down later in the contest period.
-
-A *turn* is defined as the above steps. They are performed up to the maximum number of turns times and then the game stops. 
-
-## Game State Update
-After receiving complete orders from the players, the engine then updates the game state, advancing the game to the next turn. This happens in four phases: movement, collision resolution, battle resolution, and spawn resolution.
-
-If a bot issues an invalid move, it is just ignored. Attempting to walk an ant onto water is considered to be an invalid move.
-
-### Collision Resolution
-If more than one ant is in a square once all moves have been made, each of these ants automatically dies.
-
-## Endbot Conditions
-
-Any of the following conditions will cause a player to finish participating in a game:
-
- * The player has no live ants left remaining on the map.
- * The bot crashed.
- * The bot exceeded the time limit without completing its orders.
- * A bot attempts to do something that the tournament manager deems a security issue and is disqualified.
-
-If a bot stops participating due to a crash or timeout, their ants remain on the board, can still collide and battle with other ants, and spawn new ones with food squares. Their ants just do not make any future moves and opponents are not explicitly told those ants owner are no longer participating.
-
-If a bot crashes or times out on a given turn then none of the moves received from that bot will be executed for that turn. 
-
-### Ranking
-
-At the end of the game, each player is ranked based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only your relative position for each game.
-
 ## More Information
 
 If you have a question about the game mechanics, you may ask in the [forums](http://ai-contest.com/forum/), in the #aichallenge IRC channel on Freenode, or go straight to the contest's [source code](https://github.com/aichallenge/aichallenge).
