@@ -9,6 +9,7 @@
 * [[Ants Replay Format]]
 * [[Ants Focus Battle Resolution]]
 
+****
     # [ false, 200, 200 ]
     rows 10
     cols 10
