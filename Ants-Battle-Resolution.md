@@ -1,4 +1,4 @@
-###Battle Resolution
+## Battle Resolution
 
 * Ants within the attack radius of each other kill each other (sometimes).
 * If you have more ants than another bot in the area, you won't die (usually).
