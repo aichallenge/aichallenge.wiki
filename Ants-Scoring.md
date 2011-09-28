@@ -1,4 +1,4 @@
-### Scoring
+## Scoring
 
 The objective of the game is to get the highest score.  Points are awarded by attacking and defending hills.
 
