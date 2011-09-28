@@ -10,7 +10,7 @@ Grid indexes start from zero and directions are to be passed as either 'N', 'E',
 
 **Sample Output:**  
 
-    # [ true, false, 200, 200, {} ]
+    # [ { "decorated": false }, 200, 200, {} ]
     rows 20 
     cols 20 
     players 2
