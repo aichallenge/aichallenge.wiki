@@ -1,6 +1,3 @@
-Focus Battle Resolution Summary
-===============================
-
 The battle resolution can be stated 2 different ways:
 
 > An ant will be killed by an enemy ant
@@ -70,9 +67,6 @@ Each ant may have some enemy ants in range.  It is considered to be "occupied" w
 * ant A can therefore kill ant B
 * other stuff happens with the C ants, but we are just focusing on A and B
     * C would kill both A and B even if A and B were not next to each other
-    * the points for killing A and B are split between all three bots
-        * A and the 3 C ants on the right all kill the B ant and split the points
-        * B and the C ant on the left both kill the A ant and split the points
 
 
 Each ant may have more than one ant that it can kill and it may also have more than one ant that it can be killed by.  An ant may both kill another ant, and be killed in the same turn.
@@ -106,8 +100,6 @@ One-on-One
 ----------
 
 * Both ants die
-* A gets 1 point for killing B
-* B gets 1 point for killing A
 * 
 
         .....    .....    .....
@@ -118,7 +110,6 @@ Two-on-One
 ----------
 
 * A dies
-* each B ant gets 0.5 points for sharing in the kill of ant A
 * 
 
         ...B.    ...1.    ...B.
@@ -129,7 +120,6 @@ One-on-One-on-One
 -----------------
 
 * All die
-* each ant gets 0.5 points for sharing in the kill of the other 2 ants
 * 
 
         ...B.    ...2.    ...x.
@@ -141,7 +131,6 @@ Ant Sandwich
 
 * The B ant in the center dies
 * A and C both live
-* A and C both get 0.5 points for a shared kill
 * 
 
         .....    .....    .....
@@ -152,8 +141,6 @@ One-on-Two-on-One
 -----------------
 
 * B and C die
-* B and C both get 0.33 points for helping kill each other
-* A's ants each get 0.66 points for helping kill B and C
 * 
 
         ...B.    ...3.    ...x.
@@ -164,8 +151,6 @@ Wall Punch
 ----------
 
 * Many die
-* A gets 5 points total for killing 5 B ants
-* B gets 5 points total for killing 5 A ants
 * 
 
         AAAAAAAAA    013565310    AAxxxxxAA
@@ -188,7 +173,6 @@ Wall Punch
 
 * The top and bottom ants are not within range of each other
 * 1 of each dies
-* Both bots get 1 point
 * 
 
         .B...    .1...    .B...
