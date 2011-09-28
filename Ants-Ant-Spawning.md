@@ -1,4 +1,4 @@
-### Ant Spawning
+## Ant Spawning
 
 As food is gathered, it is placed in the "hive".  Each food will spawn 1 ant.  Ants are only spawned at hills.
 
