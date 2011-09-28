@@ -1,4 +1,5 @@
 ### Bot Input
+
 **Parameter Information:**  
 At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Parameters will then be passed on separate lines with the following format:
 
@@ -121,3 +122,9 @@ Below is sample input for player 'b' in the above game, starting from the first 
     players 2
     score 1 0
     go
+
+### Fog of War
+
+Each bot is passed a parameter at the start of the game indicating the square of each ants visibility, which is how far each ant can see around them. At the moment this is set at 55, giving a view radius of approximately 7.4. 
+
+Each turn you are only given current information for the squares that your live ants can currently see.
