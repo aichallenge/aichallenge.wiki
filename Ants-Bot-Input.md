@@ -1,4 +1,4 @@
-### Bot Input
+## Bot Input
 
 **Parameter Information:**  
 At the start of a game, each bot is passed general parameters about the game, this begins with "turn 0" on its own line. Parameters will then be passed on separate lines with the following format:
