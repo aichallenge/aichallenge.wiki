@@ -1,3 +1,5 @@
+## Focus Battle Resolution
+
 The battle resolution can be stated 2 different ways:
 
 > An ant will be killed by an enemy ant
