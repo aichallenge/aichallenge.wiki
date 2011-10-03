@@ -2,7 +2,7 @@
 
 Ants is a multi-player strategy game set on a plot of dirt with water for obstacles and food that randomly drops. Each player has one or more hills where ants will spawn.  The objective is for players to seek and destroy the most enemy ant hills while defending their own hills.  Players must also gather food to spawn more ants, however, if all of a player's hills are destroyed they can't spawn any more ants.
 
-    # [ { "embedded" : true, "decorated" : false }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/1.replay" ]
+    # [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/1.replay" ]
 
 The objective is to create a computer program (a bot) that plays the game of Ants as intelligently as possible. It is recommended that you use one of the starter packages as a starting point. If you are looking to get up and running as quickly as possible, check out the Five Minute Quickstart Guide. For more details about Ants beyond this introductory document, see the Game Specification.
 
