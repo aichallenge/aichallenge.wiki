@@ -54,7 +54,7 @@ Let's run the bot again and see how we do.
 
 Here is the replay:
 
-    # [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.3.replay" ]
+    # [ {}, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.3.replay" ]
 
 Good!  All of our ants got out of the hive.  But they just stop doing stuff after they can't see any more food.  Let's fix that next.
 
