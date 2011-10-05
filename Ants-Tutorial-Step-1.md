@@ -19,7 +19,6 @@ This check will come in handy later in the tutorial, so we will make a function 
 
 We'll trim down the starter bots comments and put the new code in:
 
-```python
     def do_turn(self, ants):
         # track all moves, prevent collisions
         orders = {}
@@ -38,7 +37,6 @@ We'll trim down the starter bots comments and put the new code in:
             for direction in directions:
                 if do_move_direction(ant_loc, direction):
                     break
-```
 
 The do_move_direction takes an ant location (a tuple of (row, col) ) and a direction ( 'n', 'e', 's' or 'w' ) and tried to perform the move.  This function is located inside a class method (which is also a function) and is okay to do in python.  (If you are writing in another language, you may need put the function somewhere else.)  We are using some predefined functions from the starter bot to help us:
 
@@ -52,19 +50,19 @@ The `orders` dictionary is used to track what moves we have issued.  In the if s
 
 Let's run the bot again and see how we do.
 
-```
-C:\aichallenge>tutorial.cmd
-running for 60 turns
-                  ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
-turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
-turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-turn    2 stats:   [2,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-...
-turn   60 stats:   [1,5,0]     0    [1,1]    -     12    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-score 1 1
-status survived survived
-playerturns 60 60
-```
+    C:\aichallenge>tutorial.cmd
+    running for 60 turns
+                      ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
+    turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
+    turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    turn    2 stats:   [2,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    ...
+    turn   60 stats:   [1,5,0]     0    [1,1]    -     12    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    score 1 1
+    status survived survived
+    playerturns 60 60
+
+Here is the replay:
 
     # [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.1.replay" ]
 
@@ -72,4 +70,4 @@ Better, but still not good.  One lone ant got out and got to fight with HunterBo
 
 ### Next
 
-On to Step 2: Gathering Food
+On to <a href="ants_tutorial_step_2.php">Step 2: Gathering Food</a>
