@@ -105,15 +105,16 @@ playerturns 8 8
 Only 8 turns.  It looks like player 0 (that's us) got eliminated.  A browser should have opened up to show you the game.
 
 ~~~~
+# [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.0.replay" ]
 ~~~~
 
 You can see the starter bot's strategy is so horrible, it kills itself by colliding 2 ants.  That will be our first improvement
 
-### Step 1: Avoiding collisions
+Here's the list of improvements we'll be implementing in this tutorial:
 
-In order to prevent collisions, we will need to do a few things:
-
-* prevent ants from moving onto other ants
-* prevent 2 ants from moving to the same destination
-* track information about where all our ants are going
+1. Step 1: Avoiding collisions
+2. Step 2: Gathering food
+3. Step 3: Stop blocking the hill
+4. Step 4: Explore the map
+5. Step 5: Attack the enemy hills
 
