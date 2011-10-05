@@ -14,6 +14,7 @@ The roadmap for the next contest iterations are available on the [forums](http:/
 * [[Sandboxing]]
 * [[TrueSkill Matchmaking]]
 * [[Worker Manager Communication]]
+* [[Epsilon Submission Status Codes]]
 
 ## Games
 * [[Ants]] - *Fall 2011*
@@ -70,6 +71,5 @@ The roadmap for the next contest iterations are available on the [forums](http:/
 * [[How to Contribute]]
     * [[Contest Participation Eligibility]]
 * [[Revenue Models]]
-* [[Epsilon Submission Status Codes]]
 * [[C++ Style Guide]]
 * [[Python Style Guide]]
