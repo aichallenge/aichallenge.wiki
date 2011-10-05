@@ -9,9 +9,13 @@ In order to prevent collisions, we will need to do a few things:
 * prevent 2 ants from moving to the same destination
 * track information about where all our ants are going
 
+### The Implementation
+
 To track information about where ants are moving, we are going to use a dictionary (a.k.a. hashmap, association array, javascript object).  Each key of the dictionary will be a location and each value will be the ant that is moving to that location.  A location will be a tuple (a.k.a. list, array) of values, the row and column of the map.  We can then check the list before making a move to ensure we don't move 2 ants to the same spot.  Every time we move an ant, we need to be sure to update the list.
 
 This check will come in handy later in the tutorial, so we will make a function to do moves for us and do the check in that function.  It will return a boolean (true or false) to let us know if the move worked.
+
+### The Code
 
 We'll trim down the starter bots comments and put the new code in:
 
@@ -44,6 +48,8 @@ The do_move_direction takes an ant location (a tuple of (row, col) ) and a direc
 
 The `orders` dictionary is used to track what moves we have issued.  In the if statement we have `new_loc not in orders` which will check the dictionary keys for us and help prevent collisions.
 
+### The Results
+
 Let's run the bot again and see how we do.
 
 ```
@@ -63,5 +69,7 @@ playerturns 60 60
     # [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.1.replay" ]
 
 Better, but still not good.  One lone ant got out and got to fight with HunterBot.  We didn't suicide, and that's an improvement.  Plus, we created a helper function that will come in handy later.
+
+### Next
 
 On to Step 2: Gathering Food
