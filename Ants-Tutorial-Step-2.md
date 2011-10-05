@@ -15,7 +15,6 @@ To track information about with food item is already being gathered by an ant, w
 
 Create the following function after the `do_move_direction` function:
 
-```python
         targets = {}
         def do_move_location(loc, dest):
             directions = ants.direction(loc, dest)
@@ -26,7 +25,6 @@ Create the following function after the `do_move_direction` function:
                     break
             else:
                 return False
-```
 
 The `targets` dictionary tracks our food targets and ants.  We are using another starter bot function to help us:
 
@@ -34,7 +32,6 @@ The `targets` dictionary tracks our food targets and ants.  We are using another
 
 Now replace the default move with this:
 
-```python
         # find close food
         ant_dist = []
         for food_loc in ants.food():
@@ -45,7 +42,6 @@ Now replace the default move with this:
         for dist, ant_loc, food_loc in ant_dist:
             if food_loc not in targets and ant_loc not in targets.values():
                 do_move_location(ant_loc, food_loc)
-```
 
 Here we have a list, `ant_dist`, which will store every ant to food combination and the distance as a tuple of `(dist, ant_loc, food_loc)`.  The list is built by a nested loop structure to give us every combination.  Next, we sort the list.  Python lists come with some handy functions to do the sorting for us.  To order a tuple, python will compare the first values of each tuple first, then if they are the same, move on to the second value and so forth.  This is why we stored the distance as the first value, to make sure the shortest distances are first in the list.
 
@@ -55,19 +51,19 @@ Next we loop through the sorted list and check to see if we have any free ants t
 
 Let's run the bot again and see how we do.
 
-```
-C:\aichallenge>tutorial.cmd
-running for 60 turns
-                  ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
-turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
-turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-turn    2 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-...
-turn   60 stats:   [4,6,0]     0    [1,1]    -     6     1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-score 1 1
-status survived survived
-playerturns 60 60
-```
+    C:\aichallenge>tutorial.cmd
+    running for 60 turns
+                      ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
+    turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
+    turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    turn    2 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    ...
+    turn   60 stats:   [4,6,0]     0    [1,1]    -     6     1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    score 1 1
+    status survived survived
+    playerturns 60 60
+
+Here is the replay:
 
     # [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.2.replay" ]
 
@@ -75,4 +71,4 @@ Hey, we did pretty good!  All the food that we could see was picked up.  If you 
 
 ### Next
 
-On to Step 2: Not Blocking Hills
+On to <a href="ants_tutorial_step_3.php">Step 3: Not Blocking Hills</a>
