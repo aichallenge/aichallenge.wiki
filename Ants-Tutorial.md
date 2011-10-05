@@ -67,7 +67,7 @@ Contents:
 
 ~~~~
 @echo off
-python tools\playgame.py "python MyBot.py" "python tools\sample_bots\python\HunterBot.py" --map_file tools\maps\example\tutorial1.map --log_dir game_logs --turns 60 --scenario --food none --verbose -e
+python tools\playgame.py "python MyBot.py" "python tools\sample_bots\python\HunterBot.py" --map_file tools\maps\example\tutorial1.map --log_dir game_logs --turns 60 --scenario --food none --player_seed 7 --verbose -e
 ~~~~
 
 * The first 2 options are the names of the bots to run.  We'll be using HunterBot as our opponent.
@@ -76,6 +76,7 @@ python tools\playgame.py "python MyBot.py" "python tools\sample_bots\python\Hunt
 * The --turns options specifies when to stop the game if it goes too long.  We don't want a lot of extra output, so will keep it to 60 turns.
 * The --scenario option allows us to use the food specified on the map as the starting food.  It has been specially placed for this tutorial.
 * The --food none option allows us to turn off the food spawning during the game.  Again, it will be off just for this tutorial.
+* The --player_seed option ensures that you can get the same game results as in the tutorial.  HunterBot will use this value to initialize the random number generator, so it will always do the same thing.  *(Note: if you want your bot to be able to replay games for debugging, you'll want to implement this as well.)*
 * The --verbose option will print a running total of game stats so we can watch the progress as the game is played.
 * The --e option will output any bot errors to the console, so if you make a mistake during the tutorial you can see what the error message is.
 
