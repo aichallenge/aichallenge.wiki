@@ -32,6 +32,12 @@ The roadmap for the next contest iterations are available on the [forums](http:/
         * [[Ants Replay Format]]
         * [[Ants Focus Battle Resolution]]
     * [[Ants Five Minute Quickstart Guide]]
+    * [[Ants Tutorial]]
+        * [[Ants Tutorial Step 1]]
+        * [[Ants Tutorial Step 2]]
+        * [[Ants Tutorial Step 3]]
+        * [[Ants Tutorial Step 4]]
+        * [[Ants Tutorial Step 5]]
     * [[Food Spawning]]
     * [[Worker Manager Communication]]
     * [Launch Checklist](https://github.com/aichallenge/aichallenge/issues/labels/launch)
