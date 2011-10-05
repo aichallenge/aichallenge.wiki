@@ -13,18 +13,15 @@ To track information about what hasn't been seen, we are going to create a class
 
 Put this code in the `do_setup` method of the bot.  You should replace the `pass` statement.  This code will only be run once after our bot learns the size of the map.  
 
-```python
         self.unseen = []
         for row in range(ants.rows):
             for col in range(ants.cols):
                 self.unseen.append((row, col))
-```
 
 Notice we are using `self.unseen`; `self` is a reference to our bot class and we will need to use it to reference our unseen list in the `do_turn` method.  We create a list with a nested loop for every combination of row and column values.  *(Note: this could be a large list and not very memory efficient.  This is just the easiest way to make the code look nice.  You'll probably want to try and use a different technique for a real bot.)*
 
 Add the following code after the gather food section and before the unblocking hill section:
 
-```python
         # explore unseen areas
         for loc in self.unseen[:]:
             if ants.visible(loc):
@@ -39,7 +36,6 @@ Add the following code after the gather food section and before the unblocking h
                 for dist, unseen_loc in unseen_dist:
                     if do_move_location(ant_loc, unseen_loc):
                         break
-```
 
 First we trim the list of unseen squares by looping through every one and checking if we can see it.  We use yet another starter bot helper function:
 
@@ -51,19 +47,19 @@ Next we loop through all the ants and make sure they haven't been given an order
 
 Let's run the bot again and see how we do.
 
-```
-C:\aichallenge>tutorial.cmd
-running for 60 turns
-                  ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
-turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
-turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-turn    2 stats:   [2,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-...
-turn   60 stats:   [9,2,0]     0    [1,1]    -     0     1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-score 1 1
-status survived survived
-playerturns 60 60
-```
+    C:\aichallenge>tutorial.cmd
+    running for 60 turns
+                      ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
+    turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
+    turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    turn    2 stats:   [2,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    ...
+    turn   60 stats:   [9,2,0]     0    [1,1]    -     0     1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    score 1 1
+    status survived survived
+    playerturns 60 60
+
+Here is the replay:
 
     # [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.4.replay" ]
 
@@ -71,4 +67,4 @@ Look at that, we got all the food!  Our ants are now roaming around the map so t
 
 ### Next
 
-On to Step 5: Attacking Enemy Hills
+On to <a href="ants_tutorial_step_5.php">Step 5: Attacking Enemy Hills</a>
