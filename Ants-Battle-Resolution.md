@@ -14,4 +14,4 @@
     * doesn't need to concern you if you use Ender's method of winning the game (the ant hill is down)
     * is the most fun part of this game!
 
-You should read more about it on the Focus Battle Resolution Page
+You should read more about it on the <a href="specification_battle.php">Focus Battle Resolution Page</a>
