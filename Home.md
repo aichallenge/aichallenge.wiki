@@ -16,31 +16,44 @@ The roadmap for the next contest iterations are available on the [forums](http:/
 * [[Worker Manager Communication]]
 
 ## Games
-* [[Ants]] - *Winter 2011*
-    * [[Ants Starter Pack Guide]]
-    * [[Ants Problem Description]]
-    * [[Ants Game Specification]]
-        * [[Ants Turns and Phases]]
-        * [[Ants Scoring]]
-        * [[Ants Cutoff Rules]]
-        * [[Ants Ant Spawning]]
-        * [[Ants Food Spawning]]
-        * [[Ants Battle Resolution]]
-        * [[Ants Bot Input]]
-        * [[Ants Bot Output]]
-        * [[Ants Map Format]]
-        * [[Ants Replay Format]]
-        * [[Ants Focus Battle Resolution]]
-    * [[Ants Five Minute Quickstart Guide]]
-    * [[Ants Tutorial]]
-        * [[Ants Tutorial Step 1]]
-        * [[Ants Tutorial Step 2]]
-        * [[Ants Tutorial Step 3]]
-        * [[Ants Tutorial Step 4]]
-        * [[Ants Tutorial Step 5]]
-    * [[Food Spawning]]
-    * [[Worker Manager Communication]]
-    * [Launch Checklist](https://github.com/aichallenge/aichallenge/issues/labels/launch)
+* [[Ants]] - *Fall 2011*
+    * Contributor Info
+        * [[Ants Starter Pack Guide]]
+        * [[Food Spawning]]
+        * [Launch Checklist](https://github.com/aichallenge/aichallenge/issues/labels/launch)
+    * Website Content
+        * Ants
+            * [[Ants Problem Description]]
+            * [[Ants Game Specification]]
+                * [[Ants Turns and Phases]]
+                * [[Ants Scoring]]
+                * [[Ants Cutoff Rules]]
+                * [[Ants Ant Spawning]]
+                * [[Ants Food Spawning]]
+                * [[Ants Battle Resolution]]
+                * [[Ants Bot Input]]
+                * [[Ants Bot Output]]
+                * [[Ants Map Format]]
+                * [[Ants Replay Format]]
+                * [[Ants Focus Battle Resolution]]
+            * [[Ants Strategy Guide]]
+        * Getting Started
+            * [[Ants Five Minute Quickstart Guide]]
+            * Contest Rules
+            * Create Your Account
+            * [[Ants Starting Your Own Bot]]
+                * [[Ants Getting Started with Python]]
+                * [[Ants Getting Started with Java]]
+                * [[Ants Getting Started with C++]]
+                * [[Ants Getting Started with .NET]]
+            * [[Ants Tutorial]]
+                * [[Ants Tutorial Step 1]]
+                * [[Ants Tutorial Step 2]]
+                * [[Ants Tutorial Step 3]]
+                * [[Ants Tutorial Step 4]]
+                * [[Ants Tutorial Step 5]]
+            * [[Using the Tools]]
+                * [[Using Playgame]]
 * [[Planet Wars]] - *Fall 2010*
     * [[Planet Wars Game Specification]]
     * [[Planet Wars Strategy idea guide]]
@@ -48,8 +61,9 @@ The roadmap for the next contest iterations are available on the [forums](http:/
     * [[Planet Wars Engine]]
     * [[Planet Wars File Formats]]
     * [[Planet Wars Tournament Manager]]
-* [[Game Criteria]]
-* [[Game Ideas]]
+* Next Contests
+    * [[Game Criteria]]
+    * [[Game Ideas]]
     * Feel free to suggest more in the [Suggestions Forum](http://ai-contest.com/forum/viewforum.php?f=21)
 
 ## Misc
@@ -59,7 +73,3 @@ The roadmap for the next contest iterations are available on the [forums](http:/
 * [[Epsilon Submission Status Codes]]
 * [[C++ Style Guide]]
 * [[Python Style Guide]]
-
-## Website Content
-* [[Using the Tools]]
-* [[Using Playgame]]
