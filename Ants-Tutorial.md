@@ -94,7 +94,7 @@ Let's run the command and see how the starter bot does.
 
 Only 8 turns.  It looks like player 0 (that's us) got eliminated.  A browser should have opened up to show you the game.
 
-    # [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.0.replay" ]
+    # [ {}, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.0.replay" ]
 
 You can see the starter bot's strategy is so horrible, it kills itself by colliding 2 ants.  That will be our first improvement
 
