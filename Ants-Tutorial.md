@@ -39,6 +39,8 @@ Create a folder to put both the tools and the starter bot and unzip both files i
     MyBot.py
     tools
 
+### Testing
+
 Now lets make sure everything is working by running a test game.  The tools comes with a utility called "playgame.py" that will help up test our bot.  It also comes with an example script called "play_one_game.cmd" to show you how to use it.
 
     C:\aichallenge>tools\play_one_game.cmd
@@ -52,7 +54,11 @@ Now lets make sure everything is working by running a test game.  The tools come
     turn    5 stats:  [2,1,2,1,0]    0    [1,1,1,1]   -     22    1     [0,0,0,0]   [1,1,1,1] [1,1,1,1] [1,1,1,1]   1    [0,1,2,3]
     ...
 
-If you saw the preceding output, then everything should be working.  Now, let's create our own script for this tutorial that uses a new map and our own bot.  Create a file called "tutorial.cmd" (or tutorial.sh).
+If you saw the preceding output, then everything should be working.
+
+### Create Test Script
+
+Now, let's create our own script for this tutorial that uses a new map and our own bot.  Create a file called "tutorial.cmd" (or tutorial.sh).
 
     C:\aichallenge>notepad tutorial.cmd
 
@@ -98,11 +104,13 @@ Only 8 turns.  It looks like player 0 (that's us) got eliminated.  A browser sho
 
 You can see the starter bot's strategy is so horrible, it kills itself by colliding 2 ants.  That will be our first improvement
 
+### Next
+
 Here's the list of improvements we'll be implementing in this tutorial:
 
-1. Step 1: Avoiding Collisions
-2. Step 2: Gathering Food
-3. Step 3: Not Blocking Hills
-4. Step 4: Explore the Map
-5. Step 5: Attack the Enemy Hills
+1. <a href="ants_tutorial_step_1.php">Step 1: Avoiding Collisions</a>
+2. <a href="ants_tutorial_step_2.php">Step 2: Gathering Food</a>
+3. <a href="ants_tutorial_step_3.php">Step 3: Not Blocking Hills</a>
+4. <a href="ants_tutorial_step_4.php">Step 4: Explore the Map</a>
+5. <a href="ants_tutorial_step_5.php">Step 5: Attack the Enemy Hills</a>
 
