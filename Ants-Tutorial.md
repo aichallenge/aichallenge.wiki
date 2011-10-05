@@ -1,13 +1,119 @@
-The strategies implemented in the starter packages are only meant to serve as a starting point for making your bot, this page will give you a few tips for making some improvements. For further ideas on improving your bots strategy, check out the [[Ants Strategy Guide]].
+Ants Tutorial
+-------------
 
-**Improvement 1:** Avoiding collisions
+The strategies implemented in the starter packages are only meant to serve as a starting point for making your bot.  In fact, it's almost the worst strategy to use.  The starter packages also come with some useful functions to help you develop a smarter strategy.  This page will walk you through a series of improvements.  With each step that you complete, your bot will get smarter and you should notice your ranking start to rise.
 
-Currently the bot only checks that a potential square to move into is not water. Try working out where your starter package does this check and changing it to also check that the potential square does not contain one of your ants, or any ants at all.
+### Prerequisites
 
-**Improvement 2:** Making smarter moves
+For this tutorial, we will be using the Python starter package.  In order to use python, you must have a python interpreter downloaded and installed on your machine.  See [[Getting Started with Python]] for details on installing python.
 
-The bot will currently move an ant into the first non-water square that is either north, east, south or west, in that order. Try changing it to move an ant to an available square that has the closest distance to one of the food or enemy locations.
+You'll also want to download the tools and install them on your machine.
 
-**Improvement 3:** Making even smarter moves
+### Setting Up
 
-When picking a move for an ant, try performing a [breadth-first search](http://en.wikipedia.org/wiki/Breadth-first_search) from its location until you find something interesting, like food, an enemy or an unseen square, and move in the direction that moves you closer to that objective square.
+Create a folder to put both the tools and the starter bot and unzip both files in that location.  You should have something that looks like this:
+
+~~~~
+C:\aichallenge>tree
+Folder PATH listing
+Volume serial number is XXXX-XXXX
+C:.
+└───tools
+    ├───mapgen
+    ├───maps
+    │   ├───maze
+    │   ├───multi_hill_maze
+    │   └───symmetric_random_walk
+    ├───sample_bots
+    │   ├───csharp
+    │   ├───java
+    │   ├───php
+    │   │   └───tests
+    │   └───python
+    ├───submission_test
+    └───visualizer
+        ├───data
+        │   └───img
+        └───js
+
+C:\aichallenge>dir /b
+ants.py
+MyBot.py
+tools
+~~~~
+
+Now lets make sure everything is working by running a test game.  The tools comes with a utility called "playgame.py" that will help up test our bot.  It also comes with an example script called "play_one_game.cmd" to show you how to use it.
+
+~~~~
+C:\aichallenge>tools\play_one_game.cmd
+running for 500 turns
+                     ant_count    c_turns    climb?    cutoff food r_turn ranking_bots   s_alive      s_hills       score     w_turn winning
+turn    0 stats:  [1,1,1,1,0]    0    [1,1,1,1]   -     20    0        None     [1,1,1,1] [1,1,1,1] [1,1,1,1]   0     None
+turn    1 stats:  [1,1,1,1,0]    0    [1,1,1,1]   -     20    1     [0,0,0,0]   [1,1,1,1] [1,1,1,1] [1,1,1,1]   1    [0,1,2,3]
+turn    2 stats:  [1,1,1,1,0]    0    [1,1,1,1]   -     24    1     [0,0,0,0]   [1,1,1,1] [1,1,1,1] [1,1,1,1]   1    [0,1,2,3]
+turn    3 stats:  [1,1,1,1,0]    0    [1,1,1,1]   -     24    1     [0,0,0,0]   [1,1,1,1] [1,1,1,1] [1,1,1,1]   1    [0,1,2,3]
+turn    4 stats:  [1,1,1,1,0]    0    [1,1,1,1]   -     22    1     [0,0,0,0]   [1,1,1,1] [1,1,1,1] [1,1,1,1]   1    [0,1,2,3]
+turn    5 stats:  [2,1,2,1,0]    0    [1,1,1,1]   -     22    1     [0,0,0,0]   [1,1,1,1] [1,1,1,1] [1,1,1,1]   1    [0,1,2,3]
+...
+~~~~
+
+If you saw the preceding output, then everything should be working.  Now, let's create our own script for this tutorial that uses a new map and our own bot.  Create a file called "tutorial.cmd" (or tutorial.sh).
+
+~~~~
+C:\aichallenge>notepad tutorial.cmd
+~~~~
+
+Contents:
+
+~~~~
+@echo off
+python tools\playgame.py "python MyBot.py" "python tools\sample_bots\python\HunterBot.py" --map_file tools\maps\example\tutorial1.map --log_dir game_logs --turns 60 --scenario --food none --verbose -e
+~~~~
+
+* The first 2 options are the names of the bots to run.  We'll be using HunterBot as our opponent.
+* The --map_file options specifies the map to use.  This is a simple map with 2 ant hills.
+* The --log_dir options specifies a location to store the replay file, and optionally the logs of bot input and output and errors.
+* The --turns options specifies when to stop the game if it goes too long.  We don't want a lot of extra output, so will keep it to 60 turns.
+* The --scenario option allows us to use the food specified on the map as the starting food.  It has been specially placed for this tutorial.
+* The --food none option allows us to turn off the food spawning during the game.  Again, it will be off just for this tutorial.
+* The --verbose option will print a running total of game stats so we can watch the progress as the game is played.
+* The --e option will output any bot errors to the console, so if you make a mistake during the tutorial you can see what the error message is.
+
+(Both HunterBot and the tutorial bot we will be making are deterministic, meaning if you give them the same input, they will produce the same set of moves.  This means if you follow along exactly, you should see the tutorial games play out exactly the same on your machine.)
+
+Let's run the command and see how the starter bot does.
+
+~~~~
+C:\aichallenge>tutorial.cmd
+running for 60 turns
+                  ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
+turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
+turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+turn    2 stats:   [2,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+turn    3 stats:   [2,2,0]     0    [1,1]    -     15    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+turn    4 stats:   [2,3,0]     0    [1,1]    -     14    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+turn    5 stats:   [2,4,0]     0    [1,1]    -     14    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+turn    6 stats:   [2,4,0]     0    [1,1]    -     14    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+turn    7 stats:   [2,4,0]     0    [1,1]    -     14    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+turn    8 bot 0 eliminated
+turn    8 stats:   [0,4,0]     0    [0,1]    -     14    1       [0,0]      [0,1]   [1,1]  [1,1]   1     [0,1]
+score 1 3
+status eliminated survived
+playerturns 8 8
+~~~~
+
+Only 8 turns.  It looks like player 0 (that's us) got eliminated.  A browser should have opened up to show you the game.
+
+~~~~
+~~~~
+
+You can see the starter bot's strategy is so horrible, it kills itself by colliding 2 ants.  That will be our first improvement
+
+### Step 1: Avoiding collisions
+
+In order to prevent collisions, we will need to do a few things:
+
+* prevent ants from moving onto other ants
+* prevent 2 ants from moving to the same destination
+* track information about where all our ants are going
+
