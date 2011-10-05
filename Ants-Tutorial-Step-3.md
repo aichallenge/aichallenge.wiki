@@ -1,4 +1,4 @@
-Step 1: Not Blocking Hills
+Step 3: Not Blocking Hills
 ---------------------------
 
 ### The Plan
@@ -17,24 +17,20 @@ Next, at the end of our `do_turn` function, we'll check if an ant that is still 
 
 Add this code just before the food gathering section:
 
-```python
         # prevent stepping on own hill
         for hill_loc in ants.my_hills():
             orders[hill_loc] = None
-```
 
 The dummy entry doesn't need a from location, so we just set the value to `None`.
 
 Add this code after the food gathering section:
 
-```python
         # unblock own hill
         for hill_loc in ants.my_hills():
             if hill_loc in ants.my_ants() and hill_loc not in orders.values():
                 for direction in ('s','e','w','n'):
                     if do_move_direction(hill_loc, direction):
                         break
-```
 
 Here we check if an ant is on our hill, and if so, we loop through all four directions trying to get it off.  Once we find a direction that works, we stop trying the other ones by using the `break` statement.  It's a good thing our helper function returns some useful information!
 
@@ -44,19 +40,19 @@ Here we check if an ant is on our hill, and if so, we loop through all four dire
 
 Let's run the bot again and see how we do.
 
-```
-C:\aichallenge>tutorial.cmd
-running for 60 turns
-                  ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
-turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
-turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-turn    2 stats:   [2,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-...
-turn   60 stats:   [7,6,0]     0    [1,1]    -     7     1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-score 1 1
-status survived survived
-playerturns 60 60
-```
+    C:\aichallenge>tutorial.cmd
+    running for 60 turns
+                      ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
+    turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
+    turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    turn    2 stats:   [2,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    ...
+    turn   60 stats:   [7,6,0]     0    [1,1]    -     7     1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    score 1 1
+    status survived survived
+    playerturns 60 60
+
+Here is the replay:
 
     # [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.3.replay" ]
 
@@ -64,4 +60,4 @@ Good!  All of our ants got out of the hive.  But they just stop doing stuff afte
 
 ### Next
 
-On to Step 4: Exploring the Map
+On to <a href="ants_tutorial_step_4.php">Step 4: Exploring the Map</a>
