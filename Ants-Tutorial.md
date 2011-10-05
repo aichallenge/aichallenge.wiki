@@ -112,9 +112,9 @@ You can see the starter bot's strategy is so horrible, it kills itself by collid
 
 Here's the list of improvements we'll be implementing in this tutorial:
 
-1. Step 1: Avoiding collisions
-2. Step 2: Gathering food
-3. Step 3: Stop blocking the hill
-4. Step 4: Explore the map
-5. Step 5: Attack the enemy hills
+1. Step 1: Avoiding Collisions
+2. Step 2: Gathering Food
+3. Step 3: Not Blocking Hills
+4. Step 4: Explore the Map
+5. Step 5: Attack the Enemy Hills
 
