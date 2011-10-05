@@ -15,15 +15,13 @@ If you see a hill, chances are you have sent a scouting ant to the enemy base, a
 
 Put this code in the `do_setup` method:
 
-```python
+    def do_setup(self, ants):
         self.hills = []
-```
 
 This will be the list of all hills we have found.
 
 Put the following code after the food gathering section and before the 
 
-```python
         # attack hills
         for hill_loc, hill_owner in ants.enemy_hills():
             if hill_loc not in self.hills:
@@ -37,7 +35,6 @@ Put the following code after the food gathering section and before the
         ant_dist.sort()
         for dist, ant_loc in ant_dist:
             do_move_location(ant_loc, hill_loc)
-```
 
 In the first part, we loop through all enemy hills, and if we haven't seen it before, we add it to the list.
 
@@ -49,19 +46,19 @@ Last, we sort the list by closest distance first, then send each ant in to attac
 
 Let's run the bot again and see how we do.
 
-```
-C:\aichallenge>tutorial.cmd
-running for 60 turns
-                  ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
-turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
-turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-turn    2 stats:   [2,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
-...
-turn   43 stats:   [7,3,0]     0    [0,0]    -     2     43      [0,1]      [1,1]   [1,0]  [3,0]   43     [0]
-score 3 0
-status survived survived
-playerturns 43 43
-```
+    C:\aichallenge>tutorial.cmd
+    running for 60 turns
+                      ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
+    turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
+    turn    1 stats:   [1,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    turn    2 stats:   [2,1,0]     0    [1,1]    -     16    1       [0,0]      [1,1]   [1,1]  [1,1]   1     [0,1]
+    ...
+    turn   43 stats:   [7,3,0]     0    [0,0]    -     2     43      [0,1]      [1,1]   [1,0]  [3,0]   43     [0]
+    score 3 0
+    status survived survived
+    playerturns 43 43
+
+Here is the replay:
 
     # [ { "embedded": true, "decorated": false, "loop": true }, 570, 170, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.5.replay" ]
 
@@ -78,4 +75,4 @@ There's probably a lot more that can be done.  Here are a few ideas:
 
 ### Next
 
-* Check out the forums or IRC to discuss more ideas with the other contestants
+* Check out the <a href="http://ai-contest.com/forums/">forums</a> or <a href="irc://irc.freenode.org/aichallenge">IRC</a> <a href="http://webchat.freenode.net/?channels=aichallenge&uio=d4">(webclient)</a> to discuss more ideas with the other contestants
