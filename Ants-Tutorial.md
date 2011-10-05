@@ -16,7 +16,6 @@ Create a folder to put both the tools and the starter bot and unzip both files i
 ~~~~
 C:\aichallenge>tree
 Folder PATH listing
-Volume serial number is XXXX-XXXX
 C:.
 └───tools
     ├───mapgen
