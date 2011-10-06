@@ -1,4 +1,4 @@
-Step 1: Exploring the Map
+Step 4: Exploring the Map
 ---------------------------
 
 ### The Plan
