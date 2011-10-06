@@ -1,4 +1,4 @@
-Step 1: Attacking the Enemy Hills
+Step 5: Attacking the Enemy Hills
 ---------------------------------
 
 ### The Plan
