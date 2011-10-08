@@ -54,7 +54,7 @@ Information is given for ants that died during the collision or battle resolutio
 
 **Sample Input:**  
 
-    # [ { "decorated": false }, 200, 200, {} ]
+    # [ { "embedded": true, "decorated": false }, 200, 200, {} ]
     rows 20 
     cols 20 
     players 2
