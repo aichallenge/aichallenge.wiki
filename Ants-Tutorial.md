@@ -26,7 +26,7 @@ Create a folder to put both the tools and the starter bot and unzip both files i
         |   +---csharp
         |   +---java
         |   +---php
-        |   │   +---tests
+        |   |   +---tests
         |   +---python
         +---submission_test
         +---visualizer
