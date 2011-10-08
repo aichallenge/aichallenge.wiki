@@ -16,23 +16,23 @@ Create a folder to put both the tools and the starter bot and unzip both files i
     C:\aichallenge>tree
     Folder PATH listing
     C:.
-    └───tools
-        ├───mapgen
-        ├───maps
-        │   ├───maze
-        │   ├───multi_hill_maze
-        │   └───symmetric_random_walk
-        ├───sample_bots
-        │   ├───csharp
-        │   ├───java
-        │   ├───php
-        │   │   └───tests
-        │   └───python
-        ├───submission_test
-        └───visualizer
-            ├───data
-            │   └───img
-            └───js
+    +----tools
+        +---mapgen
+        +---maps
+        |   +---maze
+        |   +---multi_hill_maze
+        |   +---symmetric_random_walk
+        +---sample_bots
+        |   +---csharp
+        |   +---java
+        |   +---php
+        |   │   +---tests
+        |   +---python
+        +---submission_test
+        +---visualizer
+            +---data
+            |   +---img
+            +---js
     
     C:\aichallenge>dir /b
     ants.py
