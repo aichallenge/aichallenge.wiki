@@ -9,7 +9,7 @@ We are going to implement something similar to a priority queue.  We'll make a l
 
 ### The Implementation
 
-To track information about with food item is already being gathered by an ant, we'll need another dictionary.  It will store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another help function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.
+To track information about which food item is already being gathered by an ant, we'll need another dictionary.  It will store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.
 
 ### The Code
 
@@ -67,7 +67,7 @@ Here is the replay:
 
     # [ {}, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.2.replay" ]
 
-Hey, we did pretty good!  All the food that we could see was picked up.  If you look closely at the replay, so can see we still have 3 ants in the hive that can't spawn.  Oops, we better take care of that.  If ants can't get out, they can't help us win.
+Hey, we did pretty good!  All the food that we could see was picked up.  If you look closely at the replay, you can see we still have 3 ants in the hive that can't spawn.  Oops, we better take care of that.  If ants can't get out, they can't help us win.
 
 ### Next
 
