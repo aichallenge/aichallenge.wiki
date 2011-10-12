@@ -46,7 +46,7 @@ We'll trim down the starter bots comments and put the new code in:
 
 *(Note: Make sure you get the indentation correct.  In Python, indentation determines the code blocks or scope, so it has to be correct.)*
 
-The `do_move_direction` takes an ant location (a tuple of (row, col) ) and a direction ( 'n', 'e', 's' or 'w' ) and tried to perform the move.  This function is located inside a class method (which is also a function) and is okay to do in python.  (If you are writing in another language, you may need put the function somewhere else.)  We are using some predefined functions from the starter bot to help us:
+The `do_move_direction` takes an ant location (a tuple of (row, col) ) and a direction ( 'n', 'e', 's' or 'w' ) and tries to perform the move.  This function is located inside a class method (which is also a function) and is okay to do in python.  (If you are writing in another language, you may need put the function somewhere else.)  We are using some predefined functions from the starter bot to help us:
 
 * `ants.destination` takes a location and a direction and returns the destination location for us.  It takes care of the map wrapping around so we don't have to worry about it.
 
