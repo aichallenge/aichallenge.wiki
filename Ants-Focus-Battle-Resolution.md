@@ -202,6 +202,7 @@ Psuedo Code
 
 **Actual Code in Python**
 
+```python
         # we pre-calculate the number of enemies around each ant to make it faster
 
         # maps ants to nearby enemies
@@ -222,3 +223,4 @@ Psuedo Code
             # ant dies if it is weak as or weaker than an enemy weakness
             if min_enemy_weakness <= weakness:
                 ants_to_kill.append(ant)
+```
