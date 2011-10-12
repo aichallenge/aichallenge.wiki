@@ -3,7 +3,7 @@ Step 3: Not Blocking Hills
 
 ### The Plan
 
-We need to make sure if our ant spawns we move it off the hill right away so more ants in the hive can spawn.  This will only need to be done if the ant hasn't been given any other order, so will put it after the food gathering code.
+We need to make sure if our ant spawns we move it off the hill right away so more ants in the hive can spawn.  This will only need to be done if the ant hasn't been given any other order, so we'll put it after the food gathering code.
 
 Also, if for some reason food spawned such that an ant right next to the hill wanted to move back onto the hill to go get it, we are going to prevent that.
 
@@ -11,7 +11,7 @@ Also, if for some reason food spawned such that an ant right next to the hill wa
 
 Let's first prevent stepping on our own hill.  We are already tracking information about all moves.  Let's just add a dummy order so that the move helper functions think it is always occupied.
 
-Next, at the end of our `do_turn` function, we'll check if an ant that is still on the hill at get it move one of the four directions.
+Next, at the end of our `do_turn` function, we'll check if an ant is still on the hill and have it move one of the four directions.
 
 ### The Code
 
