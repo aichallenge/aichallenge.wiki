@@ -41,7 +41,7 @@ First we trim the list of unseen squares by looping through every one and checki
 
 * `ants.visible` takes a location and returns a `True` if it is in the view radius of any ant.  This function is written to be fairly efficient so that calling it multiple times won't cause a big slowdown.  (It can still be improved.)  You shouldn't try and modify a list while you are looping through it, so we use the list copy shortcut `[:]` in the for loop to make sure the list we are looping through is different than the list we are removing locations from.
 
-Next we loop through all the ants and make sure they haven't been given an order yet.  If not, we then create a list of all the squares we haven't seen yet and order them by distance.  This is the same technique we used for the gather food code.  We then go through the list and find the first unseen square than we can start moving toward.  *(Note: at the beginning of a game on a large map, checking the distance to every unseen square is probably very slow.  This could be done better.)*
+Next we loop through all the ants and make sure they haven't been given an order yet.  If not, we then create a list of all the squares we haven't seen yet and order them by distance.  This is the same technique we used for the gather food code.  We then go through the list and find the first unseen square that we can start moving toward.  *(Note: at the beginning of a game on a large map, checking the distance to every unseen square is probably very slow.  This could be done better.)*
 
 ### The Results
 
