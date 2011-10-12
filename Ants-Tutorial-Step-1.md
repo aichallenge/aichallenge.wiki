@@ -19,6 +19,8 @@ This check will come in handy later in the tutorial, so we will make a function 
 
 We'll trim down the starter bots comments and put the new code in:
 
+<div class="sync">
+<div class="tab">
 ```python
     def do_turn(self, ants):
         # track all moves, prevent collisions
@@ -39,6 +41,8 @@ We'll trim down the starter bots comments and put the new code in:
                 if do_move_direction(ant_loc, direction):
                     break
 ```
+</div>
+</div>
 
 *(Note: Make sure you get the indentation correct.  In Python, indentation determines the code blocks or scope, so it has to be correct.)*
 
