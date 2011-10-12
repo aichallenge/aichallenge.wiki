@@ -9,7 +9,7 @@ If we see a hill, we need to do something about it.  Hills are very important, i
 
 ### The Implementation
 
-If you see a hill, chances are you have sent a scouting ant to the enemy base, and chances are he's going to die, because that's where the enemy ants spawn.  This means if you lose vision of the hill, you don't want to forget that it's there.  We'll create another class level variable to help us remember where it is.  If we see more than one hills, each ant will attack the closest one, just like the food gathering code.
+If you see a hill, chances are you have sent a scouting ant to the enemy base, and chances are he's going to die, because that's where the enemy ants spawn.  This means if you lose vision of the hill, you don't want to forget that it's there.  We'll create another class level variable to help us remember where it is.  If we see more than one hill, each ant will attack the closest one, just like the food gathering code.
 
 ### The Code
 
@@ -67,9 +67,9 @@ There we go; A successful kill!  This concludes the tutorial.
 There's probably a lot more that can be done.  Here are a few ideas:
 
 * The `ants.distance` and `ants.direction` functions work "as the crow flies", which means they will get you stuck in corners.  Our tutorial map was very open, so it didn't hurt us much.  You'll need to implement some path finding and replace these functions to give more accurate results and help you find your way out of a maze.
-* We didn't talk about fighting other ants.  The attack rules are such that you can kill an enemy ant without taking loses.  Maybe some logic to find an enemy, send some reinforcements and then move in for the kill would help.
+* We didn't talk about fighting other ants.  The attack rules are such that you can kill an enemy ant without taking losses.  Maybe some logic to find an enemy, send some reinforcements and then move in for the kill would help.
 * Food will constantly spawn during the game, and it could spawn anywhere.  Keeping your ants spread out to cover the whole map will help you spot new food and gather before the opponent does.
-* You'll lose a point of you don't defend your hill.  It maybe good to keep a couple of ants around just in case you get attacked.
+* You'll lose a point if you don't defend your hill.  It may be good to keep a couple of ants around just in case you get attacked.
 * Deciding whether to attack a hill or gather food first may change during the game.  You may want to attack a hill first if you have plenty of ants and are trying to be faster than the next closest enemy.  You may want to gather more ants if you are trying to defend you hill.
 * Watch the games of the top bots, and try figure out what they do.  Then implement those ideas.
 
