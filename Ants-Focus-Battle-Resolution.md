@@ -186,9 +186,9 @@ Math
 
 For an ant location $x$, define $enemies(x)$ as the set of enemy ants within the attack radius of $x$.
 
-For an ant location $a$, $a$ lives if $|enemies(a)| \lt |enemies(b)| \forall b \in enemies(a)$.
+For an ant location $a$, $a$ lives if $|enemies(a)| < |enemies(b)| \forall b \in enemies(a)$.
 
-Similarly, for an ant location $a$, $a$ dies if $\exists b \in enemies(a) st |enemies(a)| \geq |enemies(b)|$.
+Similarly, for an ant location $a$, $a$ dies if $\exists b \in enemies(a) : |enemies(a)| \geq |enemies(b)|$.
 
 Psuedo Code
 ===========
