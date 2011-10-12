@@ -19,6 +19,7 @@ This check will come in handy later in the tutorial, so we will make a function 
 
 We'll trim down the starter bots comments and put the new code in:
 
+```python
     def do_turn(self, ants):
         # track all moves, prevent collisions
         orders = {}
@@ -37,6 +38,7 @@ We'll trim down the starter bots comments and put the new code in:
             for direction in directions:
                 if do_move_direction(ant_loc, direction):
                     break
+```
 
 *(Note: Make sure you get the indentation correct.  In Python, indentation determines the code blocks or scope, so it has to be correct.)*
 
