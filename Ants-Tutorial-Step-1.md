@@ -20,7 +20,7 @@ This check will come in handy later in the tutorial, so we will make a function 
 We'll trim down the starter bots comments and put the new code in:
 
 <div class="sync">
-<div class="tab">
+<div class="tab" title="Python">
 ```python
     def do_turn(self, ants):
         # track all moves, prevent collisions
