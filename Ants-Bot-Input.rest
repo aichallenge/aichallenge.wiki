@@ -135,10 +135,10 @@ Each turn you are only given current information for the squares that your live 
 
 Distances are used for the view radius, attack radius and spawn radius.  You are given the radii squared in order to avoid floating point numbers and keep to integers.
 
-Distances are calculated using the Euclidean metric, which gives the straight line distance between two points. For two locations \(a\) and \(b\), this can be calculated as follows:
+Distances are calculated using the Euclidean metric, which gives the straight line distance between two points. For two locations $a$ and $b$, this can be calculated as follows:
  
-\[ dr = min(abs(a.row-b.row), \text{ rows}-abs(a.row-b.row)) \]
-\[ dc = min(abs(a.col-b.col), \text{ cols}-abs(a.col-b.col)) \]
-\[ distance(a, b) = \sqrt{{dr}^2 + {dc}^2} \]
+$ dr = min(abs(a.row-b.row), \text{ rows}-abs(a.row-b.row)) $
+$ dc = min(abs(a.col-b.col), \text{ cols}-abs(a.col-b.col)) $
+$ distance(a, b) = \sqrt{{dr}^2 + {dc}^2} $
 
-Two locations \(a\) and \(b\) are considered to be within a distance of \(r\) if \(distance(a, b) \leq r\).
+Two locations $a$ and $b$ are considered to be within a distance of $r$ if $distance(a, b) \leq r$.
