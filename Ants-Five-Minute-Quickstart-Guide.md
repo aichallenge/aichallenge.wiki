@@ -16,7 +16,7 @@ You can sign in by clicking the [Sign In](http://www.ai-contest.com/login.php) l
 
 ## 4. Download a Starter Package 
 
-The starter packages are here.
+The [starter packages are here](starter_packages.php).
 
 At this stage, it doesn't matter which starter package you choose, since we won't be modifying it yet. Choose any starter package, and download it. The starter packages are all ZIP files, and you should now have one of these ZIP files on your computer.
 
