@@ -23,21 +23,10 @@ The roadmap for the next contest iterations are available on the [forums](http:/
         * [[Food Spawning]]
         * [Launch Checklist](https://github.com/aichallenge/aichallenge/issues/labels/launch)
     * Website Content
-        * Ants
-            * [[Ants Problem Description]]
-            * [[Ants Game Specification]]
-                * [[Ants Turns and Phases]]
-                * [[Ants Scoring]]
-                * [[Ants Cutoff Rules]]
-                * [[Ants Ant Spawning]]
-                * [[Ants Food Spawning]]
-                * [[Ants Battle Resolution]]
-                * [[Ants Bot Input]]
-                * [[Ants Bot Output]]
-                * [[Ants Map Format]]
-                * [[Ants Replay Format]]
-                * [[Ants Focus Battle Resolution]]
-            * [[Ants Strategy Guide]]
+        * Home
+            * [[Ants Splash]]
+            * [[Ants Announcement]]
+            * [[Ants]]
         * Getting Started
             * [[Ants Five Minute Quickstart Guide]]
             * Contest Rules
@@ -55,6 +44,21 @@ The roadmap for the next contest iterations are available on the [forums](http:/
                 * [[Ants Tutorial Step 5]]
             * [[Using the Tools]]
                 * [[Using Playgame]]
+        * Ants
+            * [[Ants Problem Description]]
+            * [[Ants Game Specification]]
+                * [[Ants Turns and Phases]]
+                * [[Ants Scoring]]
+                * [[Ants Cutoff Rules]]
+                * [[Ants Ant Spawning]]
+                * [[Ants Food Spawning]]
+                * [[Ants Battle Resolution]]
+                    * [[Ants Focus Battle Resolution]]
+                * [[Ants Bot Input]]
+                * [[Ants Bot Output]]
+                * [[Ants Map Format]]
+                * [[Ants Replay Format]]
+            * [[Ants Strategy Guide]]
 * [[Planet Wars]] - *Fall 2010*
     * [[Planet Wars Game Specification]]
     * [[Planet Wars Strategy idea guide]]
