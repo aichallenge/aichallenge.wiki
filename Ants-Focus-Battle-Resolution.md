@@ -190,19 +190,22 @@ For an ant location $a$, $a$ lives if $|enemies(a)| < |enemies(b)| \forall b \in
 
 Similarly, for an ant location $a$, $a$ dies if $\exists b \in enemies(a) : |enemies(a)| \geq |enemies(b)|$.
 
-Psuedo Code
+Code
 ===========
 
+<div class="tab_sync">
+<div class="tab_content" title="Pseudo">
+```
     // how to check if an ant dies
     for every ant:
         for each enemy in range of ant:
             if (enemies in range of ant) >= (enemies in range of enemy) then
                 the ant dies
                 break out of enemy loop
-
-**Actual Code in Python**
-
-<div class="sync_tab" title="python"></div>
+```
+</div>
+<div class="tab_content" title="Python">
+```python
         # we pre-calculate the number of enemies around each ant to make it faster
 
         # maps ants to nearby enemies
@@ -223,5 +226,7 @@ Psuedo Code
             # ant dies if it is weak as or weaker than an enemy weakness
             if min_enemy_weakness <= weakness:
                 ants_to_kill.append(ant)
-
+```
+</div>
+</div>
 
