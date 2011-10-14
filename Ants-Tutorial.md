@@ -58,14 +58,33 @@ If you saw the preceding output, then everything should be working.
 
 ### Create Test Script
 
-Now, let's create our own script for this tutorial that uses a new map and our own bot.  Create a file called "tutorial.cmd" (or tutorial.sh).
+Now, let's create our own script for this tutorial that uses a new map and our own bot.
 
-    C:\aichallenge>notepad tutorial.cmd
+<div class="tab_sync">
+<div class="tab_content" title="Windows">
 
+Create a file called "tutorial.cmd".
+```
+C:\aichallenge>notepad tutorial.cmd
+```
 Contents:
+```
+@echo off
+python tools\playgame.py "python MyBot.py" "python tools\sample_bots\python\HunterBot.py" --map_file tools\maps\example\tutorial1.map --log_dir game_logs --turns 60 --scenario --food none --player_seed 7 --verbose -e
+```
+</div>
+<div class="tab_content" title="Linux">
 
-    @echo off
-    python tools\playgame.py "python MyBot.py" "python tools\sample_bots\python\HunterBot.py" --map_file tools\maps\example\tutorial1.map --log_dir game_logs --turns 60 --scenario --food none --player_seed 7 --verbose -e
+Create a file called "tutorial.sh".
+```
+user@localhost:~$ gedit tutorial.sh
+```
+Contents:
+```
+python tools/playgame.py "python MyBot.py" "python tools/sample_bots/python/HunterBot.py" --map_file tools/maps/example/tutorial1.map --log_dir game_logs --turns 60 --scenario --food none --player_seed 7 --verbose -e
+```
+</div>
+</div>
 
 * The first 2 options are the names of the bots to run.  We'll be using HunterBot as our opponent.
 * The `--map_file` options specifies the map to use.  This is a simple map with 2 ant hills.
