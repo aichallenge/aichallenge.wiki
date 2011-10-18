@@ -5,7 +5,9 @@ At the start of a game, each bot is passed general parameters about the game, th
 
     type value
 
-All values are integers. The set of parameter types may be added to the spec in the future, but none will be removed once they have been added. Here is the current list of parameters that will be passed to the bots:
+The type of a value is determined by the parameter type. Currently all values, except for `player_seed`, are 32bit signed integers. `player_seed` is a 64bit signed integer. If the bot encounters an unknown parameter it should treat the value as an opaque string and not try to parse it in any way.
+
+The set of parameter types may be added to the spec in the future, but none will be removed once they have been added. Here is the current list of parameters that will be passed to the bots:
 
     "loadtime"       # in milliseconds
     "turntime"       # in milliseconds
@@ -17,7 +19,7 @@ All values are integers. The set of parameter types may be added to the spec in 
     "spawnradius2"   # spawn radius squared
     "player_seed"    # seed for random number generator, useful for reproducing games
 
-All numbers will be 32 bit signed integers (-2147483648 to 2147483647) converted to strings.
+All numbers are a string representation of the number.
 
 Once all parameters have been passed you will receive "ready" on a separate line, at which point you are free to set up for as long as the loadtime specifies.
 
