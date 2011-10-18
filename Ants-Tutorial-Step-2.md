@@ -1,6 +1,17 @@
 Step 2: Gathering Food
 ----------------------
 
+<div class="toc">
+
+0. <a href="ants_tutorial.php">Setting Up</a>
+1. <a href="ants_tutorial_step_1.php">Step 1: Avoiding Collisions</a>
+2. <a href="ants_tutorial_step_2.php">Step 2: Gathering Food</a>
+3. <a href="ants_tutorial_step_3.php">Step 3: Not Blocking Hills</a>
+4. <a href="ants_tutorial_step_4.php">Step 4: Explore the Map</a>
+5. <a href="ants_tutorial_step_5.php">Step 5: Attack the Enemy Hills</a>
+
+</div>
+
 ### The Plan
 
 We need more than 2 ants to win this game and there's food right next to the starting ant!  Let's try and gather it.  We'll need to move an ant right next to a food item to gather it.  We also want to be smart about it.  Did you notice that HunterBot sent all his ants after one food item in the last game?  That seems like it could be inefficient.
