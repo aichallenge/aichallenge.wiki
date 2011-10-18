@@ -1,6 +1,16 @@
 Ants Tutorial
 -------------
 
+<div class="toc">
+
+1. <a href="ants_tutorial_step_1.php">Step 1: Avoiding Collisions</a>
+2. <a href="ants_tutorial_step_2.php">Step 2: Gathering Food</a>
+3. <a href="ants_tutorial_step_3.php">Step 3: Not Blocking Hills</a>
+4. <a href="ants_tutorial_step_4.php">Step 4: Explore the Map</a>
+5. <a href="ants_tutorial_step_5.php">Step 5: Attack the Enemy Hills</a>
+
+</div>
+
 The strategies implemented in the starter packages are only meant to serve as a starting point for making your bot.  In fact, it's almost the worst strategy to use.  The starter packages also come with some useful functions to help you develop a smarter strategy.  This page will walk you through a series of improvements.  With each step that you complete, your bot will get smarter and you should notice your ranking start to rise.
 
 ### Prerequisites
@@ -19,6 +29,7 @@ Create a folder to put both the tools and the starter bot and unzip both files i
     +----tools
         +---mapgen
         +---maps
+        |   +---example
         |   +---maze
         |   +---multi_hill_maze
         |   +---symmetric_random_walk
@@ -33,11 +44,35 @@ Create a folder to put both the tools and the starter bot and unzip both files i
             +---data
             |   +---img
             +---js
-    
-    C:\aichallenge>dir /b
-    ants.py
-    MyBot.py
-    tools
+
+<div class="tab_sync">    
+<div class="tab_content" title="Python">
+```
+C:\aichallenge>dir /b
+ants.py
+MyBot.py
+tools
+```
+</div>
+<div class="tab_content" title="Java">
+```
+C:\aichallenge>dir /b
+AbstractSystemInputParser.java
+AbstractSystemInputReader.java
+Aim.java
+Ants.java
+Bot.java
+Ilk.java
+make.cmd
+Makefile
+Manifest.txt
+MyBot.java
+Order.java
+Tile.java
+tools
+```
+</div>
+</div>
 
 ### Testing
 
@@ -67,11 +102,6 @@ Create a file called "tutorial.cmd".
 ```text
 C:\aichallenge>notepad tutorial.cmd
 ```
-Contents:
-```text
-@echo off
-python tools\playgame.py "python MyBot.py" "python tools\sample_bots\python\HunterBot.py" --map_file tools\maps\example\tutorial1.map --log_dir game_logs --turns 60 --scenario --food none --player_seed 7 --verbose -e
-```
 </div>
 <div class="tab_content" title="Linux">
 
@@ -79,9 +109,29 @@ Create a file called "tutorial.sh".
 ```text
 user@localhost:~$ gedit tutorial.sh
 ```
-Contents:
+After editing the file, make it executable:
+```text
+user@localhost:~$ chmod u+x tutorial.sh
+```
+</div>
+</div>
+
+The contents of the text file will be:
+
+<div class="tab_sync">
+<div class="tab_content" title="Python">
 ```text
 python tools/playgame.py "python MyBot.py" "python tools/sample_bots/python/HunterBot.py" --map_file tools/maps/example/tutorial1.map --log_dir game_logs --turns 60 --scenario --food none --player_seed 7 --verbose -e
+```
+</div>
+<div class="tab_content" title="Java">
+```text
+python tools/playgame.py "java -jar MyBot.jar" "python tools/sample_bots/python/HunterBot.py" --map_file tools/maps/example/tutorial1.map --log_dir game_logs --turns 60 --scenario --food none --player_seed 7 --verbose -e
+```
+
+The java bot needs to be compiled into a jar file for us to use.  You can run the following command to create the file:
+```
+make
 ```
 </div>
 </div>
@@ -100,7 +150,22 @@ python tools/playgame.py "python MyBot.py" "python tools/sample_bots/python/Hunt
 
 Let's run the command and see how the starter bot does.
 
-    C:\aichallenge>tutorial.cmd
+<div class="tab_sync">
+<div class="tab_content" title="Windows">
+```
+C:\aichallenge>tutorial
+```
+</div>
+<div class="tab_content" title="Linux">
+```
+user@localhost:~$ ./tutorial.sh
+```
+</div>
+</div>
+
+You should see the following output:
+
+```
     running for 60 turns
                       ant_count c_turns climb? cutoff food r_turn ranking_bots s_alive s_hills score  w_turn winning
     turn    0 stats:   [1,1,0]     0    [1,1]    -     18    0        None      [1,1]   [1,1]  [1,1]   0     None
@@ -116,12 +181,13 @@ Let's run the command and see how the starter bot does.
     score 1 3
     status eliminated survived
     playerturns 8 8
+```
 
-Only 8 turns.  It looks like player 0 (that's us) got eliminated.  A browser should have opened up to show you the game.
+The game only ran for 8 turns, which is very fast.  It looks like player 0 (that's us) got eliminated.  A browser should have launched to show you the game in the visualizer.
 
     # [ { "embedded": true }, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.0.replay" ]
 
-You can see the starter bot's strategy is so horrible, it kills itself by colliding 2 ants.  That will be our first improvement
+You can see the starter bot's strategy is so horrible, it kills itself by colliding 2 ants.  That will be our first improvement.
 
 ### Next
 
