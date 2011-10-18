@@ -6,7 +6,7 @@ This contest originally was held at University of Waterloo, organized by the Com
 Google helps us out by sponsoring the contest, and helps us to spread the word at other universities around the world so that more people can take part.
 
 ### Where can I see some strategy ideas?
-Check out the <a href="/resources.php">articles and tutorials section</a>, where you will find a couple strategy guides, as well as the <a href="/forums/">forums</a>.
+Check out the <a href="/strategy_guide.php">strategy guide</a>, where you will find a couple strategy guides, as well as the <a href="/forums/">forums</a>.
 
 ### Can we have more source files than the ones that ones in the starter package? How does the auto-compile work?
 You have to submit any and all source files that your entry requires in order to run. You can have as many source files as you want, as long as they're all in the same language and they're all in the same directory. The auto-compile script looks at which files you submitted to auto-detect the language that you're using, identifies all the source files you submitted, compiles each one, then links them together. Post to the forums if you need any help, and we'll be glad to address your specific case.
