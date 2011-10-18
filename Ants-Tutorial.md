@@ -3,6 +3,7 @@ Ants Tutorial
 
 <div class="toc">
 
+0. <a href="ants_tutorial.php">Setting Up</a>
 1. <a href="ants_tutorial_step_1.php">Step 1: Avoiding Collisions</a>
 2. <a href="ants_tutorial_step_2.php">Step 2: Gathering Food</a>
 3. <a href="ants_tutorial_step_3.php">Step 3: Not Blocking Hills</a>
