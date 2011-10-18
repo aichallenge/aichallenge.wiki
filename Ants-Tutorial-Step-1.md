@@ -1,6 +1,17 @@
 Step 1: Avoiding collisions
 ---------------------------
 
+<div class="toc">
+
+0. <a href="ants_tutorial.php">Setting Up</a>
+1. <a href="ants_tutorial_step_1.php">Step 1: Avoiding Collisions</a>
+2. <a href="ants_tutorial_step_2.php">Step 2: Gathering Food</a>
+3. <a href="ants_tutorial_step_3.php">Step 3: Not Blocking Hills</a>
+4. <a href="ants_tutorial_step_4.php">Step 4: Explore the Map</a>
+5. <a href="ants_tutorial_step_5.php">Step 5: Attack the Enemy Hills</a>
+
+</div>
+
 ### The Plan
 
 In order to prevent collisions, we will need to do a few things:
