@@ -65,7 +65,7 @@ Let's run the bot again and see how we do.
 
 Here is the replay:
 
-    # [ {}, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.2.replay" ]
+    # [ { "embedded": true }, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.2.replay" ]
 
 Hey, we did pretty good!  All the food that we could see was picked up.  If you look closely at the replay, you can see we still have 3 ants in the hive that can't spawn.  Oops, we better take care of that.  If ants can't get out, they can't help us win.
 
