@@ -11,16 +11,29 @@ In order to prevent collisions, we will need to do a few things:
 
 ### The Implementation
 
-To track information about where ants are moving, we are going to use a dictionary (a.k.a. hashmap, association array, javascript object).  Each key of the dictionary will be a location and each value will be the ant that is moving to that location.  A location will be a tuple (a.k.a. list, array) of values, the row and column of the map.  We can then check the list before making a move to ensure we don't move 2 ants to the same spot.  Every time we move an ant, we need to be sure to update the list.
+<div class="tab_sync">
+<div class="tab_content" title="Python">
 
-This check will come in handy later in the tutorial, so we will make a function to do moves for us and do the check in that function.  It will return a boolean (true or false) to let us know if the move worked.
+To track information about where ants are moving, we are going to use a dictionary.  It is a data structure that will store locations, and then allow us to check if a location has already been stored.  Each key of the dictionary will be a location we are moving to and each value will be the ant location that is moving to the new location.  A location will be a tuple of values consisting of the row and column of the map location.  We can then check the dictionary before making a move to ensure we don't move 2 ants to the same spot.  Every time we move an ant, we need to be sure to update the list.
+
+This check will come in handy later in the tutorial, so we will make a function to attempt moves and check to make sure the move is to an empty location.  It will return a boolean (true or false) to let us know if the move worked.
+
+</div>
+<div class="tab_content" title="Java">
+
+To track information about where ants are moving, we are going to use a HashMap.  It is a data structure that will store locations, and then allow us to check if a location has already been stored.  Each key and value of the HashMap will be a Tile object.  A Tile object is the row and column of a location on the map.  The key will be the new location to move to and the value will be the location of the ant moving to the new location.  We can then check the HashMap before making a move to ensure we don't move 2 ants to the same spot.  Every time we move an ant, we need to be sure to update the HaspMap.
+
+This check will come in handy later in the tutorial, so we will make a function to attempt moves and check to make sure the move is to an empty location.  It will return a boolean (true or false) to let us know if the move worked.
+
+</div>
+</div>
 
 ### The Code
 
 We'll trim down the starter bots comments and put the new code in:
 
-<div class="sync">
-<div class="tab" title="Python">
+<div class="tab_sync">
+<div class="tab_content" title="Python">
 ```python
     def do_turn(self, ants):
         # track all moves, prevent collisions
@@ -41,18 +54,57 @@ We'll trim down the starter bots comments and put the new code in:
                 if do_move_direction(ant_loc, direction):
                     break
 ```
-</div>
-</div>
 
 *(Note: Make sure you get the indentation correct.  In Python, indentation determines the code blocks or scope, so it has to be correct.)*
 
-The `do_move_direction` takes an ant location (a tuple of (row, col) ) and a direction ( 'n', 'e', 's' or 'w' ) and tries to perform the move.  This function is located inside a class method (which is also a function) and is okay to do in python.  (If you are writing in another language, you may need put the function somewhere else.)  We are using some predefined functions from the starter bot to help us:
+The `do_move_direction` takes an ant location (a tuple of (row, col) ) and a direction ( 'n', 'e', 's' or 'w' ) and tries to perform the move.  This function is located inside a class method (which is also a function) and is okay to do in python.  We are using some predefined functions from the starter bot to help us:
 
 * `ants.destination` takes a location and a direction and returns the destination location for us.  It takes care of the map wrapping around so we don't have to worry about it.
 
 * `ants.unoccupied` takes a location and let's us know if we can move there.  This is better than the previous `ants.passable` because it will not allow us to step on food or other ants.
 
 The `orders` dictionary is used to track what moves we have issued.  In the if statement we have `new_loc not in orders` which will check the dictionary keys for us and help prevent collisions.
+</div>
+<div class="tab_content" title="Java">
+```java
+    public boolean doMoveDirection(Ants ants, HashMap<Tile, Tile> orders, Tile antLoc, Aim direction) {
+        // Track all moves, prevent collisions
+        Tile newLoc = ants.getTile(antLoc, direction);
+        if (ants.getIlk(newLoc).isUnoccupied() && !orders.containsKey(newLoc)) {
+            ants.issueOrder(antLoc, direction);
+            orders.put(newLoc, antLoc);
+            return true;
+        } else {
+            return false;
+        }
+    }
+    
+    @Override
+    public void doTurn() {
+        HashMap<Tile, Tile> orders = new HashMap<Tile, Tile>();
+        Ants ants = getAnts();
+        for (Tile myAnt : ants.getMyAnts()) {
+            for (Aim direction : Aim.values()) {
+                if (doMoveDirection(ants, orders, myAnt, direction)) {
+                    break;
+                }
+            }
+        }
+    }
+```
+
+The `doMoveDirection` function takes an ant location (a Tile object ) and a direction ( an Aim object of N, E, S or W ) and tries to perform the move.  This function is located outside the `doTurn` function, so we need to pass in the Ants object and our orders HashMap.  We are using some predefined functions from the starter bot to help us:
+
+* `ants.getTile(Tile, Aim)` takes a location (Tile object) and a direction (Aim object) and returns the destination location (Tile object) for us.  It takes care of the map wrapping around so we don't have to worry about it.
+
+* `ants.getIlk(Tile)` takes a location (Tile object) and returns the Ilk (a fancy word for type or kind).  We then call the `isUnoccupied()` function of the Ilk object to see if it is free to move to.
+
+* `Ilk.isUnoccupied` takes a location and let's us know if we can move there.  This is better than the previous `Ilk.isPassable` because it will not allow us to step on food or other ants.
+
+The `orders` HashMap is used to track what moves we have issued.  In the if statement we have `!orders.containsKey(newLoc)` which will check the HashMap keys for us and help prevent collisions.
+</div>
+</div>
+
 
 ### The Results
 
