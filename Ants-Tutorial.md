@@ -152,12 +152,12 @@ Let's run the command and see how the starter bot does.
 
 <div class="tab_sync">
 <div class="tab_content" title="Windows">
-```
+```text
 C:\aichallenge>tutorial
 ```
 </div>
 <div class="tab_content" title="Linux">
-```
+```text
 user@localhost:~$ ./tutorial.sh
 ```
 </div>
