@@ -55,7 +55,7 @@ The "replaydata" field is an object made up of a list of all ants in the game, t
 * *attackradius2 \<number\>* The squared attack radius.
 * *spawnradius2 \<number\>* The squared spawn radius.
 * *\<parameter name\> \<value\>* Other parameters can have arbitrary names and are meant for an easy extension of the format.
-* *map \<object\>* This object contains the map.
+* *map &lt;object&gt;* This object contains the map.
     * *rows \<number\>* The number of rows in the map.
     * *cols \<number\>* The number of columns in the map.
     * *data \<array\>* An array of strings, one for each row. Every string in the array must contain as many characters as there are columns. The used characters in maps are: . = land, % = water, * = food. If a player has a starting ant, instead of '.' the map will show a letter from 'a' to 'z' = player 1 to 26. These spawns and the food locations are not authorative for the visualizer, but can be used as a preview in a replay browser application. That said a visualizer should assume all squares to be land if their character is not '%'.
