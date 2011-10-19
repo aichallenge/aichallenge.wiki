@@ -183,4 +183,4 @@ The following conditions will cause the game to end:
 
 # More Information
 
-If you have a question about the game mechanics, you may ask in the [http://ai-contest.com/forum/](forums), in the #aichallenge IRC channel on Freenode, or go straight to the contest's [https://github.com/amstan/aichallenge](source code).
+If you have a question about the game mechanics, you may ask in the [http://aichallenge.org/forum/](forums), in the #aichallenge IRC channel on Freenode, or go straight to the contest's [https://github.com/amstan/aichallenge](source code).

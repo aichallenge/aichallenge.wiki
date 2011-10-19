@@ -11,7 +11,7 @@ api_get_task
 The worker will request a task.
 
     // get request
-    http://ai-contest.com/api_get_task.php?api_key=<string>
+    http://aichallenge.org/api_get_task.php?api_key=<string>
 
 A task can be one of the following:
 
@@ -40,7 +40,7 @@ api_get_submission
 ------------------
 
     // get request
-    http://ai-contest.com/api_get_submission.php?api_key=<string>&submission_id=<number>
+    http://aichallenge.org/api_get_submission.php?api_key=<string>&submission_id=<number>
 
     // get response
     Content-type: application/x-compressed
@@ -48,7 +48,7 @@ api_get_submission
 To ensure the file was downloaded entirely, the worker should issue a second request for the hash of the file and compare it with the results of submission_hash.py.
 
     // get request
-    http://ai-contest.com/api_get_submission_hash.php?api_key=<string>&submission_id=<number>
+    http://aichallenge.org/api_get_submission_hash.php?api_key=<string>&submission_id=<number>
 
     // get response
     { 'hash': <string> } // hash of submission using submission_hash.py
@@ -58,7 +58,7 @@ map_files
 
 Maps do not need an api_key to access and will be available at:
 
-    http://ai-contest.com/maps/<string>
+    http://aichallenge.org/maps/<string>
 
 Post Requests
 =============
@@ -69,7 +69,7 @@ api_compile_result
 ------------------
 
     // post request
-    http://ai-contest.com/api_compile_result.php?api_key=<string>
+    http://aichallenge.org/api_compile_result.php?api_key=<string>
     { 'post_id': <number>,
       'submission_id': <number>,
       'status_id': <number>,
@@ -84,7 +84,7 @@ api_record_game
 After completing a game, the worker will pass the following info to the manager:
 
     // post request
-    http://ai-contest.com/api_game_result.php?api_key=<string>
+    http://aichallenge.org/api_game_result.php?api_key=<string>
     { 'post_id': <number>,
       'matchup_id': <number>,
       'player_info': [ { 'errors': <string>,   // invalid, unparsable, etc...
@@ -101,7 +101,7 @@ After completing a game, the worker will pass the following info to the manager:
 If there is an error setting up or running the game, the worker will pass the following:
 
     // post request
-    http://ai-contest.com/api_game_result.php?api_key=<string>
+    http://aichallenge.org/api_game_result.php?api_key=<string>
     { 'post_id': <number>,
       'matchup_id': <number>,
       'error': <string> }

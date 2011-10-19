@@ -75,4 +75,4 @@ There's probably a lot more that can be done.  Here are a few ideas:
 
 ### Next
 
-* Check out the <a href="http://ai-contest.com/forums/">forums</a> or <a href="irc://irc.freenode.org/aichallenge">IRC</a> <a href="http://webchat.freenode.net/?channels=aichallenge&uio=d4">(webclient)</a> to discuss more ideas with the other contestants
+* Check out the <a href="http://aichallenge.org/forums/">forums</a> or <a href="irc://irc.freenode.org/aichallenge">IRC</a> <a href="http://webchat.freenode.net/?channels=aichallenge&uio=d4">(webclient)</a> to discuss more ideas with the other contestants

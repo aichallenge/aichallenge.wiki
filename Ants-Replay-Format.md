@@ -13,9 +13,9 @@ Replays you can download from servers are likely the storage format which is rep
         "playerstatus": ["timeout", "crash", "Some other message"],
         "submitids": [6, 3, 7],
         "user_ids": [94, 813, 39],
-        "user_url": "http://ai-contest.com/profile.php?user_id=~",
+        "user_url": "http://aichallenge.org/profile.php?user_id=~",
         "game_id": "12345",
-        "game_url": "http://ai-contest.com/ants/visualizer.php?game_id=~",
+        "game_url": "http://aichallenge.org/ants/visualizer.php?game_id=~",
         "replayformat": "json",
         "replaydata": {
             "revision": 2,

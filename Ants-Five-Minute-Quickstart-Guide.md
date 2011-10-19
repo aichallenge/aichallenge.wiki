@@ -4,7 +4,7 @@ This five-minute quickstart guide will guide you through the steps to get your n
 
 ## 1. Create an Account  
 
-Create an account by filling out the [signup form](http://www.ai-contest.com/register.php) .
+Create an account by filling out the [signup form](http://aichallenge.org/register.php) .
 
 ## 2. Activate Your Account
 
@@ -12,7 +12,7 @@ Once your account is created, you must activate it by clicking the link in the c
 
 ## 3. Sign in to the Website
 
-You can sign in by clicking the [Sign In](http://www.ai-contest.com/login.php) link at the top of the website.
+You can sign in by clicking the [Sign In](http://aichallenge.org/login.php) link at the top of the website.
 
 ## 4. Download a Starter Package 
 
@@ -22,7 +22,7 @@ At this stage, it doesn't matter which starter package you choose, since we won'
 
 ## 5. Submit the Starter Package
 
-Don't bother unzipping or modifying the starter package you just downloaded. Make sure that you're [signed in](http://www.ai-contest.com/login.php) to the website, visit the [Upload Your Code](http://www.ai-contest.com/submit.php) page, and submit the starter package (ZIP file) that you just downloaded.
+Don't bother unzipping or modifying the starter package you just downloaded. Make sure that you're [signed in](http://aichallenge.org/login.php) to the website, visit the [Upload Your Code](http://aichallenge.org/submit.php) page, and submit the starter package (ZIP file) that you just downloaded.
 
 ## 6. You're Done!
 
