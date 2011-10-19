@@ -69,7 +69,7 @@ The roadmap for the next contest iterations are available on the [forums](http:/
 * Next Contests
     * [[Game Criteria]]
     * [[Game Ideas]]
-    * Feel free to suggest more in the [Suggestions Forum](http://aichallenge.org/forum/viewforum.php?f=21)
+    * Feel free to suggest more in the [Suggestions Forum](http://aichallenge.org/forums/viewforum.php?f=21)
 
 ## Misc
 * [[How to Contribute]]

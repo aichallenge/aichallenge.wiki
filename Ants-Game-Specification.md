@@ -6,4 +6,4 @@ It is still alright, in fact highly encouraged, for people to share strategy ide
 
 ### More Information
 
-If you have a question about the game mechanics, you may ask in the [forums](http://aichallenge.org/forum/), in the #aichallenge IRC channel on Freenode, or go straight to the contest's [source code](https://github.com/aichallenge/aichallenge).
+If you have a question about the game mechanics, you may ask in the [forums](http://aichallenge.org/forums/), in the #aichallenge IRC channel on Freenode, or go straight to the contest's [source code](https://github.com/aichallenge/aichallenge).
