@@ -32,7 +32,6 @@ Since you've submitted an entry, your name will soon appear on the global leader
 
 Now that you've submitted your first basic working entry, it's time to get your hands dirty, and start customizing your own strategy. Here are some places to look for guidance as you move forward on your quest to the top of the leaderboard!
 
-Using the Visualizer: watch two of the sample bots play against each other on your own computer.
-Starting Your Own Bot
-More Articles and Tutorials
-Forums (See especially the Strategy section)
+* [Tutorial to help you on your way](/ants_tutorial.php)
+* [Using the Tools](/using_the_tools.php)
+* [Forums](/forums/) (See especially the Strategy section)
