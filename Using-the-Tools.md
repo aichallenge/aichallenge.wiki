@@ -7,7 +7,7 @@ If you have any trouble with this tutorial, please complain on the [forums](http
 ## Getting the Tools
 
 Download the tools for [Windows](/tools.zip) or [Linux/MacOS](/tools.tar.bz2). And if you haven't done so already, download a [starter package](/starter_packages.php).
-Unzip the packages in a location of your choice. Since we will be using a command-line terminal in this tutorial, it is better to choose a location that is easy to find using a terminal.
+Unzip the packages in a location of your choice. Since we will be using a command-line terminal in this tutorial, it is better to choose a location that is easy to find using a terminal. The tools also need python 2.6+ in order to run. On Linux or MacOS an appropriate version is probably already installed. On Windows you will probably need to install [Python](http://python.org/download/releases/2.7.2/).
 
 ## Watch Bots Fight
 
