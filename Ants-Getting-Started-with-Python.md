@@ -157,4 +157,4 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 The `dir()` function tells us everything that is in the `prime` namespace that we imported.  You can see our own functions along with the other function we imported.
 
-Now that you are familiar with Python, you should head over to the Ants Tutorial
+Now that you are familiar with Python, you should head over to the <a href="ants_tutorial.php">Ants Tutorial</a>
