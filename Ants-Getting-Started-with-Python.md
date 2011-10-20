@@ -1,8 +1,8 @@
 Getting Started with Python
 ---------------------------
 
-* Python Official Home Page: http://www.python.org/
-* Python Setup and Usage: http://docs.python.org/using/index.html
+* [Python Official Home Page](http://www.python.org/)
+* [Python Setup and Usage](http://docs.python.org/using/index.html)
 
 Python is a high level programming language.  It uses indentation for block delimiters.  Python has two currently active versions: 2.7.x and 3.2.x.  Version 3 is not backwards compatible with version 2.  (There are some tricks you can do to make code run with both versions, but for the contest, you should pick one or the other.)
 
@@ -11,10 +11,7 @@ Python is pre-installed on most Linux distributions and on Mac OSX, but you prob
 <div class="tab_sync">
 <div class="tab_content" title="Windows">
 
-* Download the latest version at:
-
-  http://www.python.org/download/
-
+* [Download](http://www.python.org/download/) the latest version from the Python site.
 * Select the windows installer for either version 2.7.2 or 3.2.2.  Select the X86-64 version if you have a 64-bit computer.
 * Run the installer and select all the defaults.  You should have the python executable at C:\Python27\python.exe or C:\Python32\python.exe
 * Add C:\Python27 or C:\Python32 to your path.
@@ -49,7 +46,7 @@ or:
     
 ### Install or upgrade
 
-http://www.python.org/download/
+[Download Python](http://www.python.org/download/)
 
 Download the Mac OSX python .dmg file.  Open up the file and drag the program to your applications folder.
 
@@ -97,7 +94,7 @@ ite', 'isinf', 'isnan', 'ldexp', 'lgamma', 'log', 'log10', 'log1p', 'modf', 'pi'
 
 ### Python Program
 
-Let's create a python program to produce prime numbers using the http://en.wikipedia.org/wiki/Sieve_of_Eratosthenes:
+Let's create a python program to produce prime numbers using the [Sieve of Eratosthenes](http://en.wikipedia.org/wiki/Sieve_of_Eratosthenes):
 
     C:\>notepad prime.py
 
