@@ -1,7 +1,8 @@
 Getting Started with Python
 ---------------------------
 
-http://www.python.org/
+* Python Official Home Page: http://www.python.org/
+* Python Setup and Usage: http://docs.python.org/using/index.html
 
 Python is a high level programming language.  It uses indentation for block delimiters.  Python has two currently active versions: 2.7.x and 3.2.x.  Version 3 is not backwards compatible with version 2.  (There are some tricks you can do to make code run with both versions, but for the contest, you should pick one or the other.)
 
