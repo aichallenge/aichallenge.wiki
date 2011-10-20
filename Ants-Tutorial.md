@@ -145,7 +145,7 @@ make
 * The `--food none` option allows us to turn off the food spawning during the game.  Again, it will be off just for this tutorial.
 * The `--player_seed` option ensures that you can get the same game results as in the tutorial.  HunterBot will use this value to initialize the random number generator, so it will always do the same thing.  *(Note: if you want your bot to be able to replay games for debugging, you'll want to implement this as well.)*
 * The `--verbose` option will print a running total of game stats so we can watch the progress as the game is played.
-* The `--e` option will output any bot errors to the console, so if you make a mistake during the tutorial you can see what the error message is.
+* The `-e` option will output any bot errors to the console, so if you make a mistake during the tutorial you can see what the error message is.
 
 (Both HunterBot and the tutorial bot we will be making are deterministic, meaning if you give them the same input, they will produce the same set of moves.  This means if you follow along exactly, you should see the tutorial games play out exactly the same on your machine.)
 
