@@ -61,7 +61,7 @@ Let's run the bot again and see how we do.
 
 Here is the replay:
 
-    # [ { "embedded": true }, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.4.replay" ]
+    # [ { "embedded": true, "game": "4 - Exploring the Map" }, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.4.replay" ]
 
 Look at that, we got all the food!  Our ants are now roaming around the map so that they can see everything.  Unfortunately we haven't taken out the enemy hill yet, so let's work on that next.
 
