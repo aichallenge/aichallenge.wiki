@@ -135,7 +135,7 @@ Let's run the bot again and see how we do.
 
 Here is the replay:
 
-    # [ { "embedded": true, "game": "1 - avoiding collisions" }, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.1.replay" ]
+    # [ { "embedded": true, "game": "1 - Avoiding collisions" }, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.1.replay" ]
 
 Better, but still not good.  One lone ant got out and got to fight with HunterBot.  We didn't suicide, and that's an improvement.  Plus, we created a helper function that will come in handy later.
 
