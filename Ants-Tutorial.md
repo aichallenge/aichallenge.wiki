@@ -16,7 +16,7 @@ The strategies implemented in the starter packages are only meant to serve as a 
 
 ### Prerequisites
 
-For this tutorial, we will be using the Python starter package.  In order to use python, you must have a python interpreter downloaded and installed on your machine.  See <a href="http://docs.python.org/using/index.html">Python Setup and Usage</a> for details on installing python.
+For this tutorial, we will be using the Python starter package.  In order to use python, you must have a python interpreter downloaded and installed on your machine.  See <a href="getting_started_with_python.php">Getting Started with Python</a>.
 
 You'll also want to download the <a href="using_the_tools.php">tools</a> and install them on your machine.
 
