@@ -17,7 +17,6 @@ The game is turn-based. The map is a grid of squares that wraps around at the ed
 Each ant can only see the area around it, so bots will not start with a full view of the map.  Each turn the bot will be given the following information for all squares that are visible to its ants:
 
 * a list of **water** squares, that have not been seen before
-* a list of **land** squares, that have not been seen before
 * a list of **ants**, including the owner
 * a list of **food**
 * a list of **hills**, including the owner
