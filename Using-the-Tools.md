@@ -9,6 +9,8 @@ If you have any trouble with this tutorial, please complain on the [forums](http
 Download the tools for [Windows](/tools.zip) or [Linux/MacOS](/tools.tar.bz2). And if you haven't done so already, download a [starter package](/starter_packages.php).
 Unzip the packages in a location of your choice. Since we will be using a command-line terminal in this tutorial, it is better to choose a location that is easy to find using a terminal. The tools also need python 2.6+ in order to run. On Linux or MacOS an appropriate version is probably already installed. On Windows you will probably need to install [Python](http://python.org/download/releases/2.7.2/).
 
+**Note: The tools come with the game engine written in python.  You will need to install a python interpreter to run the game engine regardless of which language you are programming in.**
+
 ## Watch Bots Fight
 
 You can watch a set of bots fight by executing `play_one_game.cmd` for Windows, or `play_one_game.sh` for Unix based systems.  (For Unix issue `./play_one_game.sh` since it will probably not be in your $PATH.)
