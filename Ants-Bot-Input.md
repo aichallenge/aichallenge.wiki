@@ -48,9 +48,9 @@ The end of input for a turn is indicated by receiving "go" on its own line.
 
 You are always passed information as though you are player zero, the first enemy you see always appears as player one, and so on. This helps to ensure that you do not know how many players started in the game.
 
-Information about a water square will only be sent the first turn in which it is visible by one of your live ants (to reduce the amount of data transferred). You will be given information about removing food for a visible square that contained food the last time you saw it and that currently does not contain food.
+Information about a water square will only be sent the first turn in which it is visible by one of your live ants (to reduce the amount of data transferred).
 
-You will be passed information for live ants and food squares every turn they are within sight of one of your live ants. 
+You will be passed information for live ant, food and hill squares every turn they are within sight of one of your live ants. Food and hills do not move.  They will be sent every turn.  If a food is gathered or a hill is razed out of your view radius, you will not be notified.  When your ant move back into range it will not receive any info about missing food or razed hills.
 
 Information is given for ants that died during the collision or battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
 
@@ -67,7 +67,7 @@ Information is given for ants that died during the collision or battle resolutio
     m ....................
     m ....................
     m .....*..............
-    m ......%..b..........
+    m ......%..b..1.......
     m ....................
     m ....................
     m ........aa..........
@@ -101,6 +101,7 @@ Below is sample input for player 'a' in the above game:
     a 7 9 1 
     a 10 8 0
     a 10 9 0
+    h 7 12 1
     go  
 
     end
