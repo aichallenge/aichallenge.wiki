@@ -27,7 +27,7 @@ Before submitting your bot to the main website, please make sure that your bot d
 
 ## Submit Your Code Online
 
-When you submit your code on the Google AI Challenge website, it automatically starts playing against bots submitted by other people from around the world. Within a few minutes, your name will show up in the global rankings. You can submit your bot many times before the deadline.
+When you submit your code on the AI Challenge website, it automatically starts playing against bots submitted by other people from around the world. Within a few minutes, your name will show up in the global rankings. You can submit your bot many times before the deadline.
 
 Before submitting your code, you must create a .zip file that contains all your code. It's recommended that you only put code files into this zip file. On Windows, open the folder where your code is, hold the Ctrl key, then click all the .java files. Once all the .java files are selected, you can put them into a .zip file by right-clicking one of them, and from the context menu selecting "Send To" then "Compressed File". Your main code file MUST be called MyBot.java (or MyBot.cc, MyBot.py, etc).
 
