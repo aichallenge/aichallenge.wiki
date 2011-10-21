@@ -1,3 +1,5 @@
+## Strategy Guide
+
 This page is intended to give you a few ideas for climbing the ranks in the leaderboard. In order to minimize the size of examples, it is assumed that the edges are not wrapped for any of the examples.
 
 ## Pathfinding
