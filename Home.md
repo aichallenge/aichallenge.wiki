@@ -50,6 +50,7 @@ The roadmap for the next contest iterations are available on the [forums](http:/
                 * [[Ants Turns and Phases]]
                 * [[Ants Scoring]]
                 * [[Ants Cutoff Rules]]
+                * [[Ants Food Harvesting]]
                 * [[Ants Ant Spawning]]
                 * [[Ants Food Spawning]]
                 * [[Ants Battle Resolution]]
