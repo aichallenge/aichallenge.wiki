@@ -3,7 +3,7 @@ Starter bots should be written with the following philosophy in mind:
 The objective of the starter bots should be to be as helpful as possible for beginners who may not be able to do their own rewrite.  It should also showcase good readable design and best practices for the language.
 
 Starter Bot Logic
------------------* 
+-----------------
 
 See [[Ant Bot Input Output]] for specifics of parsing and issuing orders.
 
