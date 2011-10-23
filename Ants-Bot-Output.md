@@ -56,4 +56,4 @@ Food will also block an ants movement.  This can happen if food spawns next to a
 
 ### Collisions
 
-You can order 2 ants to the same space.  If you do this, both ants will die.  You can be on the same space as an enemy.  This can happen if an ant spawns next to an enemy.  (You might also be close to losing your hill!)
+You can order 2 ants to the same space.  If you do this, both ants will die.  You can order your ant to go to the same space as an enemy ant, both ants will die before the attack radius is considered.  This can happen if an ant spawns near an enemy.  (You might also be close to losing your hill if enemies are right next to where you spawn!)
