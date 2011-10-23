@@ -32,7 +32,7 @@ This check will come in handy later in the tutorial, so we will make a function 
 </div>
 <div class="tab_content" title="Java">
 
-To track information about where ants are moving, we are going to use a HashMap.  It is a data structure that will store locations, and then allow us to check if a location has already been stored.  Each key and value of the HashMap will be a Tile object.  A Tile object is the row and column of a location on the map.  The key will be the new location to move to and the value will be the location of the ant moving to the new location.  We can then check the HashMap before making a move to ensure we don't move 2 ants to the same spot.  Every time we move an ant, we need to be sure to update the HaspMap.
+To track information about where ants are moving, we are going to use a HashSet.  It is a data structure that will store locations, and then allow us to check if a location has already been stored.  Each element of the HashSet will be a Tile object.  A Tile object is the row and column of a location on the map.  We can check the HashSet before making a move to ensure we don't move 2 ants to the same spot.  Every time we move an ant, we need to be sure to update the HashSet.
 
 This check will come in handy later in the tutorial, so we will make a function to attempt moves and check to make sure the move is to an empty location.  It will return a boolean (true or false) to let us know if the move worked.
 
@@ -78,12 +78,13 @@ The `orders` dictionary is used to track what moves we have issued.  In the if s
 </div>
 <div class="tab_content" title="Java">
 ```java
-    public boolean doMoveDirection(Ants ants, HashMap<Tile, Tile> orders, Tile antLoc, Aim direction) {
+    public boolean doMoveDirection(Set<Tile> reservedTiles, Tile antLoc, Aim direction) {
+        Ants ants = getAnts();
         // Track all moves, prevent collisions
         Tile newLoc = ants.getTile(antLoc, direction);
-        if (ants.getIlk(newLoc).isUnoccupied() && !orders.containsKey(newLoc)) {
+        if (ants.getIlk(newLoc).isUnoccupied() && !reservedTiles.contains(newLoc)) {
             ants.issueOrder(antLoc, direction);
-            orders.put(newLoc, antLoc);
+            reservedTiles.add(newLoc);
             return true;
         } else {
             return false;
@@ -92,11 +93,11 @@ The `orders` dictionary is used to track what moves we have issued.  In the if s
     
     @Override
     public void doTurn() {
-        HashMap<Tile, Tile> orders = new HashMap<Tile, Tile>();
+        Set<Tile> reservedTiles = new HashSet<Tile>();
         Ants ants = getAnts();
         for (Tile myAnt : ants.getMyAnts()) {
             for (Aim direction : Aim.values()) {
-                if (doMoveDirection(ants, orders, myAnt, direction)) {
+                if (doMoveDirection(reservedTiles, myAnt, direction)) {
                     break;
                 }
             }
@@ -104,7 +105,7 @@ The `orders` dictionary is used to track what moves we have issued.  In the if s
     }
 ```
 
-The `doMoveDirection` function takes an ant location (a Tile object ) and a direction ( an Aim object of N, E, S or W ) and tries to perform the move.  This function is located outside the `doTurn` function, so we need to pass in the Ants object and our orders HashMap.  We are using some predefined functions from the starter bot to help us:
+The `doMoveDirection` function takes an ant location (a Tile object) and a direction (an Aim object of N, E, S or W) and tries to perform the move.  This function is located outside the `doTurn` function, so we need to pass in our reserved tiles HashSet.  We are using some predefined functions from the starter bot to help us:
 
 * `ants.getTile(Tile, Aim)` takes a location (Tile object) and a direction (Aim object) and returns the destination location (Tile object) for us.  It takes care of the map wrapping around so we don't have to worry about it.
 
@@ -112,7 +113,7 @@ The `doMoveDirection` function takes an ant location (a Tile object ) and a dire
 
 * `Ilk.isUnoccupied` takes a location and let's us know if we can move there.  This is better than the previous `Ilk.isPassable` because it will not allow us to step on food or other ants.
 
-The `orders` HashMap is used to track what moves we have issued.  In the if statement we have `!orders.containsKey(newLoc)` which will check the HashMap keys for us and help prevent collisions.
+The `reservedTiles` HashSet is used to track what moves we have issued.  In the if statement we have `!reservedTiles.contains(newLoc)` which will check the HashSet for us and help prevent collisions.
 </div>
 </div>
 
