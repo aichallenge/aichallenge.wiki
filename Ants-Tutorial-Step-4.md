@@ -1,6 +1,17 @@
 Step 4: Exploring the Map
 ---------------------------
 
+<div class="toc">
+
+*   <a href="ants_tutorial.php">Setting Up</a>
+*   <a href="ants_tutorial_step_1.php">Step 1: Avoiding Collisions</a>
+*   <a href="ants_tutorial_step_2.php">Step 2: Gathering Food</a>
+*   <a href="ants_tutorial_step_3.php">Step 3: Not Blocking Hills</a>
+*   <a href="ants_tutorial_step_4.php">Step 4: Explore the Map</a>
+*   <a href="ants_tutorial_step_5.php">Step 5: Attack the Enemy Hills</a>
+
+</div>
+
 ### The Plan
 
 If ants can't see any food, they just sit there doing nothing.  HunterBot does this too.  We need a way to get our ants to look for more food.  If we can track all of the locations we haven't seen yet, then we can send free ants to go scout that location.  If they find more food, then the food gathering code should kick in.
