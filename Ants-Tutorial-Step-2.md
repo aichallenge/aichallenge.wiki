@@ -44,9 +44,7 @@ Create the following function after the `do_move_direction` function:
                 if do_move_direction(loc, direction):
                     targets[dest] = loc
                     return True
-                    break
-            else:
-                return False
+            return False
 
 The `targets` dictionary tracks our food targets and ants.  We are using another starter bot function to help us:
 
