@@ -28,23 +28,28 @@ To track information about which food item is already being gathered by an ant, 
 </div>
 <div style="tab_content" title="Java">
 
-To track information about which food item is already being gathered by an ant, we'll need another data structure to store location information.  We'll use a HashMap this time, so we can store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.
+To track information about which food item is already being gathered by an ant, we'll need another data structure to store location information.  We'll use a HashMap this time, so we can store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.  The new Route class will store a start and end location, so we can put pair into other data structures.  The TreeMap data structure will help us sort the list of unique routes by distance.
 
 </div>
 </div>
 
 ### The Code
 
+<div style="tab_sync">
+<div style="tab_content" title="Python">
+
 Create the following function after the `do_move_direction` function:
 
-        targets = {}
-        def do_move_location(loc, dest):
-            directions = ants.direction(loc, dest)
-            for direction in directions:
-                if do_move_direction(loc, direction):
-                    targets[dest] = loc
-                    return True
-            return False
+```python
+    targets = {}
+    def do_move_location(loc, dest):
+        directions = ants.direction(loc, dest)
+        for direction in directions:
+            if do_move_direction(loc, direction):
+                targets[dest] = loc
+                return True
+        return False
+```
 
 The `targets` dictionary tracks our food targets and ants.  We are using another starter bot function to help us:
 
@@ -52,6 +57,7 @@ The `targets` dictionary tracks our food targets and ants.  We are using another
 
 Now replace the default move with this:
 
+```python
         # find close food
         ant_dist = []
         for food_loc in ants.food():
@@ -62,11 +68,113 @@ Now replace the default move with this:
         for dist, ant_loc, food_loc in ant_dist:
             if food_loc not in targets and ant_loc not in targets.values():
                 do_move_location(ant_loc, food_loc)
+```
 
 Here we have a list, `ant_dist`, which will store every ant to food combination and the distance as a tuple of `(dist, ant_loc, food_loc)`.  The list is built by a nested loop structure to give us every combination.  Next, we sort the list.  Python lists come with some handy functions to do the sorting for us.  To order a tuple, python will compare the first values of each tuple first, then if they are the same, move on to the second value and so forth.  This is why we stored the distance as the first value, to make sure the shortest distances are first in the list.
 
 Next we loop through the sorted list and check to see if we have any free ants that can gather food.  The `food_loc not in targets` check to see if a food item already has an ant gathering it.  The `ant_loc not in targets.values()` checks to make sure the ant hasn't already been given a task.  If an ant is found, we call `do_move_location` and all the direction and collision stuff is already taken care of for us.
 
+</div>
+<div style="tab_content" title="Java">
+
+Create the following class "Route" in a new file called "Route.java":
+
+```java
+/**
+ * Represents a route from one tile to another.
+ */
+public class Route {
+	public final Tile start;
+	public final Tile end;
+	public static final int MAX_MAP_SIZE_2 = Ants.MAX_MAP_SIZE * Ants.MAX_MAP_SIZE;
+	
+    public Route(Tile start, Tile end) {
+        this.start = start;
+        this.end = end;
+    }
+    
+    public Tile getStart() {
+    	return start;
+    }
+    
+    public Tile getEnd() {
+    	return end;
+    }
+    
+    @Override
+    public int hashCode() {
+    	return start.hashCode() * MAX_MAP_SIZE_2 + end.hashCode();
+    }
+    
+    @Override
+    public boolean equals(Object o) {
+        boolean result = false;
+        if (o instanceof Route) {
+            Route route = (Route)o;
+            result = start == route.start && end == route.end;
+        }
+        return result;
+    }
+    
+    @Override
+    public String toString() {
+        return start.toString() + " -> " + end.toString();
+    }    
+}
+```
+
+This is a basic class the implements the idea of a tuple or pair.  We add some getter functions (`getStart`, `getEnd`) and some function to make sure it behaves nicely for sorting, printing and using inside other data structures (`hashCode`, `equals`, `toString`).
+
+Add the following new function to the MyBot.java file after the `doMoveDirection` function:
+
+```java
+    public boolean doMoveLocation(Map<Tile, Tile> targets, Tile antLoc, Tile destLoc) {
+    	Ants ants = getAnts();
+    	// Track targets to prevent 2 ants to the same location
+    	List<Aim> directions = ants.getDirections(antLoc, destLoc);
+    	for (Aim direction : directions) {
+    		if (this.doMoveDirection(antLoc, direction)) {
+    			targets.put(destLoc, antLoc);
+    			return true;
+    		}
+    	}
+    	return false;
+    }
+```
+
+This function will take an ant and a target location, then attempt to do the move.  It is using the `doMoveDirection` from the last step, so it will already make sure we don't step on our own ants.  It also saves a list of target locations to make sure only 1 ant is going for a food item.
+
+Replace the default move with the following code:
+
+```java
+    @Override
+    public void doTurn() {
+        Ants ants = getAnts();
+        reservedTiles.clear();
+        Map<Tile, Tile> foodTargets = new HashMap<Tile, Tile>();
+        
+        // find close food
+    	SortedMap<Integer, Route> ant_dist = new TreeMap<Integer, Route>();
+    	for (Tile foodLoc : ants.getFoodTiles()) {
+    		for (Tile antLoc : ants.getMyAnts()) {
+    			Integer dist = ants.getDistance(antLoc, foodLoc);
+    			ant_dist.put(dist, new Route(antLoc, foodLoc));
+    		}
+    	}
+    	for (Route route : ant_dist.values()) {
+    		if (!foodTargets.containsKey(route.end) &&
+    				!foodTargets.containsValue(route.start)) {
+    			doMoveLocation(foodTargets, route.start, route.end);
+    		}
+    	}
+    	
+    }
+```
+
+Here we build a list of every ant to food combination and store the distance.  The TreeMap keeps the list sorted so we get the shortest distances first when looping through the values.  Next we loop through all possible combinations and if the ant has not been ordered and the food has not been targetted yet, we issue a new order.
+
+</div>
+</div>
 ### The Results
 
 Let's run the bot again and see how we do.

@@ -78,7 +78,9 @@ The `orders` dictionary is used to track what moves we have issued.  In the if s
 </div>
 <div class="tab_content" title="Java">
 ```java
-    public boolean doMoveDirection(Set<Tile> reservedTiles, Tile antLoc, Aim direction) {
+	private Set<Tile> reservedTiles = new HashSet<Tile>();
+
+    public boolean doMoveDirection(Tile antLoc, Aim direction) {
         Ants ants = getAnts();
         // Track all moves, prevent collisions
         Tile newLoc = ants.getTile(antLoc, direction);
@@ -94,7 +96,9 @@ The `orders` dictionary is used to track what moves we have issued.  In the if s
     @Override
     public void doTurn() {
         Ants ants = getAnts();
-        Set<Tile> reservedTiles = new HashSet<Tile>();
+        reservedTiles.clear();
+        
+        //  default move
         for (Tile myAnt : ants.getMyAnts()) {
             for (Aim direction : Aim.values()) {
                 if (doMoveDirection(reservedTiles, myAnt, direction)) {
@@ -105,7 +109,7 @@ The `orders` dictionary is used to track what moves we have issued.  In the if s
     }
 ```
 
-The `doMoveDirection` function takes an ant location (a Tile object) and a direction (an Aim object of N, E, S or W) and tries to perform the move.  This function is located outside the `doTurn` function, so we need to pass in our reserved tiles HashSet.  We are using some predefined functions from the starter bot to help us:
+The `doMoveDirection` function takes an ant location (a Tile object) and a direction (an Aim object of N, E, S or W) and tries to perform the move.  This function is located outside the `doTurn` function, so our reserved tiles HashSet is at the class level and we clear it for each turn.  We are using some predefined functions from the starter bot to help us:
 
 * `ants.getTile(Tile, Aim)` takes a location (Tile object) and a direction (Aim object) and returns the destination location (Tile object) for us.  It takes care of the map wrapping around so we don't have to worry about it.
 
