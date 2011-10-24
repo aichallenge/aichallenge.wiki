@@ -65,15 +65,15 @@ Last, we sort the list by closest distance first, then send each ant in to attac
 
 Put this class level variable declaration with the others:
 
-'''java
+```java
 	private Set<Tile> hills = new HashSet<Tile>();
-'''
+```
 
 This will be the list of all hills we have found.
 
 Add the following code below the food gathering code, and above the exploring code:
 
-'''java
+```java
     	// add new hills to set
     	for (Tile hillLoc : ants.getEnemyHills()) {
     		if (!hills.contains(hillLoc)) {
@@ -93,7 +93,7 @@ Add the following code below the food gathering code, and above the exploring co
     	for (Route route : hillDist.values()) {
     		doMoveLocation(foodTargets, route.start, route.end);
     	}
-'''
+```
 
 In the first part, we loop through all enemy hills, and if we haven't seen it before, we add it to the list.
 

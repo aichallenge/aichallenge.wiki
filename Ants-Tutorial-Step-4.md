@@ -92,6 +92,7 @@ Next, add the following code near the top of the `doTurn` function, just below t
         	}
         }
 ```
+
 The first part initializes the list to every Tile in the game.  It will only run during the first turn.  You shouldn't try and modify a collection while you are looping through it, so we use an iterator object, which allows for safe removal of Tiles while we loop through the list and check the visibility.
   
 Last, add this code section between finding close food and unblocking your own hills:
