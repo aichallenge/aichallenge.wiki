@@ -93,8 +93,8 @@ The `orders` dictionary is used to track what moves we have issued.  In the if s
     
     @Override
     public void doTurn() {
-        Set<Tile> reservedTiles = new HashSet<Tile>();
         Ants ants = getAnts();
+        Set<Tile> reservedTiles = new HashSet<Tile>();
         for (Tile myAnt : ants.getMyAnts()) {
             for (Aim direction : Aim.values()) {
                 if (doMoveDirection(reservedTiles, myAnt, direction)) {
@@ -139,6 +139,8 @@ Here is the replay:
     # [ { "embedded": true, "game": "1 - Avoiding collisions" }, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.1.replay" ]
 
 Better, but still not good.  One lone ant got out and got to fight with HunterBot.  We didn't suicide, and that's an improvement.  Plus, we created a helper function that will come in handy later.
+
+If your bot's ants oscillated behind their barrier instead, it is probably due to the ordering of the ants in your loop.  If the NW ant moves first it moves to the North of the SE ant, which can then only move East, South or West.  Otherwise if the SE ant moves first it moves to the East of the NW ant, which can then only move South or West.
 
 ### Next
 
