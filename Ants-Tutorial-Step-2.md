@@ -20,7 +20,18 @@ We are going to implement something similar to a priority queue.  We'll make a l
 
 ### The Implementation
 
+<div style="tab_sync">
+<div style="tab_content" title="Python">
+
 To track information about which food item is already being gathered by an ant, we'll need another dictionary.  It will store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.
+
+</div>
+<div style="tab_content" title="Java">
+
+To track information about which food item is already being gathered by an ant, we'll need another data structure to store location information.  We'll use a HashMap this time, so we can store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.
+
+</div>
+</div>
 
 ### The Code
 
