@@ -20,13 +20,13 @@ We are going to implement something similar to a priority queue.  We'll make a l
 
 ### The Implementation
 
-<div style="tab_sync">
-<div style="tab_content" title="Python">
+<div class="tab_sync">
+<div class="tab_content" title="Python">
 
 To track information about which food item is already being gathered by an ant, we'll need another dictionary.  It will store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.
 
 </div>
-<div style="tab_content" title="Java">
+<div class="tab_content" title="Java">
 
 To track information about which food item is already being gathered by an ant, we'll need another data structure to store location information.  We'll use a HashMap this time, so we can store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.  The new Route class will store a start and end location, so we can put pair into other data structures.  The TreeMap data structure will help us sort the list of unique routes by distance.
 
@@ -35,8 +35,8 @@ To track information about which food item is already being gathered by an ant, 
 
 ### The Code
 
-<div style="tab_sync">
-<div style="tab_content" title="Python">
+<div class="tab_sync">
+<div class="tab_content" title="Python">
 
 Create the following function after the `do_move_direction` function:
 
@@ -75,7 +75,7 @@ Here we have a list, `ant_dist`, which will store every ant to food combination 
 Next we loop through the sorted list and check to see if we have any free ants that can gather food.  The `food_loc not in targets` check to see if a food item already has an ant gathering it.  The `ant_loc not in targets.values()` checks to make sure the ant hasn't already been given a task.  If an ant is found, we call `do_move_location` and all the direction and collision stuff is already taken care of for us.
 
 </div>
-<div style="tab_content" title="Java">
+<div class="tab_content" title="Java">
 
 Create the following class "Route" in a new file called "Route.java":
 
