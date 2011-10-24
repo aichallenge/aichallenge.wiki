@@ -24,15 +24,21 @@ If you see a hill, chances are you have sent a scouting ant to the enemy base, a
 
 ### The Code
 
+<div class="tab_sync">
+<div class="tab_content" title="Python">
+
 Put this code in the `do_setup` method:
 
+```python
     def do_setup(self, ants):
         self.hills = []
+```
 
 This will be the list of all hills we have found.
 
 Put the following code after the food gathering section and before the 
 
+```python
         # attack hills
         for hill_loc, hill_owner in ants.enemy_hills():
             if hill_loc not in self.hills:
@@ -46,12 +52,57 @@ Put the following code after the food gathering section and before the
         ant_dist.sort()
         for dist, ant_loc in ant_dist:
             do_move_location(ant_loc, hill_loc)
+```
 
 In the first part, we loop through all enemy hills, and if we haven't seen it before, we add it to the list.
 
 In the second part, we create a list of all distances from ants to hills, just like we did for gathering food.
 
 Last, we sort the list by closest distance first, then send each ant in to attack.  We aren't checking to see if a target was already chosen, because we want to send in all ants to attack.
+
+</div>
+<div class="tab_content" title="Java">
+
+Put this class level variable declaration with the others:
+
+'''java
+	private Set<Tile> hills = new HashSet<Tile>();
+'''
+
+This will be the list of all hills we have found.
+
+Add the following code below the food gathering code, and above the exploring code:
+
+'''java
+    	// add new hills to set
+    	for (Tile hillLoc : ants.getEnemyHills()) {
+    		if (!hills.contains(hillLoc)) {
+    			hills.add(hillLoc);
+    		}
+    	}
+    	// attack hills
+    	Map<Integer, Route> hillDist = new TreeMap<Integer, Route>();
+    	for (Tile hillLoc : hills) {
+    		for (Tile antLoc : ants.getMyAnts()) {
+    			if (!orders.containsValue(antLoc)) {
+    				int dist = ants.getDistance(antLoc, hillLoc);
+    				hillDist.put(dist, new Route(antLoc, hillLoc));
+    			}
+    		}
+    	}
+    	for (Route route : hillDist.values()) {
+    		doMoveLocation(foodTargets, route.start, route.end);
+    	}
+'''
+
+In the first part, we loop through all enemy hills, and if we haven't seen it before, we add it to the list.
+
+In the second part, we create a list of all distances from ants to hills, just like we did for gathering food.
+
+Last, we loop through the sorted list by closest distance first, then send each ant in to attack.  We aren't checking to see if a target was already chosen, because we want to send in all ants to attack.  *(Note: our `doMoveLocation` function still wants a HashMap to update.  We are being lazy programmers and passing in the foodTargets.  Maybe you could overload the function?)*
+
+</div>
+</div>
 
 ### The Results
 
@@ -77,11 +128,12 @@ There we go; A successful kill!  This concludes the tutorial.
 
 There's probably a lot more that can be done.  Here are a few ideas:
 
-* The `ants.distance` and `ants.direction` functions work "as the crow flies", which means they will get you stuck in corners.  Our tutorial map was very open, so it didn't hurt us much.  You'll need to implement some path finding and replace these functions to give more accurate results and help you find your way out of a maze.
+* The `ants.distance` and `ants.direction` functions work using a manhatten distance, which means they assume you can walk on water and they will get you stuck in corners.  Our tutorial map was very open, so it didn't hurt us much.  You'll need to implement some path finding and replace these functions to give more accurate results and help you find your way out of a maze.
 * We didn't talk about fighting other ants.  The attack rules are such that you can kill an enemy ant without taking losses.  Maybe some logic to find an enemy, send some reinforcements and then move in for the kill would help.
-* Food will constantly spawn during the game, and it could spawn anywhere.  Keeping your ants spread out to cover the whole map will help you spot new food and gather before the opponent does.
+* Food will constantly spawn during the game, and it could spawn anywhere.  Keeping your ants spread out to cover the whole map will help you spot new food and gather before the opponent does.  This means our exploring code only works once, not continuously.
 * You'll lose a point if you don't defend your hill.  It may be good to keep a couple of ants around just in case you get attacked.
 * Deciding whether to attack a hill or gather food first may change during the game.  You may want to attack a hill first if you have plenty of ants and are trying to be faster than the next closest enemy.  You may want to gather more ants if you are trying to defend you hill.
+* The data structures using in the tutorial are just to get you started, but may not be the best choice.  Try and balance memory usage with CPU performance to make the best bot.
 * Watch the games of the top bots, and try figure out what they do.  Then implement those ideas.
 
 ### Next

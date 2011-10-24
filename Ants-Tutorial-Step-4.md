@@ -22,37 +22,106 @@ To track information about what hasn't been seen, we are going to create a class
 
 ### The Code
 
+<div class="tab_sync">
+<div class="tab_content" title="Python">
+
 Put this code in the `do_setup` method of the bot.  You should replace the `pass` statement.  This code will only be run once after our bot learns the size of the map.  
 
-        self.unseen = []
-        for row in range(ants.rows):
-            for col in range(ants.cols):
-                self.unseen.append((row, col))
+```python
+    self.unseen = []
+    for row in range(ants.rows):
+        for col in range(ants.cols):
+            self.unseen.append((row, col))
+```
 
 Notice we are using `self.unseen`; `self` is a reference to our bot class and we will need to use it to reference our unseen list in the `do_turn` method.  We create a list with a nested loop for every combination of row and column values.  *(Note: this could be a large list and not very memory efficient.  This is just the easiest way to make the code look nice.  You'll probably want to try and use a different technique for a real bot.)*
 
 Add the following code after the gather food section and before the unblocking hill section:
 
-        # explore unseen areas
-        for loc in self.unseen[:]:
-            if ants.visible(loc):
-                self.unseen.remove(loc)
-        for ant_loc in ants.my_ants():
-            if ant_loc not in orders.values():
-                unseen_dist = []
-                for unseen_loc in self.unseen:
-                    dist = ants.distance(ant_loc, unseen_loc)
-                    unseen_dist.append((dist, unseen_loc))
-                unseen_dist.sort()
-                for dist, unseen_loc in unseen_dist:
-                    if do_move_location(ant_loc, unseen_loc):
-                        break
+```python
+    # explore unseen areas
+    for loc in self.unseen[:]:
+        if ants.visible(loc):
+            self.unseen.remove(loc)
+    for ant_loc in ants.my_ants():
+        if ant_loc not in orders.values():
+            unseen_dist = []
+            for unseen_loc in self.unseen:
+                dist = ants.distance(ant_loc, unseen_loc)
+                unseen_dist.append((dist, unseen_loc))
+            unseen_dist.sort()
+            for dist, unseen_loc in unseen_dist:
+                if do_move_location(ant_loc, unseen_loc):
+                    break
+```
 
 First we trim the list of unseen squares by looping through every one and checking if we can see it.  We use yet another starter bot helper function:
 
 * `ants.visible` takes a location and returns a `True` if it is in the view radius of any ant.  This function is written to be fairly efficient so that calling it multiple times won't cause a big slowdown.  (It can still be improved.)  You shouldn't try and modify a list while you are looping through it, so we use the list copy shortcut `[:]` in the for loop to make sure the list we are looping through is different than the list we are removing locations from.
 
 Next we loop through all the ants and make sure they haven't been given an order yet.  If not, we then create a list of all the squares we haven't seen yet and order them by distance.  This is the same technique we used for the gather food code.  We then go through the list and find the first unseen square that we can start moving toward.  *(Note: at the beginning of a game on a large map, checking the distance to every unseen square is probably very slow.  This could be done better.)*
+
+</div>
+<div class="tab_content" title="Java">
+
+Add the `unseenTiles` Set under the order declaration:
+
+```java
+	private Map<Tile, Tile> orders = new HashMap<Tile, Tile>();
+    private Set<Tile> unseenTiles = null;
+```
+
+The unseenTiles will be a set of all tiles we have not seen during the game.  *(Note: this could be a large list and not very memory efficient.  This is just the easiest way to make the code look nice.  You'll probably want to try and use a different technique for a real bot.)*
+
+Next, add the following code near the top of the `doTurn` function, just below the foodTargets declaration:
+
+```java
+        // add all locations to unseen tiles set, run once
+        if (unseenTiles == null) {
+        	unseenTiles = new HashSet<Tile>();
+        	for (int r = 0; r < ants.getRows(); ++r) {
+        		for (int c = 0; c < ants.getCols(); ++c) {
+        			unseenTiles.add(new Tile(r, c));
+        		}
+        	}
+        }
+        // remove any tiles that can be seen, run each turn
+        for (Iterator<Tile> locIter = unseenTiles.iterator(); locIter.hasNext(); ) {
+        	if (ants.isVisible(locIter.next())) {
+        		locIter.remove();
+        	}
+        }
+```
+The first part initializes the list to every Tile in the game.  It will only run during the first turn.  You shouldn't try and modify a collection while you are looping through it, so we use an iterator object, which allows for safe removal of Tiles while we loop through the list and check the visibility.
+  
+Last, add this code section between finding close food and unblocking your own hills:
+
+```java
+    	// explorer unseen areas
+    	Map<Tile, Tile> unseenTargets = new HashMap<Tile, Tile>();
+    	for (Tile antLoc : ants.getMyAnts()) {
+    		if (!orders.containsValue(antLoc)) {
+    			SortedMap<Integer, Tile> unseenDist = new TreeMap<Integer, Tile>();
+    			for (Tile unseenLoc : unseenTiles) {
+    				unseenDist.put(ants.getDistance(antLoc, unseenLoc), unseenLoc);
+    			}
+    			for (Tile unseenLoc : unseenDist.values()) {
+    				if (doMoveLocation(unseenTargets, antLoc, unseenLoc)) {
+    					break;
+    				}
+    			}
+    		}
+    	}
+```
+
+Here, for every ant that doesn't have an order yet (we are checking the orders HashMap using the `containsValue()` function), we calculate the distance to every other unseen location.  The SortedMap will keep the list sorted for us so the shortest distances are first.  We are using another help function from the starter bot.
+
+* `ants.isVisible(Tile)` takes a location and returns a `true` if it is in the view radius of any ant.  This function is written to be fairly efficient so that calling it multiple times won't cause a big slowdown.  (It can still be improved.)
+
+This is the same technique we used for the gather food code.  We then go through the list and find the first unseen square that we can start moving toward.  *(Note: at the beginning of a game on a large map, checking the distance to every unseen square is probably very slow.  This could be done better.)*
+  
+</div>
+</div>
 
 ### The Results
 

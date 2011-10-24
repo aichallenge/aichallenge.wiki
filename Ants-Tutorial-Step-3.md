@@ -20,32 +20,90 @@ Also, if for some reason food spawned such that an ant right next to the hill wa
 
 ### The Implementation
 
+<div class="tab_sync">
+<div class="tab_content" title="Python">
+
 Let's first prevent stepping on our own hill.  We are already tracking information about all moves.  Let's just add a dummy order so that the move helper functions think it is always occupied.
 
 Next, at the end of our `do_turn` function, we'll check if an ant is still on the hill and have it move one of the four directions.
 
+</div>
+<div class="tab_content" title="Java">
+
+Let's first prevent stepping on our own hill.  We are already tracking information about reserved tiles.  Let's just add some dummy entries so that `doMoveDirection` will think it is always occupied.
+
+Next, at the end of our `doTurn` function, we'll check if an ant is still on a hill and hive it move any of the four directions.
+
+</div>
+</div>
+
 ### The Code
+
+<div class="tab_sync">
+<div class="tab_content" title="Python">
 
 Add this code just before the food gathering section:
 
-        # prevent stepping on own hill
-        for hill_loc in ants.my_hills():
-            orders[hill_loc] = None
+```python
+    # prevent stepping on own hill
+    for hill_loc in ants.my_hills():
+        orders[hill_loc] = None
+```
 
 The dummy entry doesn't need a from location, so we just set the value to `None`.
 
 Add this code after the food gathering section:
 
-        # unblock own hill
-        for hill_loc in ants.my_hills():
-            if hill_loc in ants.my_ants() and hill_loc not in orders.values():
-                for direction in ('s','e','w','n'):
-                    if do_move_direction(hill_loc, direction):
-                        break
+```python
+    # unblock own hill
+    for hill_loc in ants.my_hills():
+        if hill_loc in ants.my_ants() and hill_loc not in orders.values():
+            for direction in ('s','e','w','n'):
+                if do_move_direction(hill_loc, direction):
+                    break
+```
 
 Here we check if an ant is on our hill, and if so, we loop through all four directions trying to get it off.  Once we find a direction that works, we stop trying the other ones by using the `break` statement.  It's a good thing our helper function returns some useful information!
 
 * `ants.my_hills` returns us a list of locations where our hills are located.  Remember that a location is a tuple of `(row, col)`.
+
+</div>
+<div class="tab_content" title="Java">
+
+Add this to the top of the `doTurn` function (just after the foodTargets declaration):
+
+```java
+        // prevent stepping on own hill
+        for (Tile hill : ants.getMyHills()) {
+        	orders.put(hill, null);
+        }
+```
+
+This will loop through all hills and add them to the set of reserved tiles.  No ant will try to move onto the hill now.
+
+Add this after the loops to find close food:
+
+```java
+    	// unblock hills
+    	for (Tile hill : ants.getMyHills()) {
+    		if (ants.getMyAnts().contains(hill) &&
+    				!orders.containsValue(hill)) {
+    			for (Aim direction : new ArrayList<Aim>(Arrays.asList(
+    					Aim.SOUTH, Aim.EAST, Aim.WEST, Aim.NORTH))) {
+    				if (doMoveDirection(hill, direction)) {
+    					break;
+    				}
+    			}
+    		}
+    	}
+```
+
+This will loop through all hill locations.  If there is an ant there that does not have an order, we will try and send it one of the four directions.
+
+# `ants.getMyHills` returns a Set of Tile objects
+
+</div>
+</div>
 
 ### The Results
 
@@ -67,7 +125,7 @@ Here is the replay:
 
     # [ { "embedded": true, "game": "3 - Not Blocking Hills" }, 600, 600, { "speedFactor": 0, "speedFastest": 2, "speedSlowest": 2, "zoom": 1 }, "example_games/tutorial.3.replay" ]
 
-Good!  All of our ants got out of the hive.  But they just stop doing stuff after they can't see any more food.  Let's fix that next.
+Good!  All of our ants got out of the hive.  But they just stop doing stuff after they can't see any more food.  If you click on the vision button on the left side of the map, you can see that the remaining food is outside the ants' vision.  Let's fix that next.
 
 ### Next
 

@@ -28,7 +28,7 @@ To track information about which food item is already being gathered by an ant, 
 </div>
 <div class="tab_content" title="Java">
 
-To track information about which food item is already being gathered by an ant, we'll need another data structure to store location information.  We'll use a HashMap this time, so we can store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.  The new Route class will store a start and end location, so we can put pair into other data structures.  The TreeMap data structure will help us sort the list of unique routes by distance.
+To track information about which food item is already being gathered by an ant, we'll need another data structure to store location information.  We'll use another HashMap, so we can store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.  The new Route class will store a start and end location, so we can put pair into other data structures.  The TreeMap data structure will help us sort the list of unique routes by distance.
 
 </div>
 </div>
@@ -154,14 +154,14 @@ Replace the default move with the following code:
         Map<Tile, Tile> foodTargets = new HashMap<Tile, Tile>();
         
         // find close food
-    	SortedMap<Integer, Route> ant_dist = new TreeMap<Integer, Route>();
+    	SortedMap<Integer, Route> antDist = new TreeMap<Integer, Route>();
     	for (Tile foodLoc : ants.getFoodTiles()) {
     		for (Tile antLoc : ants.getMyAnts()) {
     			Integer dist = ants.getDistance(antLoc, foodLoc);
-    			ant_dist.put(dist, new Route(antLoc, foodLoc));
+    			antDist.put(dist, new Route(antLoc, foodLoc));
     		}
     	}
-    	for (Route route : ant_dist.values()) {
+    	for (Route route : antDist.values()) {
     		if (!foodTargets.containsKey(route.end) &&
     				!foodTargets.containsValue(route.start)) {
     			doMoveLocation(foodTargets, route.start, route.end);
