@@ -9,14 +9,14 @@ The type of a value is determined by the parameter type. Currently all values, e
 
 The set of parameter types may be added to the spec in the future, but none will be removed once they have been added. Here is the current list of parameters that will be passed to the bots:
 
-    "loadtime"       # in milliseconds
-    "turntime"       # in milliseconds
+    "loadtime"       # in milliseconds, time given for bot to start up after it is given "ready" (see below)
+    "turntime"       # in milliseconds, time given to the bot each turn
     "rows"           # number of rows in the map
     "cols"           # number of columns in the map
     "turns"          # maximum number of turns in the game
     "viewradius2"    # view radius squared
     "attackradius2"  # battle radius squared
-    "spawnradius2"   # spawn radius squared
+    "spawnradius2"   # food gathering radius squared (name is an unfortunate historical artifact)
     "player_seed"    # seed for random number generator, useful for reproducing games
 
 All numbers are a string representation of the number.
