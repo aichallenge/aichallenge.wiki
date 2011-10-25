@@ -160,24 +160,24 @@ Replace the default move with the following code:
         Map<Tile, Tile> foodTargets = new HashMap<Tile, Tile>();
         
         // find close food
-        List<Route> routes = new ArrayList<Route>();
+        List<Route> foodRoutes = new ArrayList<Route>();
         TreeSet<Tile> sortedFood = new TreeSet<Tile>(ants.getFoodTiles());
         TreeSet<Tile> sortedAnts = new TreeSet<Tile>(ants.getMyAnts());
         for (Tile foodLoc : sortedFood) {
             for (Tile antLoc : sortedAnts) {
                 int distance = ants.getDistance(antLoc, foodLoc);
                 Route route = new Route(antLoc, foodLoc, distance);
-                routes.add(route);
+                foodRoutes.add(route);
             }
         }
-        Collections.sort(routes);
-        for (Route route : routes) {
+        Collections.sort(foodRoutes);
+        for (Route route : foodRoutes) {
             if (!foodTargets.containsKey(route.getEnd())
                     && !foodTargets.containsValue(route.getStart())
                     && doMoveLocation(route.getStart(), route.getEnd())) {
                 foodTargets.put(route.getEnd(), route.getStart());
             }
-        }        
+        }
 ```
 
 Here we build a list of every ant to food combination and store the distance.  Then we sort the ArrayList so we get the shortest distances first when looping through the routes.  Next we loop through all possible combinations and if the ant has not been ordered and the food has not been targeted yet, we issue a new order.  We also save a list of target locations to make sure only 1 ant is going for a food item.
