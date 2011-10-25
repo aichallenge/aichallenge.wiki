@@ -28,7 +28,7 @@ To track information about which food item is already being gathered by an ant, 
 </div>
 <div class="tab_content" title="Java">
 
-To track information about which food item is already being gathered by an ant, we'll need another data structure to store location information.  We'll use another HashMap, so we can store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.  The new Route class will store a start and end location, so we can put pair into other data structures.  The TreeMap data structure will help us sort the list of unique routes by distance.
+To track information about which food item is already being gathered by an ant, we'll need another data structure to store location information.  We'll use another HashMap, so we can store the location of the target food as the key, and the location of the ant that is gathering the food as the value.  We can then check the target keys to make sure we don't send two ants to the same food.  We will create another helper function to make a slightly different type of move.  Instead of an ant location and a direction, we will give it an ant location and a target location, and the function will figure out the direction for us.  The new Route class will store a start and end location, so we can put pair into other data structures.  The ArrayList data structure will help us sort the list of unique routes by distance.
 
 </div>
 </div>
@@ -83,14 +83,17 @@ Create the following class "Route" in a new file called "Route.java":
 /**
  * Represents a route from one tile to another.
  */
-public class Route {
+public class Route implements Comparable<Route> {
     private final Tile start;
     
     private final Tile end;
     
-    public Route(Tile start, Tile end) {
+    private final int distance;
+    
+    public Route(Tile start, Tile end, int distance) {
         this.start = start;
         this.end = end;
+        this.distance = distance;
     }
     
     public Tile getStart() {
@@ -99,6 +102,15 @@ public class Route {
     
     public Tile getEnd() {
     	return end;
+    }
+    
+    public int getDistance() {
+        return distance;
+    }
+    
+    @Override
+    public int compareTo(Route route) {
+        return distance - route.distance;
     }
     
     @Override
@@ -118,7 +130,7 @@ public class Route {
 }
 ```
 
-This is a basic class the implements the idea of a tuple or pair.  We add some getter functions (`getStart`, `getEnd`) and some function to make sure it behaves nicely for sorting and using inside other data structures (`hashCode`, `equals`).
+This is a basic class the implements the idea of a tuple or pair.  We add some getter functions (`getStart`, `getEnd`) and some function to make sure it behaves nicely for sorting and using inside other data structures (`compareTo`, `hashCode`, `equals`).
 
 Add the following new function to the MyBot.java file after the `doMoveDirection` function:
 
@@ -148,25 +160,27 @@ Replace the default move with the following code:
         Map<Tile, Tile> foodTargets = new HashMap<Tile, Tile>();
         
         // find close food
-        Map<Integer, Route> routeDistances = new TreeMap<Integer, Route>();
-        for (Tile foodLoc : ants.getFoodTiles()) {
-            for (Tile antLoc : ants.getMyAnts()) {
+        List<Route> routes = new ArrayList<Route>();
+        TreeSet<Tile> sortedFood = new TreeSet<Tile>(ants.getFoodTiles());
+        TreeSet<Tile> sortedAnts = new TreeSet<Tile>(ants.getMyAnts());
+        for (Tile foodLoc : sortedFood) {
+            for (Tile antLoc : sortedAnts) {
                 int distance = ants.getDistance(antLoc, foodLoc);
-                Route route = new Route(antLoc, foodLoc);
-                routeDistances.put(distance, route);
+                Route route = new Route(antLoc, foodLoc, distance);
+                routes.add(route);
             }
         }
-        for (Route route : routeDistances.values()) {
+        Collections.sort(routes);
+        for (Route route : routes) {
             if (!foodTargets.containsKey(route.getEnd())
                     && !foodTargets.containsValue(route.getStart())
                     && doMoveLocation(route.getStart(), route.getEnd())) {
                 foodTargets.put(route.getEnd(), route.getStart());
             }
-        }
-    }
+        }        
 ```
 
-Here we build a list of every ant to food combination and store the distance.  The TreeMap keeps the list sorted so we get the shortest distances first when looping through the values.  Next we loop through all possible combinations and if the ant has not been ordered and the food has not been targeted yet, we issue a new order.  We also save a list of target locations to make sure only 1 ant is going for a food item.
+Here we build a list of every ant to food combination and store the distance.  Then we sort the ArrayList so we get the shortest distances first when looping through the routes.  Next we loop through all possible combinations and if the ant has not been ordered and the food has not been targeted yet, we issue a new order.  We also save a list of target locations to make sure only 1 ant is going for a food item.
 
 </div>
 </div>
