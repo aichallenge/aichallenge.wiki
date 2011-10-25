@@ -67,8 +67,9 @@ Next we loop through all the ants and make sure they haven't been given an order
 Add the `unseenTiles` Set under the order declaration:
 
 ```java
-	private Map<Tile, Tile> orders = new HashMap<Tile, Tile>();
-    private Set<Tile> unseenTiles = null;
+    private Map<Tile, Tile> orders = new HashMap<Tile, Tile>();
+    
+    private Set<Tile> unseenTiles;
 ```
 
 The unseenTiles will be a set of all tiles we have not seen during the game.  *(Note: this could be a large list and not very memory efficient.  This is just the easiest way to make the code look nice.  You'll probably want to try and use a different technique for a real bot.)*
@@ -78,18 +79,19 @@ Next, add the following code near the top of the `doTurn` function, just below t
 ```java
         // add all locations to unseen tiles set, run once
         if (unseenTiles == null) {
-        	unseenTiles = new HashSet<Tile>();
-        	for (int r = 0; r < ants.getRows(); ++r) {
-        		for (int c = 0; c < ants.getCols(); ++c) {
-        			unseenTiles.add(new Tile(r, c));
-        		}
-        	}
+            unseenTiles = new HashSet<Tile>();
+            for (int row = 0; row < ants.getRows(); row++) {
+                for (int col = 0; col < ants.getCols(); col++) {
+                    unseenTiles.add(new Tile(row, col));
+                }
+            }
         }
         // remove any tiles that can be seen, run each turn
         for (Iterator<Tile> locIter = unseenTiles.iterator(); locIter.hasNext(); ) {
-        	if (ants.isVisible(locIter.next())) {
-        		locIter.remove();
-        	}
+            Tile next = locIter.next();
+            if (ants.isVisible(next)) {
+                locIter.remove();
+            }
         }
 ```
 
@@ -98,28 +100,30 @@ The first part initializes the list to every Tile in the game.  It will only run
 Last, add this code section between finding close food and unblocking your own hills:
 
 ```java
-    	// explorer unseen areas
-    	Map<Tile, Tile> unseenTargets = new HashMap<Tile, Tile>();
-    	for (Tile antLoc : ants.getMyAnts()) {
-    		if (!orders.containsValue(antLoc)) {
-    			SortedMap<Integer, Tile> unseenDist = new TreeMap<Integer, Tile>();
-    			for (Tile unseenLoc : unseenTiles) {
-    				unseenDist.put(ants.getDistance(antLoc, unseenLoc), unseenLoc);
-    			}
-    			for (Tile unseenLoc : unseenDist.values()) {
-    				if (doMoveLocation(unseenTargets, antLoc, unseenLoc)) {
-    					break;
-    				}
-    			}
-    		}
-    	}
+        // explore unseen areas
+        for (Tile antLoc : sortedAnts) {
+            if (!orders.containsValue(antLoc)) {
+                List<Route> unseenRoutes = new ArrayList<Route>();
+                for (Tile unseenLoc : unseenTiles) {
+                    int distance = ants.getDistance(antLoc, unseenLoc);
+                    Route route = new Route(antLoc, unseenLoc, distance);
+                    unseenRoutes.add(route);
+                }
+                Collections.sort(unseenRoutes);
+                for (Route route : unseenRoutes) {
+                    if (doMoveLocation(route.getStart(), route.getEnd())) {
+                        break;
+                    }
+                }
+            }
+        }
 ```
 
-Here, for every ant that doesn't have an order yet (we are checking the orders HashMap using the `containsValue()` function), we calculate the distance to every other unseen location.  The SortedMap will keep the list sorted for us so the shortest distances are first.  We are using another help function from the starter bot.
+Here, for every ant that doesn't have an order yet (we are checking the orders HashMap using the `containsValue()` method), we calculate the distance to every other unseen location.  Then we sort the ArrayList so the shortest distances are first.  We are using another help function from the starter bot.
 
 * `ants.isVisible(Tile)` takes a location and returns a `true` if it is in the view radius of any ant.  This function is written to be fairly efficient so that calling it multiple times won't cause a big slowdown.  (It can still be improved.)
 
-This is the same technique we used for the gather food code.  We then go through the list and find the first unseen square that we can start moving toward.  *(Note: at the beginning of a game on a large map, checking the distance to every unseen square is probably very slow.  This could be done better.)*
+This is the same technique we used for the gather food code.  We then go through the list and find the first and closest unseen square that we can start moving toward.  *(Note: at the beginning of a game on a large map, checking the distance to every unseen square is probably very slow.  This could be done better.)*
   
 </div>
 </div>
