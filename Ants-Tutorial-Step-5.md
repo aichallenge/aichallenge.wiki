@@ -36,7 +36,7 @@ Put this code in the `do_setup` method:
 
 This will be the list of all hills we have found.
 
-Put the following code after the food gathering section and before the 
+Put the following code after the food gathering section and before the map exploration section.
 
 ```python
         # attack hills
