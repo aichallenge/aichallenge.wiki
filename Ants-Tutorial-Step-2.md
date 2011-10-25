@@ -84,10 +84,10 @@ Create the following class "Route" in a new file called "Route.java":
  * Represents a route from one tile to another.
  */
 public class Route {
-	public final Tile start;
-	public final Tile end;
-	public static final int MAX_MAP_SIZE_2 = Ants.MAX_MAP_SIZE * Ants.MAX_MAP_SIZE;
-	
+    private final Tile start;
+    
+    private final Tile end;
+    
     public Route(Tile start, Tile end) {
         this.start = start;
         this.end = end;
@@ -103,7 +103,7 @@ public class Route {
     
     @Override
     public int hashCode() {
-    	return start.hashCode() * MAX_MAP_SIZE_2 + end.hashCode();
+    	return start.hashCode() * Ants.MAX_MAP_SIZE * Ants.MAX_MAP_SIZE + end.hashCode();
     }
     
     @Override
@@ -111,38 +111,32 @@ public class Route {
         boolean result = false;
         if (o instanceof Route) {
             Route route = (Route)o;
-            result = start == route.start && end == route.end;
+            result = start.equals(route.start) && end.equals(route.end);
         }
         return result;
     }
-    
-    @Override
-    public String toString() {
-        return start.toString() + " -> " + end.toString();
-    }    
 }
 ```
 
-This is a basic class the implements the idea of a tuple or pair.  We add some getter functions (`getStart`, `getEnd`) and some function to make sure it behaves nicely for sorting, printing and using inside other data structures (`hashCode`, `equals`, `toString`).
+This is a basic class the implements the idea of a tuple or pair.  We add some getter functions (`getStart`, `getEnd`) and some function to make sure it behaves nicely for sorting and using inside other data structures (`hashCode`, `equals`).
 
 Add the following new function to the MyBot.java file after the `doMoveDirection` function:
 
 ```java
-    public boolean doMoveLocation(Map<Tile, Tile> targets, Tile antLoc, Tile destLoc) {
-    	Ants ants = getAnts();
-    	// Track targets to prevent 2 ants to the same location
-    	List<Aim> directions = ants.getDirections(antLoc, destLoc);
-    	for (Aim direction : directions) {
-    		if (this.doMoveDirection(antLoc, direction)) {
-    			targets.put(destLoc, antLoc);
-    			return true;
-    		}
-    	}
-    	return false;
+    private boolean doMoveLocation(Tile antLoc, Tile destLoc) {
+        Ants ants = getAnts();
+        // Track targets to prevent 2 ants to the same location
+        List<Aim> directions = ants.getDirections(antLoc, destLoc);
+        for (Aim direction : directions) {
+            if (doMoveDirection(antLoc, direction)) {
+                return true;
+            }
+        }
+        return false;
     }
 ```
 
-This function will take an ant and a target location, then attempt to do the move.  It is using the `doMoveDirection` from the last step, so it will already make sure we don't step on our own ants.  It also saves a list of target locations to make sure only 1 ant is going for a food item.
+This function will take an ant and a target location, then attempt to do the move.  It is using the `doMoveDirection` from the last step, so it will already make sure we don't step on our own ants.
 
 Replace the default move with the following code:
 
@@ -150,28 +144,29 @@ Replace the default move with the following code:
     @Override
     public void doTurn() {
         Ants ants = getAnts();
-        reservedTiles.clear();
+        orders.clear();
         Map<Tile, Tile> foodTargets = new HashMap<Tile, Tile>();
         
         // find close food
-    	SortedMap<Integer, Route> antDist = new TreeMap<Integer, Route>();
-    	for (Tile foodLoc : ants.getFoodTiles()) {
-    		for (Tile antLoc : ants.getMyAnts()) {
-    			Integer dist = ants.getDistance(antLoc, foodLoc);
-    			antDist.put(dist, new Route(antLoc, foodLoc));
-    		}
-    	}
-    	for (Route route : antDist.values()) {
-    		if (!foodTargets.containsKey(route.end) &&
-    				!foodTargets.containsValue(route.start)) {
-    			doMoveLocation(foodTargets, route.start, route.end);
-    		}
-    	}
-    	
+        Map<Integer, Route> routeDistances = new TreeMap<Integer, Route>();
+        for (Tile foodLoc : ants.getFoodTiles()) {
+            for (Tile antLoc : ants.getMyAnts()) {
+                int distance = ants.getDistance(antLoc, foodLoc);
+                Route route = new Route(antLoc, foodLoc);
+                routeDistances.put(distance, route);
+            }
+        }
+        for (Route route : routeDistances.values()) {
+            if (!foodTargets.containsKey(route.getEnd())
+                    && !foodTargets.containsValue(route.getStart())
+                    && doMoveLocation(route.getStart(), route.getEnd())) {
+                foodTargets.put(route.getEnd(), route.getStart());
+            }
+        }
     }
 ```
 
-Here we build a list of every ant to food combination and store the distance.  The TreeMap keeps the list sorted so we get the shortest distances first when looping through the values.  Next we loop through all possible combinations and if the ant has not been ordered and the food has not been targetted yet, we issue a new order.
+Here we build a list of every ant to food combination and store the distance.  The TreeMap keeps the list sorted so we get the shortest distances first when looping through the values.  Next we loop through all possible combinations and if the ant has not been ordered and the food has not been targeted yet, we issue a new order.  We also save a list of target locations to make sure only 1 ant is going for a food item.
 
 </div>
 </div>
