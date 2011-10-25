@@ -32,7 +32,7 @@ This check will come in handy later in the tutorial, so we will make a function 
 </div>
 <div class="tab_content" title="Java">
 
-To track information about where ants are moving, we are going to use a HashMap.  It is a data structure that will store locations, and then allow us to check if a location has already been stored.  Each key and value of the HashMap will be a Tile object.  A Tile object is the row and column of a location on the map.  We can check the HashMap before making a move to ensure we don't move 2 ants to the same spot.  Every time we move an ant, we need to be sure to update the HashMap.
+To track information about where ants are moving, we are going to use a HashMap.  It is a data structure that will store locations, and then allow us to check if a location has already been stored.  Each key and value of the HashMap will be a Tile object.  A Tile object is the row and column of a location on the map.  The key will be the new location to move to and the value will be the location of the ant moving to the new location.  We can then check the HashMap before making a move to ensure we don't move 2 ants to the same spot.  Every time we move an ant, we need to be sure to update the HaspMap.
 
 This check will come in handy later in the tutorial, so we will make a function to attempt moves and check to make sure the move is to an empty location.  It will return a boolean (true or false) to let us know if the move worked.
 
@@ -81,9 +81,9 @@ The `orders` dictionary is used to track what moves we have issued.  In the if s
 We'll trim down the starter bots comments and put the new code in:
 
 ```java
-	private Map<Tile, Tile> orders = new HashMap<Tile, Tile>();
-
-    public boolean doMoveDirection(Tile antLoc, Aim direction) {
+    private Map<Tile, Tile> orders = new HashMap<Tile, Tile>();
+    
+    private boolean doMoveDirection(Tile antLoc, Aim direction) {
         Ants ants = getAnts();
         // Track all moves, prevent collisions
         Tile newLoc = ants.getTile(antLoc, direction);
@@ -120,7 +120,7 @@ The `doMoveDirection` function takes an ant location (a Tile object) and a direc
 
 * `Ilk.isUnoccupied` takes a location and let's us know if we can move there.  This is better than the previous `Ilk.isPassable` because it will not allow us to step on food or other ants.
 
-The `reservedTiles` HashMap is used to track what moves we have issued.  In the if statement we have `!reservedTiles.containsKey(newLoc)` which will check the HashMap for us and help prevent collisions.
+The `orders` HashMap is used to track what moves we have issued.  In the if statement we have `!orders.containsKey(newLoc)` which will check the HashMap for us and help prevent collisions.
 </div>
 </div>
 
