@@ -88,8 +88,7 @@ Add this after the loops to find close food:
     	for (Tile hill : ants.getMyHills()) {
     		if (ants.getMyAnts().contains(hill) &&
     				!orders.containsValue(hill)) {
-    			for (Aim direction : new ArrayList<Aim>(Arrays.asList(
-    					Aim.SOUTH, Aim.EAST, Aim.WEST, Aim.NORTH))) {
+    			for (Aim direction : Aim.values()) {
     				if (doMoveDirection(hill, direction)) {
     					break;
     				}
