@@ -66,40 +66,42 @@ Last, we sort the list by closest distance first, then send each ant in to attac
 Put this class level variable declaration with the others:
 
 ```java
-	private Set<Tile> hills = new HashSet<Tile>();
+    private Set<Tile> enemyHills = new HashSet<Tile>();
 ```
 
-This will be the list of all hills we have found.
+This will be the list of all enemy hills we have found.
 
 Add the following code below the food gathering code, and above the exploring code:
 
 ```java
-    	// add new hills to set
-    	for (Tile hillLoc : ants.getEnemyHills()) {
-    		if (!hills.contains(hillLoc)) {
-    			hills.add(hillLoc);
-    		}
-    	}
-    	// attack hills
-    	Map<Integer, Route> hillDist = new TreeMap<Integer, Route>();
-    	for (Tile hillLoc : hills) {
-    		for (Tile antLoc : ants.getMyAnts()) {
-    			if (!orders.containsValue(antLoc)) {
-    				int dist = ants.getDistance(antLoc, hillLoc);
-    				hillDist.put(dist, new Route(antLoc, hillLoc));
-    			}
-    		}
-    	}
-    	for (Route route : hillDist.values()) {
-    		doMoveLocation(foodTargets, route.start, route.end);
-    	}
+        // add new hills to set
+        for (Tile enemyHill : ants.getEnemyHills()) {
+            if (!enemyHills.contains(enemyHill)) {
+                enemyHills.add(enemyHill);
+            }
+        }
+        // attack hills
+        List<Route> hillRoutes = new ArrayList<Route>();
+        for (Tile hillLoc : enemyHills) {
+            for (Tile antLoc : sortedAnts) {
+                if (!orders.containsValue(antLoc)) {
+                    int distance = ants.getDistance(antLoc, hillLoc);
+                    Route route = new Route(antLoc, hillLoc, distance);
+                    hillRoutes.add(route);
+                }
+            }
+        }
+        Collections.sort(hillRoutes);
+        for (Route route : hillRoutes) {
+            doMoveLocation(route.getStart(), route.getEnd());
+        }
 ```
 
 In the first part, we loop through all enemy hills, and if we haven't seen it before, we add it to the list.
 
 In the second part, we create a list of all distances from ants to hills, just like we did for gathering food.
 
-Last, we loop through the sorted list by closest distance first, then send each ant in to attack.  We aren't checking to see if a target was already chosen, because we want to send in all ants to attack.  *(Note: our `doMoveLocation` function still wants a HashMap to update.  We are being lazy programmers and passing in the foodTargets.  Maybe you could overload the function?)*
+Last, we loop through the sorted list by closest distance first, then send each ant in to attack.  We aren't checking to see if a target was already chosen, because we want to send in all ants to attack.  *(Note: we never remove an enemy hill once we have added it. )*
 
 </div>
 </div>
