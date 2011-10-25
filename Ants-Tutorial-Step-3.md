@@ -32,7 +32,7 @@ Next, at the end of our `do_turn` function, we'll check if an ant is still on th
 
 Let's first prevent stepping on our own hill.  We are already tracking information about reserved tiles.  Let's just add some dummy entries so that `doMoveDirection` will think it is always occupied.
 
-Next, at the end of our `doTurn` function, we'll check if an ant is still on a hill and hive it move any of the four directions.
+Next, at the end of our `doTurn` function, we'll check if an ant is still on a hill and have it move any of the four directions.
 
 </div>
 </div>
@@ -74,32 +74,31 @@ Add this to the top of the `doTurn` function (just after the foodTargets declara
 
 ```java
         // prevent stepping on own hill
-        for (Tile hill : ants.getMyHills()) {
-        	orders.put(hill, null);
+        for (Tile myHill : ants.getMyHills()) {
+            orders.put(myHill, null);
         }
 ```
 
-This will loop through all hills and add them to the set of reserved tiles.  No ant will try to move onto the hill now.
+This will loop through all our hills and add them to the set of reserved tiles.  No ant will try to move onto the our hill now.
 
 Add this after the loops to find close food:
 
 ```java
-    	// unblock hills
-    	for (Tile hill : ants.getMyHills()) {
-    		if (ants.getMyAnts().contains(hill) &&
-    				!orders.containsValue(hill)) {
-    			for (Aim direction : Aim.values()) {
-    				if (doMoveDirection(hill, direction)) {
-    					break;
-    				}
-    			}
-    		}
-    	}
+        // unblock hills
+        for (Tile myHill : ants.getMyHills()) {
+            if (ants.getMyAnts().contains(myHill) && !orders.containsValue(myHill)) {
+                for (Aim direction : Aim.values()) {
+                    if (doMoveDirection(myHill, direction)) {
+                        break;
+                    }
+                }
+            }
+        }
 ```
 
-This will loop through all hill locations.  If there is an ant there that does not have an order, we will try and send it one of the four directions.
+This will loop through all our hill locations.  If there is an ant there that does not have an order, we will try and send it one of the four directions.
 
-# `ants.getMyHills` returns a Set of Tile objects
+* method `ants.getMyHills()` returns a Set of Tile objects containing our hill locations
 
 </div>
 </div>
