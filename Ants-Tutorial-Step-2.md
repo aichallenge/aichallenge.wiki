@@ -41,17 +41,17 @@ To track information about which food item is already being gathered by an ant, 
 Create the following function after the `do_move_direction` function:
 
 ```python
-    targets = {}
-    def do_move_location(loc, dest):
-        directions = ants.direction(loc, dest)
-        for direction in directions:
-            if do_move_direction(loc, direction):
-                targets[dest] = loc
-                return True
-        return False
+        targets = {}
+        def do_move_location(loc, dest):
+            directions = ants.direction(loc, dest)
+            for direction in directions:
+                if do_move_direction(loc, direction):
+                    targets[dest] = loc
+                    return True
+            return False
 ```
 
-The `targets` dictionary tracks our food targets and ants.  We are using another starter bot function to help us:
+Make sure this function has the same indentation as the `do_move_direction` function.  The `targets` dictionary tracks our food targets and ants.  We are using another starter bot function to help us:
 
 * `ants.direction` takes a location and a destination and returns a list of the closest direction "as the crow flies".  If the target is up and to the left, it will return `['n', 'w']` and we should then try and move our ant one of the two directions.  If the target is directly down, it will return `['s']`, which is a list of one item.
 
