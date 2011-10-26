@@ -24,12 +24,12 @@ No. People found to be in control of two or more accounts will be forever banish
 Yes, but say so in the "bio" field when you create the team's account.
 
 ### There is no starter package for my favorite language. What shall I do?
-You don't know C++, Java, or Python? Okay fine. Tell the forums what starter package you want to see, and we will try our best to make it for you.
+You don't know C++, Java, or Python? Okay, fine. Tell the forums what starter package you want to see, and we will try our best to make it for you.
 
 If you are able to write a starter package, please follow the <a href="https://github.com/aichallenge/aichallenge/wiki/Ants-Starter-Pack-Guide">starter package guide</a>. When finished you can submit a pull request for us to look at; please put your bot in `ants/dist/starter_bots`.
 
 ### Can contest staff participate in the contest?
-Depends on their involvement in the contest. Admins that manage the servers are not allowed to participate, since they can potentially access other bot. Normal contributors are allowed to participate. See these <a href="https://github.com/aichallenge/aichallenge/wiki/Contest-Participation-Eligibility">guidelines</a> for more details.
+Depends on their involvement in the contest. Admins that manage the servers are not allowed to participate, since they can potentially access other bots. Normal contributors are allowed to participate. See these <a href="https://github.com/aichallenge/aichallenge/wiki/Contest-Participation-Eligibility">guidelines</a> for more details.
 
 ### Are there any prizes?
 Maybe. We're working on that. There is of course the glory and bragging rights that come with doing well in the best programming contest ever made.
