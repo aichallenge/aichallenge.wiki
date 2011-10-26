@@ -143,11 +143,12 @@ make
 * The `--map_file` options specifies the map to use.  This is a simple map with 2 ant hills.
 * The `--log_dir` options specifies a location to store the replay file, and optionally the logs of bot input and output and errors.
 * The `--turns` options specifies when to stop the game if it goes too long.  We don't want a lot of extra output, so will keep it to 60 turns.
-* The `--scenario` option allows us to use the food specified on the map as the starting food.  It has been specially placed for this tutorial.
-* The `--food none` option allows us to turn off the food spawning during the game.  Again, it will be off just for this tutorial.
+* The `--scenario` option allows us to use the food specified on the map as the starting food.  It has been specially placed for this tutorial. (remove this for real games)
+* The `--food none` option allows us to turn off the food spawning during the game.  Again, it will be off just for this tutorial. (remove this for real games)
 * The `--player_seed` option ensures that you can get the same game results as in the tutorial.  HunterBot will use this value to initialize the random number generator, so it will always do the same thing.  *(Note: if you want your bot to be able to replay games for debugging, you'll want to implement this as well.)*
 * The `--verbose` option will print a running total of game stats so we can watch the progress as the game is played.
 * The `-e` option will output any bot errors to the console, so if you make a mistake during the tutorial you can see what the error message is.
+*(Note: remove the `--scenario` and `--food none`  options when you want to play games on different maps.)
 
 (Both HunterBot and the tutorial bot we will be making are deterministic, meaning if you give them the same input, they will produce the same set of moves.  This means if you follow along exactly, you should see the tutorial games play out exactly the same on your machine.)
 
