@@ -12,7 +12,7 @@ Check out the <a href="/strategy_guide.php">strategy guide</a>, where you will f
 You have to submit any and all source files that your entry requires in order to run. You can have as many source files as you want, as long as they're all in the same language and they're all in the same directory. The auto-compile script looks at which files you submitted to auto-detect the language that you're using, identifies all the source files you submitted, compiles each one, then links them together. Post to the forums if you need any help, and we'll be glad to address your specific case.
 
 ### May I modify the provided code?
-You may modify any of the provided files in a starter package. You may even delete them if your code does not require them, with the sole exception of MyBot.*. This file may me modified but not deleted.
+You may modify any of the provided files in a starter package. You may even delete them if your code does not require them, with the sole exception of MyBot.*. This file may be modified but not deleted.
 
 ### How do the rankings work?
 The entries in the competition are constantly being entered into matches. The results of those matches are processed using the <a href="http://en.wikipedia.org/wiki/Trueskill">TrueSkill ranking algorithm</a> to provide a list.
