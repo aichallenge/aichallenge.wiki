@@ -1,5 +1,34 @@
 ## Existing
 
+1)  reduce bots to set of active submissions
+    * this includes all of the active, latest, successful submissions by everyone
+    * during finals, this will include the top X submissions, where X will be a number that is reduced over time, including the inactive submissions
+2)  pick the bot that hasn't played in the longest time as the seed, based on user_id, new submission don't change the order
+3) add bot to selected opponents list
+4)  pick the number of players for the match that the seed has played in the least
+5)  pick a random number (X) to be used as the difference in rank, from a pareto distribution, ( 5 / rand() * 0.65 )
+    *   80% of the time it should be within 16 ranks
+    *   this pulls in some unlikely matches every once in a while
+6)  pick the closest bots in match quality, up to X bot from the random number picked
+    * this excludes players currently in this matchup or any current matchup
+    * this also excludes any bot with more games in the last 24 hours than the (average * 1.1 + 1) to help keep the game counts even
+    * this includes all of the latest, successful submisions by everyone
+7)  order by:
+    1)  least times that played with selected oppoenents, in last 24 hours
+        *   this ensure that all close opponent matchups occur before starting to pull in the unlikely matchups at the end of the pareto distribution
+    2)  least times that played in any game, in last 24 hours
+        *   this will keep the game count even
+    3)  trueskill matchup quality
+        *   this will provide the highest trueskill updates
+8)  pick the first entry in this ordered list as the next opponent
+9)  repeat at step 5 until enough opponents are found
+10) pick the map that has been played the least by all opponents
+11) randomly place each opponent in a position
+    * (this used to be more complicated with asymmetric maps)
+12) activate matchup
+
+## Original Idea (outdated)
+
 (This section documents [[commit bf5d|https://github.com/stephen-smith/aichallenge/commit/bf5decb67436f87dc9ad696af9d88250ee4bf24a]] which is referenced in [[Pull Request 18|https://github.com/aichallenge/aichallenge/pull/18]].)
 
 1. Pick a seed user.
@@ -24,7 +53,7 @@
     1. Possible *bug* in all of the "last XYZ" queries.  Also, have to work around a MySQL limitation about LIMIT in subqueries.
     1. Many "hard" exclusions could possibly result in being unable to produce a suitable next player.  When this happens a severe error (Attempt to index NoneType) occurs.
 
-## Future
+## Possible Future Idea (outdated)
 
 Motivations:  Mostly documented above.  This strategy also eschews hard exclusions in favor of negative weighting to allow the sorting done by the RDBMS to handle what were previously failure cases.
 
