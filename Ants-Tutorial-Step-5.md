@@ -48,9 +48,9 @@ Put the following code after the food gathering section and before the map explo
             for ant_loc in ants.my_ants():
                 if ant_loc not in orders.values():
                     dist = ants.distance(ant_loc, hill_loc)
-                    ant_dist.append((dist, ant_loc))
+                    ant_dist.append((dist, ant_loc, hill_loc))
         ant_dist.sort()
-        for dist, ant_loc in ant_dist:
+        for dist, ant_loc, hill_loc in ant_dist:
             do_move_location(ant_loc, hill_loc)
 ```
 
