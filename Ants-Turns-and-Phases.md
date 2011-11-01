@@ -2,7 +2,7 @@
 
 ### Setup ####
 
-Each bot is send some starting information for the game, including map size, max turns and turn timings.  After the bot has processed this data, it should return a 'ready'.  After all bots are ready, the game will start.
+Each bot is sent some starting information for the game, including map size, max turns and turn timings.  After the bot has processed this data, it should return a 'ready'.  After all bots are ready, the game will start.
 
 ### Turns ####
 
@@ -42,4 +42,4 @@ If a bot crashes or times out on a given turn then none of the moves received fr
 
 ### Ranking
 
-At the end of the game, each player is ranked based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only your relative position for each game.
+At the end of the game, each player is ranked based off the final scores, with a tie resulting in each player having the same ranking. The difference in scores is not reflected in the general ranking of bots, only the relative positions for each game.
