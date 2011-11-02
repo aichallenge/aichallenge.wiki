@@ -52,7 +52,7 @@ Information about a water square will only be sent the first turn in which it is
 
 You will be passed information for live ant, food and hill squares every turn they are within sight of one of your live ants. Food and hills do not move.  They will be sent every turn.  If a food is gathered or a hill is razed out of your view radius, you will not be notified.  When your ant move back into range it will not receive any info about missing food or razed hills.
 
-Information is given for ants that died during the collision or battle resolution of the previous turn if it is in a square currently visible by one of your live ants. These squares are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
+Information is given for ants that died during the collision or battle resolution of the previous turn if it is in a square currently visible by one of your live ants.  Information is always given about your own dead ants even if you can't see the square.  These are merely for your information if you wish to use them, they can otherwise be thought of as land and moved into that turn.
 
 **Sample Input:**  
 
