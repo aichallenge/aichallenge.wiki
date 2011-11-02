@@ -4,7 +4,7 @@
     // how to check if an ant dies
     for every ant:
         for each enemy in range of ant (using spawnradius2):
-            if (enemies in range of ant) >= (enemies in range of enemy) then
+            if (enemies(of ant) in range of ant) >= (enemies(of enemy) in range of enemy) then
                 the ant dies
                 break out of enemy loop
 ```
