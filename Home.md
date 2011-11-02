@@ -54,7 +54,7 @@ The roadmap for the next contest iterations are available on the [forums](http:/
                 * [[Ants Ant Spawning]]
                 * [[Ants Food Spawning]]
                 * [[Ants Battle Resolution]]
-                    * [[Ants Focus Battle Resolution]]
+                * [[Ants Focus Battle Resolution]]
                 * [[Ants Hill Razing]]
                 * [[Ants Bot Input]]
                 * [[Ants Bot Output]]
