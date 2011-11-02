@@ -1,5 +1,14 @@
 ## Battle Resolution
 
+```
+    // how to check if an ant dies
+    for every ant:
+        for each enemy in range of ant (using spawnradius2):
+            if (enemies in range of ant) >= (enemies in range of enemy) then
+                the ant dies
+                break out of enemy loop
+```
+
 * Ants within the attack radius of each other kill each other (sometimes).
 * If you have more ants than another bot in the area, you won't die (usually).
 * The battle resolution is locally deterministic, meaning
