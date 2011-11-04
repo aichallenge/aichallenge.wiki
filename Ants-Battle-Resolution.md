@@ -3,9 +3,9 @@
 ```
     // how to check if an ant dies
     for every ant:
-        for each enemy in range of ant (using spawnradius2):
+        for each enemy in range of ant (using attackadius2):
             if (enemies(of ant) in range of ant) >= (enemies(of enemy) in range of enemy) then
-                the ant dies
+                the ant is marked dead (actual removal is done after all battles are resolved)
                 break out of enemy loop
 ```
 
