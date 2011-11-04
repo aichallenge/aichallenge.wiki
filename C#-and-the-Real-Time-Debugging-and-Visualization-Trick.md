@@ -1,6 +1,8 @@
 # C# and the Real-Time Debugging and Visualization Trick
 
-## Quoted from SickBoy7 (aka LouisMartin) in([this Reddit post](http://www.reddit.com/r/aichallenge/comments/lkaou/how_can_you_debug_your_c_bot_in_visual_studio/c2vbmpk?context=3)):
+![Visual Debugging](http://i.imgur.com/3rDDT.png)
+
+## Quoted from SickBoy7 (aka LouisMartin) in ([this Reddit post](http://www.reddit.com/r/aichallenge/comments/lkaou/how_can_you_debug_your_c_bot_in_visual_studio/c2vbmpk?context=3)):
 
 "Realtime debugging anyone? Here's how I did it and it's simply awesome:
 Make a dummy bot executable that remotes (WCF) I/O to and from your real bot. No bot logic in the dummy; just 1 thread with (readline console -> send to real bot) and another thread with (request data from real bot -> send to console).
