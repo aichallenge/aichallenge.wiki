@@ -2,7 +2,7 @@
 
 ### Setup ####
 
-Each bot is sent some starting information for the game, including map size, max turns and turn timings.  After the bot has processed this data, it should return a 'ready'.  After all bots are ready, the game will start.
+Each bot is sent some starting information for the game, including map size, max turns and turn timings.  After the bot has processed this data, it should return a 'go'.  After all bots are ready, the game will start.
 
 ### Turns ####
 
