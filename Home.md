@@ -1,7 +1,7 @@
 # AI Challenge
 
 This repository is the home of the *AI Challenge*.
-The roadmap for the next contest iterations are available on the [forums](http://aichallenge.org/forums/viewtopic.php?f=20&t=1238).
+The roadmap for the next contest iterations are available on the [forums](http://forums.aichallenge.org/viewtopic.php?f=20&t=1238).
 
 # Organization
 * [[Teams]]
@@ -71,7 +71,7 @@ The roadmap for the next contest iterations are available on the [forums](http:/
 * Next Contests
     * [[Game Criteria]]
     * [[Game Ideas]]
-    * Feel free to suggest more in the [Suggestions Forum](http://aichallenge.org/forums/viewforum.php?f=21)
+    * Feel free to suggest more in the [Suggestions Forum](http://forums.aichallenge.org/viewforum.php?f=21)
 
 ## Misc
 * [[How to Contribute]]

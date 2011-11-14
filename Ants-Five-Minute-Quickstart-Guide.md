@@ -34,4 +34,4 @@ Now that you've submitted your first basic working entry, it's time to get your 
 
 * [Tutorial to help you on your way](/ants_tutorial.php)
 * [Using the Tools](/using_the_tools.php)
-* [Forums](/forums/) (See especially the Strategy section)
+* [Forums](http://forums.aichallenge.org/) (See especially the Strategy section)

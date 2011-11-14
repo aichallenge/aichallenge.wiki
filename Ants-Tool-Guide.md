@@ -2,7 +2,7 @@
 
 So you completed the [[Ants Five Minute Quickstart Guide]] , and you see your name on the leaderboard. Now what? In this guide, you will use the Ants game visualizer to watch two of the sample bots play against each other.
 
-If you have any trouble with this tutorial, please complain on the [forums](http://aichallenge.org/forums/) and we will do whatever it takes to get you off the ground!
+If you have any trouble with this tutorial, please complain on the [forums](http://forums.aichallenge.org/) and we will do whatever it takes to get you off the ground!
 
 ## Getting the Tools
 
