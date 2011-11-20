@@ -149,8 +149,8 @@ make
 * The `--verbose` option will print a running total of game stats so we can watch the progress as the game is played.
 * The `-e` option will output any bot errors to the console, so if you make a mistake during the tutorial you can see what the error message is.
 *(Note: remove the `--scenario` and `--food none`  options when you want to play games on different maps.)
-
-(Both HunterBot and the tutorial bot we will be making are deterministic, meaning if you give them the same input, they will produce the same set of moves.  This means if you follow along exactly, you should see the tutorial games play out exactly the same on your machine.)
+*(Note: the tutorial was made with view radius 55, which is not the official view radius.  You can add `--viewradius 55` to the engine to override the default and make the tutorial bot behave the same as the same replays.)
+(Both HunterBot and the tutorial bot we will be making are deterministic, meaning if you give them the same input, they will produce the same set of moves.  This means if you follow along exactly, you should see the tutorial games play out exactly the same on your machine.  The python code that sorts lists will sort every element, the java code wasn't implemented to sort correctly, so results may differ.)
 
 Let's run the command and see how the starter bot does.
 
