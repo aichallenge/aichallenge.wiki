@@ -102,7 +102,6 @@ One-on-One
 ----------
 
 * Both ants die
-* 
 
         .....    .....    .....
         .A.B. -> .1.1. -> .x.x.
@@ -112,7 +111,6 @@ Two-on-One
 ----------
 
 * A dies
-* 
 
         ...B.    ...1.    ...B.
         .A... -> .2... -> .x...
@@ -122,7 +120,6 @@ One-on-One-on-One
 -----------------
 
 * All die
-* 
 
         ...B.    ...2.    ...x.
         .A... -> .2... -> .x...
@@ -133,7 +130,6 @@ Ant Sandwich
 
 * The B ant in the center dies
 * A and C both live
-* 
 
         .....    .....    .....
         A.B.C -> 1.2.1 -> A.x.C
@@ -143,7 +139,6 @@ One-on-Two-on-One
 -----------------
 
 * B and C die
-* 
 
         ...B.    ...3.    ...x.
         .A.A. -> .2.2. -> .A.A.
@@ -153,7 +148,6 @@ Wall Punch
 ----------
 
 * Many die
-* 
 
         AAAAAAAAA    013565310    AAxxxxxAA
         ...BBB... -> ...555... -> ...xxx...
@@ -175,7 +169,6 @@ Wall Punch
 
 * The top and bottom ants are not within range of each other
 * 1 of each dies
-* 
 
         ..B....    ..1....    ..B....
         ..B.R.. -> ..2.2.. -> ..x.x..
