@@ -8,7 +8,7 @@ If a game consists of bots that aren't capable of gathering food, then the game 
 
 * Ants Not Razing Hills
 
-If a game consists of a dominant ant that isn't killing of the opponent or razing enemy hills, then the game is cutoff.  It is assumed that the bot would probably not lose the lead and just isn't sophisticated enough to go in for the kill.  If the total amount of live ants for the dominant bot is 90% of the count of food and ants for 150 turns then the cutoff is invoked.
+If a game consists of a dominant ant that isn't razing enemy hills, then the game is cutoff.  It is assumed that the bot would probably not lose the lead and just isn't sophisticated enough to go in for the kill.  If the total amount of live ants for the dominant bot is 90% of the count of food and ants for 150 turns then the cutoff is invoked.
 
 * Lone Survivor
 
