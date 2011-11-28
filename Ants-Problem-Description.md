@@ -31,8 +31,8 @@ The game then goes through 5 phases:
 * **move** all ants (ants that collide in the same square are killed)
 * **attack** enemy ants if within range
 * **raze** ant hills with enemy ants positioned on them
-* **gather** food next to ants (food disappears if 2 enemies are both next to it)
 * **spawn** more ants at hills that are not razed or blocked
+* **gather** food next to ants (food disappears if 2 enemies are both next to it)
 
 After the phases, the bot will receive the next game state and issue more moves.
 
