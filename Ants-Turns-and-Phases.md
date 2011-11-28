@@ -24,8 +24,8 @@ After receiving complete orders from the players, the engine then updates the ga
 * move
 * attack
 * raze
-* gather
 * spawn
+* gather
 
 ### Endbot Conditions
 
