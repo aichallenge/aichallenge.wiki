@@ -56,17 +56,16 @@ For running games, the maps generated only need describe the start of the game a
 
 Maps are generated randomly using a program which is designed to try and result in interesting games while not allowing for people to hard code strategies.
 
-* Maps are limited to 10 players
+* Maps are limited to 2 to 10 players
 * Maps must be symmetric
-* Hills must be between 100 and 250 steps away from other hills (details still being worked on)
+* Hills must be between 20 and 150 steps away from other enemy hills (friendly hills can be closer)
+* Hills may not be within close range (radius2 > 25)
 * Maps must not contain islands
-* Maps must be mostly traversable by a 3x3 block (details still being worked on)
-* Maps are limited to at most 200x200 squares
+* Maps must be mostly (two thirds) traversable by a 3x3 block
+* Maps are limited to at most 200 in each direction
+* Maps are limited in area to 900 to 5000 area per player, with a map limit 25,000.
 
 There are currently no further restrictions on what form the map generator for the final contest will take.  New map generators will be welcomed by anyone who wishes to write one.  Generators should do the following:
 
-* provide a list of options and acceptable values
-* be written in python
-    * this is so we can hook in our map requirements to check for bad maps
-
-Feel free to write a generator in any language.  If it is good, we can translate it to python.
+* produce a map with the above qualities
+* can be written in any language
