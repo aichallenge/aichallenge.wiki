@@ -19,7 +19,7 @@ The symbols used have the following meaning:
     !   = dead ant or ants
     ?   = unseen territory
     a-j = ant
-    A-Z = ant on its own hill
+    A-J = ant on its own hill
     0-9 = hill
     
 Maps can almost describe the start of any turn of the game, except for multiple dead ants on the same square and who the owner(s) are.
