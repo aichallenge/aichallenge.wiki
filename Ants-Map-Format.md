@@ -59,7 +59,7 @@ Maps are generated randomly using a program which is designed to try and result 
 * Maps are limited to 2 to 10 players
 * Maps must be symmetric
 * Hills must be between 20 and 150 steps away from other enemy hills (friendly hills can be closer)
-* Hills may not be within close range (euclidean distance larger than 5)
+* Hills may not be within close range, euclidean distance no less than 6
 * Must be a path through all hills traversable by a 3x3 block
 * Maps must not contain islands
 * Maps are limited to at most 200 in each direction
@@ -67,5 +67,5 @@ Maps are generated randomly using a program which is designed to try and result 
 
 There are currently no further restrictions on what form the map generator for the final contest will take.  New map generators will be welcomed by anyone who wishes to write one.  Generators should do the following:
 
-* produce a map with the above qualities
-* can be written in any language
+* Produce a map with the above qualities
+* Can be written in any language
