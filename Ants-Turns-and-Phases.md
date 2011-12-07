@@ -21,11 +21,12 @@ A *turn* is defined as the above steps. They are performed up to the maximum num
 
 After receiving complete orders from the players, the engine then updates the game state, advancing the game to the next turn. This happens in 5 phases:
 
-* move
+* move (execute orders)
 * attack
-* raze
-* spawn
-* gather
+* raze hills
+* spawn ants
+* gather food
+* spawn food
 
 ### Endbot Conditions
 
