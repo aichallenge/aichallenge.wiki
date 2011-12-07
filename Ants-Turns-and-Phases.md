@@ -19,7 +19,7 @@ A *turn* is defined as the above steps. They are performed up to the maximum num
 
 ### Phases
 
-After receiving complete orders from the players, the engine then updates the game state, advancing the game to the next turn. This happens in 5 phases:
+After receiving complete orders from the players, the engine then updates the game state, advancing the game to the next turn. This happens in 6 phases:
 
 * move (execute orders)
 * attack
