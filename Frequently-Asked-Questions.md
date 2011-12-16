@@ -9,7 +9,7 @@ Google helps us out by sponsoring the contest, and helps us to spread the word a
 Check out the <a href="/strategy_guide.php">strategy guide</a>, where you will find a couple strategy guides, as well as the <a href="http://forums.aichallenge.org/">forums</a>.
 
 ### Can we have more source files than the ones that ones in the starter package? How does the auto-compile work?
-You have to submit any and all source files that your entry requires in order to run. You can have as many source files as you want, as long as they're all in the same language and they're all in the same directory. The auto-compile script looks at which files you submitted to auto-detect the language that you're using, identifies all the source files you submitted, compiles each one, then links them together. Post to the forums if you need any help, and we'll be glad to address your specific case.
+You have to submit any and all source files that your entry requires in order to run. You can have as many source files as you want. Your main file needs to be MyBot.[extension], this is what will be used to auto-detect the language. The auto-compile script takes all the files, compiles each one, then links them together. Post to the forums if you need any help, and we'll be glad to address your specific case.
 
 ### May I modify the provided code?
 You may modify any of the provided files in a starter package. You may even delete them if your code does not require them, with the sole exception of MyBot.*. This file may be modified but not deleted.
