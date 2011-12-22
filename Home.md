@@ -79,3 +79,6 @@ The roadmap for the next contest iterations are available on the [forums](http:/
 * [[Revenue Models]]
 * [[C++ Style Guide]]
 * [[Python Style Guide]]
+
+## Planned ?
+* [[CPU time versus real time]]
