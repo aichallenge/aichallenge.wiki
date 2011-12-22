@@ -1,4 +1,4 @@
-# Introduction
+# CPU time versus real time
 
 CPU time and real time are two ways of measuring a bot's time spent on computing its output.
 
