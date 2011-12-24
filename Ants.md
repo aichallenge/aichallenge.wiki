@@ -2,7 +2,7 @@
 
 Congratulations the ants contest winner, Mathis Lichtenberger. He is a second year computer science student at the University of Lubeck. His winning bot ([post mortem](http://xathis.com/posts/ai-challenge-2011-ants.html)) is called [xathis](/profile.php?user=4513).
 
-A close second place is  Evgeniy Voronyuk. He is a student at Dnipropetrovsk National University. He works at ISD (a satellite of SCC Soft Computer). His entry is called [GreenTea](/profile.php?user=398).
+A close second place is  Evgeniy Voronyuk. He works at ISD (a satellite of SCC Soft Computer). His entry is called [GreenTea](/profile.php?user=398).
 
 Third place is taken by [protocolocon](/profile.php?user=5916), a bot from Spain.
 
