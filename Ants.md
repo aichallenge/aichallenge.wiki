@@ -6,7 +6,7 @@ A close second place is  Evgeniy Voronyuk. He graduated from the Dnipropetrovsk 
 
 Third place is taken by [protocolocon](/profile.php?user=5916), a bot from Spain.
 
-Big congratulations are also in order for the top 100 contestants. Through hard work and determination overcame the other 7900 submissions.
+Big congratulations are also in order for the top 100 contestants. Through hard work and determination they overcame the other 7900 submissions.
 
 On behalf of the contest organizers I would like to thank everyone taking part in this term's competition.
 
